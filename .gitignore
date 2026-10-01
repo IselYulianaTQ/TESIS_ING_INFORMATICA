@@ -1,0 +1,26 @@
+# Archivos temporales de LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# PDF generado
+main.pdf
+
+# Datos sensibles (no subir nunca)
+datos_privados/
+*.env
+
+# Archivos de Windows
+Thumbs.db
+desktop.ini

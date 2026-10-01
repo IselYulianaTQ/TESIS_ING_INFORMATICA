@@ -1,0 +1,50 @@
+% INICIO - Carátula de tesis
+\begin{titlepage}
+	\begin{center}
+		% Universidad, facultad y escuela
+		\uppercase{\large universidad nacional de san antonio abad del cusco}\\[0.2cm]
+		\uppercase{facultad de ingeniería eléctrica, electrónica, informática y mecánica}\\[0.2cm]
+		\uppercase{escuela profesional de ingeniería informática y de sistemas}
+
+		% Logo
+		\vspace{0.6cm}
+		\includegraphics[width=6cm]{imagenes/logo.png}
+
+		\vspace*{0.40in}
+		TESIS
+
+		% Título entre dos líneas
+		\begin{tcolorbox}[enhanced, frame hidden,
+			borderline north={2pt}{0pt}{black},
+			borderline south={2pt}{0pt}{black},
+			colback=white, arc=0pt, boxsep=0pt,
+			top=5mm, bottom=5mm, left=0mm, right=0mm]
+			\centering
+			{\Large\bfseries\MakeUppercase{\tituloTesis}}
+		\end{tcolorbox}
+	\end{center}
+
+	% Grado, tesistas y asesor
+	\begin{textblock*}{8.5cm}(11cm,17cm)
+		\begin{flushleft}
+			\singlespacing
+			\normalsize\textbf{Para optar al título profesional de:}\\
+			\hspace{0.5cm}\normalsize{\gradoTitulo}\\[0.5cm]
+
+			\normalsize\textbf{Presentado por:}\\
+			{\leftskip=0.5cm\tesistas\par}
+			\vspace{0.5cm}
+
+			\normalsize\textbf{Asesor:}\\
+			\hspace{0.5cm}\normalsize{\asesor} \orcidlink{\orcidAsesor}\\
+			\hspace{0.5cm}\href{https://orcid.org/\orcidAsesor}{\small \orcidAsesor}
+		\end{flushleft}
+	\end{textblock*}
+
+	% Lugar y fecha
+	\vfill
+	\begin{center}
+		\lugarFecha
+	\end{center}
+\end{titlepage}
+% FIN - Carátula de tesis

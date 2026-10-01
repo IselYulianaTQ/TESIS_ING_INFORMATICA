@@ -1,0 +1,83 @@
+% ============================ IDIOMA ============================
+\usepackage[english, spanish, es-noshorthands, es-tabla, es-ucroman]{babel} % español (el último = idioma principal); inglés para el Abstract
+\usepackage[utf8]{inputenc}   % acentos sin código
+\usepackage[T1]{fontenc}      % acentos correctos en el PDF (copiar/buscar)
+\usepackage{lmodern}
+\usepackage{csquotes}         % comillas correctas (lo requiere biblatex)
+
+% ============================ PÁGINA ============================
+\usepackage[right=2cm,left=2.5cm,top=2cm,bottom=2cm,headsep=0.5cm,footskip=0.8cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing               % interlineado 1.5 (APA 7 puro pide \doublespacing;
+                              % usar lo que diga el reglamento de la escuela)
+\setlength{\parindent}{1.27cm} % sangría de primera línea APA 7 (0.5 pulgadas)
+
+% ============================ PAQUETES ==========================
+\usepackage{amssymb, amsmath} % matemáticas
+\usepackage{graphicx}         % imágenes
+\usepackage{float}            % posición [H] para figuras/tablas
+\usepackage{listings}         % código fuente
+\usepackage{enumerate}        % listas con letras
+\usepackage{xcolor}           % colores (\textcolor)
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}         % NECESARIO para 'enhanced' y 'borderline' de la carátula
+\usepackage[absolute,overlay]{textpos} % entorno textblock* (carátula)
+\usepackage{orcidlink}        % \orcidlink
+\usepackage{ragged2e}         % alineación de texto
+\usepackage{caption}
+\usepackage{subcaption}       % figuras múltiples
+\usepackage{booktabs}         % líneas de tabla estilo APA (sin líneas verticales)
+\usepackage{threeparttable}   % notas debajo de tablas
+\usepackage{pdflscape}        % páginas horizontales (matriz de consistencia)
+\usepackage{tabularx}
+\usepackage{url}
+
+% ====================== TÍTULOS DE CAPÍTULO =====================
+\usepackage{titlesec}
+% Capítulo centrado: "CAPÍTULO I" y debajo el título en mayúsculas
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\titleformat{\chapter}[display]
+  {\normalfont\large\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}{0.5em}{\MakeUppercase}
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\large\bfseries\centering}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{1.5em}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsubsection}{1em}{}
+\setcounter{secnumdepth}{3}   % numerar hasta 1.1.1.1
+\setcounter{tocdepth}{2}      % el índice muestra hasta 1.1.1
+
+% Espacio para los números romanos (III, VIII) en el índice
+\usepackage{tocloft}
+\setlength{\cftchapnumwidth}{2.8em}
+\setlength{\cftsecindent}{2.8em}
+\setlength{\cftsubsecindent}{5.3em}
+\renewcommand{\cftchapaftersnum}{.}
+\renewcommand{\cftdot}{.}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}} % puntos también en capítulos
+
+% ================ FIGURAS Y TABLAS ESTILO APA 7 =================
+% Número en negrita, título en cursiva en la línea siguiente, alineado a la izquierda
+\captionsetup[figure]{labelfont=bf, textfont=it, labelsep=newline,
+  justification=raggedright, singlelinecheck=false, name=Figura}
+\captionsetup[table]{labelfont=bf, textfont=it, labelsep=newline,
+  justification=raggedright, singlelinecheck=false, name=Tabla}
+% Numeración continua (Figura 1, 2, 3...) como pide APA, no por capítulo (Figura I.1)
+\usepackage{chngcntr}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+% Nota debajo de figuras/tablas:  \nota{Adaptado de \textcite{sampieri}.}
+\newcommand{\nota}[1]{\par\vspace{0.3em}{\small\noindent\textit{Nota.} #1}}
+
+% ==================== REFERENCIAS APA 7 =========================
+\usepackage[backend=biber, style=apa, natbib=true]{biblatex}
+\addbibresource{partes/Bibliografia.bib}
+% Citas:  \textcite{clave}  -> Hernández Sampieri y Mendoza (2023)
+%         \parencite{clave} -> (Hernández Sampieri y Mendoza, 2023)
+%         \citep y \citet también funcionan (compatibilidad natbib)
+
+% ==================== ENLACES Y MARCADORES ======================
+\usepackage{hyperref}         % siempre al final
+\hypersetup{colorlinks=true, allcolors=black, pdfstartview=Fit, breaklinks=true}

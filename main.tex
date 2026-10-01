@@ -1,0 +1,56 @@
+% =====================================================================
+%  TESIS - Plantilla con referencias en APA 7
+%  Compilar con: latexmk (pdflatex + biber). En VS Code basta con guardar.
+% =====================================================================
+\documentclass[a4paper, 12pt]{report}
+\input{partes/00preambulo}
+
+% ------------------ DATOS DE LA TESIS (editar aquí) ------------------
+\newcommand{\tituloTesis}{Título de la tesis}
+\newcommand{\gradoTitulo}{Ingeniero Informático y de Sistemas}
+\newcommand{\lugarFecha}{Cusco, julio del 2026}
+
+\newcommand{\tesistaUNO}{Br. Juan Perez Perez}
+\newcommand{\orcidUNO}{1111-1111-1111-1111}
+\newcommand{\tesistaDOS}{Br. Maria Perex Perex}
+\newcommand{\orcidDOS}{2222-2222-2222-2222}
+
+\newcommand{\asesor}{Mgt. Gabriela Zuñiga Rojas}
+\newcommand{\orcidAsesor}{0000-0002-2071-2713}
+
+% Si son dos tesistas, descomentar la segunda línea
+\newcommand{\tesistas}{%
+\normalsize{\tesistaUNO} \orcidlink{\orcidUNO}\\ \href{https://orcid.org/\orcidUNO}{\small{\orcidUNO}}\\
+%\normalsize{\tesistaDOS} \orcidlink{\orcidDOS}\\ \href{https://orcid.org/\orcidDOS}{\small{\orcidDOS}}\\
+}
+% ---------------------------------------------------------------------
+
+\begin{document}
+
+% ---------------- PÁGINAS PRELIMINARES (números romanos) ------------
+\pagenumbering{roman}
+\input{partes/01caratula}
+\setcounter{page}{2}
+\input{partes/02dedicatoria}
+\input{partes/03agradecimientos}
+\input{partes/04resumen}
+\input{partes/05abstract}
+\input{partes/06indices}
+
+% ---------------- CUERPO DE LA TESIS (números arábigos) -------------
+\cleardoublepage
+\pagenumbering{arabic}
+\input{partes/07introduccion}
+\input{capitulos/cap1_aspectos_generales}
+\input{capitulos/cap2_marco_teorico}
+\input{capitulos/cap3_metodologia}
+\input{capitulos/cap4_desarrollo}
+\input{capitulos/cap5_resultados_discusion}
+\input{partes/08conclusiones}
+\input{partes/09recomendaciones}
+
+% ---------------- REFERENCIAS Y ANEXOS -------------------------------
+\input{partes/10referencias}
+\input{anexos/anexos}
+
+\end{document}
