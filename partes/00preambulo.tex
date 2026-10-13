@@ -30,7 +30,34 @@
 \usepackage{threeparttable}   % notas debajo de tablas
 \usepackage{pdflscape}        % páginas horizontales (matriz de consistencia)
 \usepackage{tabularx}
+\usepackage{longtable}        % tablas de varias páginas (matriz de consistencia)
+\usepackage{array}
 \usepackage{url}
+\usepackage{tikz}             % diagramas (flujo metodológico, bloques de red)
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% ===================== MACROS DEL PROYECTO ======================
+% Colores del título en la carátula
+\definecolor{tituloazul}{HTML}{4E79A7}
+\definecolor{titulorojo}{HTML}{C8553D}
+\definecolor{tituloamarillo}{HTML}{D4A53C}
+
+% Formato [P] proceso, [T] tecnología, [C] contexto
+\definecolor{colP}{HTML}{1F5E8C} % azul
+\definecolor{colT}{HTML}{9E2A2B} % rojo
+\definecolor{colC}{HTML}{2E7D32} % verde
+\newcommand{\PP}[1]{{\bfseries\color{colP}#1}}
+\newcommand{\TT}[1]{{\bfseries\color{colT}#1}}
+\newcommand{\CC}[1]{{\bfseries\color{colC}#1}}
+
+% Caja para el problema general, el objetivo general y la hipótesis general
+\newcommand{\cajaPTC}[1]{%
+  \begin{center}
+  \fcolorbox{black!35}{black!4}{\parbox{0.93\textwidth}{\vspace{4pt}\setstretch{1.15}#1\vspace{4pt}}}
+  \end{center}}
+
+% Entrada de glosario: término en negrita + definición
+\newcommand{\glos}[2]{\noindent\textbf{#1.} #2\par\medskip}
 
 % ====================== TÍTULOS DE CAPÍTULO =====================
 \usepackage{titlesec}
@@ -68,6 +95,15 @@
 \usepackage{chngcntr}
 \counterwithout{figure}{chapter}
 \counterwithout{table}{chapter}
+\counterwithout{equation}{chapter}
+
+% Índice de ecuaciones (equivalente a \listoftables / \listoffigures)
+% Uso: \begin{equation}\eqcaption{Nombre}\label{eq:x} ... \end{equation}
+\makeatletter
+\newcommand*\l@equation{\@dottedtocline{1}{0em}{2.3em}}
+\newcommand{\listofequations}{\chapter*{Índice de ecuaciones}\@starttoc{loe}}
+\makeatother
+\newcommand{\eqcaption}[1]{\addcontentsline{loe}{equation}{\protect\makebox[2.3em][l]{(\theequation)}#1}}
 % Nota debajo de figuras/tablas:  \nota{Adaptado de \textcite{sampieri}.}
 \newcommand{\nota}[1]{\par\vspace{0.3em}{\small\noindent\textit{Nota.} #1}}
 

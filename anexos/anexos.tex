@@ -5,23 +5,49 @@
 \chapter{Matriz de consistencia}
 \label{anx:consistencia}
 
-\begin{landscape}
-\begin{table}[H]
-	\centering
-	\small
-	\caption{Matriz de consistencia}
-	\begin{tabularx}{\linewidth}{@{}XXXXX@{}}
-		\toprule
-		Problemas & Objetivos & Hipótesis & Variables & Metodología \\
-		\midrule
-		\textbf{General:} ¿...? & \textbf{General:} ... & \textbf{General:} ... & \textbf{V1:} ... & Enfoque: ... \\
-		\textbf{Específicos:} & \textbf{Específicos:} & \textbf{Específicas:} & \textbf{V2:} ... & Alcance: ... \\
-		1. ¿...? & 1. ... & 1. ... & & Diseño: ... \\
-		2. ¿...? & 2. ... & 2. ... & & Población: ... \\
-		\bottomrule
-	\end{tabularx}
-\end{table}
-\end{landscape}
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{3.7cm}p{3.7cm}p{3.7cm}p{3.7cm}@{}}
+\caption{Matriz de consistencia}\label{tab:matriz}\\
+\toprule
+\textbf{Problema} & \textbf{Objetivo} & \textbf{Hipótesis} & \textbf{Variables e indicadores} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Problema} & \textbf{Objetivo} & \textbf{Hipótesis} & \textbf{Variables e indicadores} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\textbf{General}} \\
+¿De qué manera el desarrollo de un modelo de clasificación automática basado en redes neuronales convolucionales (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje influye en la clasificación objetiva y oportuna del nivel de severidad de la rancha en hojas de papa variedad Yungay en la provincia de Anta, Cusco?
+& Desarrollar un modelo de clasificación automática basado en redes neuronales convolucionales (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje para clasificar de manera objetiva y oportuna el nivel de severidad de la rancha en hojas de papa variedad Yungay en la provincia de Anta, Cusco.
+& El desarrollo de un modelo de clasificación automática basado en redes neuronales convolucionales con transferencia de aprendizaje influye de manera favorable en la clasificación objetiva y oportuna del nivel de severidad de la rancha.
+& \textbf{Independiente:} modelo basado en CNN con transferencia de aprendizaje.\newline \textbf{Dependiente:} clasificación del nivel de severidad de la rancha. \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Específicos}} \\
+1. ¿Qué características visuales presentan las hojas en las categorías sana, severidad media y severidad alta, y cómo se distribuyen en el conjunto de imágenes recolectado?
+& 1. Construir un dataset de imágenes de hojas de papa variedad Yungay que represente las tres categorías, con imágenes de Anta y de PlantVillage.
+& 1. Las hojas de las tres categorías presentan características visuales diferenciables en las imágenes de campo.
+& Características visuales por categoría; número de imágenes por categoría. \\
+\addlinespace
+2. ¿Qué nivel de desempeño alcanza el modelo CNN en condiciones reales de campo, frente a modelos entrenados con datos de laboratorio?
+& 2. Implementar y comparar el desempeño de EfficientNet-B0 y ResNet-50 con transferencia de aprendizaje bajo condiciones reales de campo.
+& 2. El modelo alcanza un desempeño aceptable en imágenes de campo, aunque inferior al de modelos entrenados solo con datos de laboratorio.
+& Desempeño de cada arquitectura sobre imágenes de campo. \\
+\addlinespace
+3. ¿En qué medida el preprocesamiento (normalización, corrección de iluminación y aumento de datos) optimiza la precisión del modelo?
+& 3. Evaluar el efecto de las técnicas de preprocesamiento sobre la precisión de clasificación.
+& 3. El preprocesamiento mejora la precisión de clasificación del modelo.
+& Normalización; corrección de iluminación; aumento de datos; precisión con y sin preprocesamiento. \\
+\addlinespace
+4. ¿Qué valores de exactitud, precisión, exhaustividad y puntuación F1 obtiene el modelo en los tres niveles de severidad?
+& 4. Medir el desempeño del modelo seleccionado mediante exactitud, precisión, exhaustividad y puntuación F1.
+& 4. El modelo seleccionado obtiene valores de las métricas que evidencian su capacidad para discriminar los tres niveles de severidad.
+& Exactitud; precisión; exhaustividad; puntuación F1. \\
+\end{longtable}
+}
 
 \chapter{Matriz de operacionalización de variables}
 \label{anx:operacionalizacion}
@@ -42,7 +68,30 @@
 \end{table}
 
 \chapter{Instrumentos de recolección de datos}
-Cuestionarios, guías de entrevista, fichas de observación, etc.
+
+\begin{table}[H]
+	\centering
+	\caption{Formato de ficha de registro de imágenes en campo}
+	\label{tab:ficha}
+	\footnotesize
+	\renewcommand{\arraystretch}{2.1}
+	\begin{tabularx}{\textwidth}{|p{2.2cm}|p{2.4cm}|p{2.6cm}|p{2.6cm}|X|}
+		\hline
+		\textbf{Código de imagen} & \textbf{Fecha y hora} & \textbf{Parcela / ubicación} & \textbf{Nivel de severidad} & \textbf{Observaciones} \\
+		\hline
+		 & & & & \\
+		\hline
+		 & & & & \\
+		\hline
+		 & & & & \\
+		\hline
+		 & & & & \\
+		\hline
+		 & & & & \\
+		\hline
+	\end{tabularx}
+	\par\smallskip\textit{Nota:} el nivel de severidad se registra como hoja sana, severidad media o severidad alta. \textit{Fuente:} elaboración propia.
+\end{table}
 
 \chapter{Evidencias}
 Capturas del sistema, constancias, fotografías, etc.

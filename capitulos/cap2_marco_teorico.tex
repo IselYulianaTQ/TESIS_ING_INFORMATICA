@@ -21,66 +21,162 @@
 % *************************
 % **     BASES TEÓRICAS  **
 % *************************
-\section{Bases teóricas}
-
-\subsection{Sobre el tema uno}
-Se desarrolla el tema en cuestión para que el lector entienda de qué trata el trabajo, sin olvidar las referencias de donde se obtiene la información: libros físicos o electrónicos, páginas web o artículos \parencite{Larranaga}.
-
-\subsection{Sobre el tema dos}
-Si se desea dar más énfasis a algún tema, se usa una subsección y se referencia la figura correspondiente (ver Figura~\ref{fig:ojo}), todo con sus referencias en estilo APA \parencite{herz01}.
+\section{Bases teóricas}\label{sec:algoritmos}
+La figura~\ref{fig:flujo} resume el flujo de trabajo propuesto y las etapas en las que intervienen los algoritmos descritos en esta sección.
 
 \begin{figure}[H]
-	\caption{Ojo digital}
-	\label{fig:ojo}
+	\caption[Flujo metodológico general]{Flujo metodológico general}
+	\label{fig:flujo}
 	\centering
-	\includegraphics[scale=0.5]{imagenes/ojo.jpg}
-	\nota{Tomado de \textcite{wikiRed}. Si es elaboración propia, no se coloca nota.}
+	\begin{tikzpicture}[
+	  caja/.style={draw, rounded corners=2pt, fill=gray!8, minimum height=1.3cm, text width=3.8cm, align=center, font=\footnotesize},
+	  flecha/.style={-{Stealth[length=2.2mm]}, thick}]
+	\node[caja] (a) at (0,0)     {1. Recolección de imágenes\\(parcelas de Anta y PlantVillage)};
+	\node[caja] (b) at (4.9,0)   {2. Etiquetado en tres categorías\\(sana, media y alta)};
+	\node[caja] (c) at (9.8,0)   {3. Preprocesamiento\\(normalización e iluminación)};
+	\node[caja] (d) at (9.8,-2.1){4. Aumento de datos\\(conjunto de entrenamiento)};
+	\node[caja] (e) at (4.9,-2.1){5. Transferencia de aprendizaje\\(EfficientNet-B0 y ResNet-50)};
+	\node[caja] (f) at (0,-2.1)  {6. Evaluación\\(exactitud, precisión, exhaustividad y F1)};
+	\draw[flecha] (a)--(b);
+	\draw[flecha] (b)--(c);
+	\draw[flecha] (c)--(d);
+	\draw[flecha] (d)--(e);
+	\draw[flecha] (e)--(f);
+	\end{tikzpicture}
+	\par\smallskip{\footnotesize\textit{Fuente:} elaboración propia.}
 \end{figure}
 
-\subsection{Sobre el tema tres}
-Las tablas se citan en el texto antes de aparecer (ver Tabla~\ref{tab:contenido} y Tabla~\ref{tab:resultados}).
+\subsection{Redes neuronales convolucionales}
+Una red neuronal convolucional procesa la imagen de entrada $\mathbf{x}$ mediante una secuencia de capas convolucionales, funciones de activación y operaciones de reducción espacial (\textit{pooling}), que extraen de forma jerárquica características visuales cada vez más abstractas, como bordes, texturas y patrones de lesión. Las últimas capas transforman esas características en una puntuación $z_{ik}$ por clase, que la función \textit{softmax} convierte en probabilidades (ecuación~\ref{eq:softmax}). Durante el entrenamiento se minimiza la entropía cruzada categórica entre las etiquetas reales y las probabilidades predichas (ecuación~\ref{eq:xent}).
+\begin{equation}\eqcaption{Función \textit{softmax}}\label{eq:softmax}
+p_{ik}=\frac{e^{z_{ik}}}{\sum_{j=1}^{K} e^{z_{ij}}}
+\end{equation}
+\begin{equation}\eqcaption{Entropía cruzada categórica}\label{eq:xent}
+\mathcal{L}(\theta)=-\frac{1}{N}\sum_{i=1}^{N}\sum_{k=1}^{K} y_{ik}\,\log p_{ik}
+\end{equation}
+donde $K=3$ es el número de clases, $N$ el número de imágenes, $\theta$ el conjunto de parámetros de la red e $y_{ik}$ vale 1 si la imagen $i$ pertenece a la clase $k$ y 0 en caso contrario.
+
+\subsection{ResNet-50}
+ResNet-50 es una red residual de 50 capas propuesta por \citet{he2016}. Su aporte principal son las conexiones residuales: en lugar de aprender directamente una transformación, cada bloque aprende una función residual $\mathcal{F}$ y la suma a su entrada (ecuación~\ref{eq:residual}), lo que facilita el entrenamiento de redes profundas. La figura~\ref{fig:residual} muestra un bloque de tipo cuello de botella (\textit{bottleneck}), formado por convoluciones de $1{\times}1$, $3{\times}3$ y $1{\times}1$.
+\begin{equation}\eqcaption{Bloque residual}\label{eq:residual}
+\mathbf{h}=\mathcal{F}(\mathbf{x},\{W_i\})+\mathbf{x}
+\end{equation}
+
+\begin{figure}[H]
+	\caption{Bloque residual tipo cuello de botella de ResNet-50}
+	\label{fig:residual}
+	\centering
+	\begin{tikzpicture}[
+	  caja/.style={draw, fill=gray!8, rounded corners=2pt, minimum height=0.95cm, minimum width=1.9cm, font=\footnotesize, align=center},
+	  flecha/.style={-{Stealth[length=2mm]}, thick}]
+	\node (x) {$\mathbf{x}$};
+	\node[caja, right=0.6cm of x]  (c1) {Conv $1{\times}1$\\+ ReLU};
+	\node[caja, right=0.6cm of c1] (c2) {Conv $3{\times}3$\\+ ReLU};
+	\node[caja, right=0.6cm of c2] (c3) {Conv $1{\times}1$};
+	\node[circle, draw, right=0.6cm of c3, inner sep=1.5pt] (s) {$+$};
+	\node[caja, right=0.5cm of s, minimum width=1.2cm] (r) {ReLU};
+	\node[right=0.5cm of r] (h) {$\mathbf{h}$};
+	\draw[flecha] (x)--(c1);
+	\draw[flecha] (c1)--(c2);
+	\draw[flecha] (c2)--(c3);
+	\draw[flecha] (c3)--(s);
+	\draw[flecha] (s)--(r);
+	\draw[flecha] (r)--(h);
+	\draw[flecha] ($(x.east)+(0.2,0)$) -- ++(0,1.2) -| (s.north);
+	\node[above, font=\footnotesize] at ($(c2.north)+(0,1.15)$) {conexión residual (identidad)};
+	\end{tikzpicture}
+	\par\smallskip{\footnotesize\textit{Fuente:} elaboración propia a partir de \citet{he2016}.}
+\end{figure}
+
+\subsection{EfficientNet-B0}
+EfficientNet-B0, propuesta por \citet{tan2019}, es la red base de la familia EfficientNet. Emplea bloques de convolución invertida MBConv con módulos de compresión y excitación (SE) y se caracteriza por un escalamiento compuesto de la profundidad $d$, el ancho $w$ y la resolución $r$ mediante un único coeficiente $\phi$ (ecuación~\ref{eq:scaling}). En este estudio se utilizará la variante B0, la de menor tamaño de la familia.
+\begin{equation}\eqcaption{Escalamiento compuesto de EfficientNet}\label{eq:scaling}
+d=\alpha^{\phi},\quad w=\beta^{\phi},\quad r=\gamma^{\phi},\qquad \text{sujeto a }\ \alpha\cdot\beta^{2}\cdot\gamma^{2}\approx 2,\ \ \alpha,\beta,\gamma\ge 1
+\end{equation}
+La tabla~\ref{tab:arquitecturas} compara las dos arquitecturas.
 
 \begin{table}[H]
 	\centering
-	\begin{threeparttable}
-		\caption{Descripción del contenido}
-		\label{tab:contenido}
-		\begin{tabular}{@{}lllll@{}}
-			\toprule
-			Código & Descripción & Créditos & Horas & Categoría \\
-			\midrule
-			A123 & Matemática 01 & 2 & 4 & OE \\
-			A321 & Algorítmica   & 5 & 4 & OE \\
-			A456 & Ensamblador   & 2 & 2 & EE \\
-			\bottomrule
-		\end{tabular}
-		\begin{tablenotes}
-			\small
-			\item \textit{Nota.} Adaptado de \textcite{sampieri}. Solo si NO es elaboración propia.
-		\end{tablenotes}
-	\end{threeparttable}
+	\caption{Comparación de las arquitecturas que se emplearán}
+	\label{tab:arquitecturas}
+	\footnotesize
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{@{}p{3.6cm}XX@{}}
+		\toprule
+		\textbf{Característica} & \textbf{ResNet-50} & \textbf{EfficientNet-B0} \\
+		\midrule
+		Referencia & \citet{he2016} & \citet{tan2019} \\
+		Idea principal & Conexiones residuales & Escalamiento compuesto y bloques MBConv \\
+		Parámetros (aprox.) & 25.6 millones & 5.3 millones \\
+		Resolución de entrada típica & $224{\times}224$ píxeles & $224{\times}224$ píxeles \\
+		\bottomrule
+	\end{tabularx}
+	\par\smallskip\footnotesize\textit{Fuente:} Elaboración propia.
 \end{table}
+
+\subsection{Transferencia de aprendizaje}
+La transferencia de aprendizaje consiste en reutilizar el conocimiento adquirido por un modelo entrenado en una tarea de origen para resolver una tarea de destino \citep{pan2010}. En este estudio se partirá de modelos preentrenados sobre el conjunto ImageNet \citep{deng2009}, se sustituirá la capa final de clasificación por una de tres salidas (hoja sana, severidad media y severidad alta) y se ajustarán los pesos con el dataset construido (figura~\ref{fig:transfer}). Esta estrategia reduce los requerimientos de datos y de cómputo frente a un entrenamiento desde cero, y ha mostrado buenos resultados en la identificación de enfermedades en plantas \citep{chen2020,too2019}. El ajuste fino (\textit{fine-tuning}) de las capas superiores o de toda la red se definirá durante la experimentación.
+
+\begin{figure}[H]
+	\caption{Esquema de transferencia de aprendizaje}
+	\label{fig:transfer}
+	\centering
+	\begin{tikzpicture}[
+	  caja/.style={draw, fill=gray!8, rounded corners=2pt, minimum height=1.4cm, font=\footnotesize, align=center},
+	  flecha/.style={-{Stealth[length=2.2mm]}, thick}]
+	\node[caja, minimum width=2.4cm] (img) {Imagen RGB\\de la hoja};
+	\node[caja, minimum width=3.6cm, right=0.7cm of img] (base) {Base convolucional\\preentrenada en ImageNet\\(EfficientNet-B0 o ResNet-50)};
+	\node[caja, minimum width=2.4cm, right=0.7cm of base] (head) {Nueva capa de\\clasificación\\(3 salidas)};
+	\node[caja, minimum width=2.6cm, right=0.7cm of head] (out) {Hoja sana\\Severidad media\\Severidad alta};
+	\draw[flecha] (img)--(base);
+	\draw[flecha] (base)--(head);
+	\draw[flecha] (head)--(out);
+	\end{tikzpicture}
+	\par\smallskip{\footnotesize\textit{Fuente:} elaboración propia.}
+\end{figure}
+
+\subsection{Preprocesamiento y aumento de datos}
+Las imágenes se redimensionarán a la resolución de entrada de cada red, se tratarán en formato RGB y se normalizarán con los valores de media y desviación estándar empleados en el preentrenamiento. Se aplicará además una corrección de iluminación para atenuar las variaciones de luz natural a lo largo de la jornada. Para ampliar de forma artificial la variabilidad del conjunto de entrenamiento y reducir el sobreajuste, se aplicarán transformaciones como rotaciones, volteos, recortes aleatorios y variaciones de brillo y contraste \citep{shorten2019}, únicamente sobre el conjunto de entrenamiento.
+
+\subsection{Métricas de evaluación}
+El desempeño se evaluará a partir de la matriz de confusión (tabla~\ref{tab:confusion}), donde $n_{ij}$ es el número de imágenes de la clase real $i$ que el modelo asigna a la clase $j$.
 
 \begin{table}[H]
 	\centering
-	\begin{threeparttable}
-		\caption{Promedios de calificaciones por grupo}
-		\label{tab:resultados}
-		\begin{tabular}{lccc}
-			\toprule
-			Grupo & \textit{N} & \textit{M} & \textit{DE} \\
-			\midrule
-			A & 25 & 14.8 & 1.25 \\
-			B & 27 & 15.2 & 1.18 \\
-			C & 26 & 13.9 & 1.40 \\
-			\bottomrule
-		\end{tabular}
-		\begin{tablenotes}
-			\small
-			\item \textit{Nota.} \textit{N} = número de participantes; \textit{M} = media; \textit{DE} = desviación estándar.
-		\end{tablenotes}
-	\end{threeparttable}
+	\caption{Estructura de la matriz de confusión para las tres clases}
+	\label{tab:confusion}
+	\footnotesize
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lccc@{}}
+		\toprule
+		 & \multicolumn{3}{c}{\textbf{Clase predicha}} \\
+		\cmidrule(lr){2-4}
+		\textbf{Clase real} & Hoja sana & Severidad media & Severidad alta \\
+		\midrule
+		Hoja sana       & $n_{11}$ & $n_{12}$ & $n_{13}$ \\
+		Severidad media & $n_{21}$ & $n_{22}$ & $n_{23}$ \\
+		Severidad alta  & $n_{31}$ & $n_{32}$ & $n_{33}$ \\
+		\bottomrule
+	\end{tabular}
+	\par\smallskip\footnotesize\textit{Fuente:} Elaboración propia.
 \end{table}
+
+A partir de ella se calculan la exactitud (ecuación~\ref{eq:exactitud}) y, para cada clase $k$, la precisión (ecuación~\ref{eq:precision}), la exhaustividad (ecuación~\ref{eq:recall}) y la puntuación F1 (ecuación~\ref{eq:f1}); el promedio de esta última entre clases se obtiene con la ecuación~\ref{eq:f1macro}.
+\begin{equation}\eqcaption{Exactitud}\label{eq:exactitud}
+\mathrm{Exactitud}=\frac{\sum_{k=1}^{K} n_{kk}}{N}
+\end{equation}
+\begin{equation}\eqcaption{Precisión por clase}\label{eq:precision}
+P_k=\frac{n_{kk}}{\sum_{i=1}^{K} n_{ik}}
+\end{equation}
+\begin{equation}\eqcaption{Exhaustividad por clase}\label{eq:recall}
+R_k=\frac{n_{kk}}{\sum_{j=1}^{K} n_{kj}}
+\end{equation}
+\begin{equation}\eqcaption{Puntuación F1 por clase}\label{eq:f1}
+F1_k=\frac{2\,P_k\,R_k}{P_k+R_k}
+\end{equation}
+\begin{equation}\eqcaption{Puntuación F1 promedio (macro)}\label{eq:f1macro}
+F1_{\mathrm{macro}}=\frac{1}{K}\sum_{k=1}^{K} F1_k
+\end{equation}
 
 % *************************
 % **  MARCO CONCEPTUAL   **

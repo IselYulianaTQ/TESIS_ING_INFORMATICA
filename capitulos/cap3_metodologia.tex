@@ -14,17 +14,42 @@ Los dos primeros no necesitan hipótesis; los dos últimos sí requieren hipóte
 \section{Diseño de investigación}
 Un estudio exploratorio o descriptivo suele usar un diseño \textbf{no experimental transversal}: los datos se recolectan en un único momento y en su contexto natural, sin manipulación.
 
-\section{Hipótesis}
-(\textcolor{red}{Opcional}, según el alcance elegido.)
+\section{Hipótesis}\label{sec:hipotesis}
 
 \subsection{Hipótesis general}
-Enunciado de la hipótesis general.
+\cajaPTC{%
+El \PP{desarrollo de un modelo de clasificación automática} \TT{basado en redes neuronales convolucionales (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje} influye de manera favorable en \CC{la clasificación objetiva y oportuna del nivel de severidad de la rancha (\textit{Phytophthora infestans}) en hojas de papa variedad Yungay en la provincia de Anta, Cusco}.}
 
 \subsection{Hipótesis específicas}
 \begin{enumerate}
-	\item Hipótesis específica 1.
-	\item Hipótesis específica 2.
+	\item Las hojas de papa variedad Yungay de las categorías sana, severidad media y severidad alta presentan características visuales diferenciables (coloración, extensión y distribución de las lesiones) en las imágenes recolectadas en las parcelas de la provincia de Anta.
+	\item El modelo CNN propuesto alcanza un desempeño aceptable al clasificar imágenes capturadas en condiciones reales de campo, aunque inferior al reportado por modelos entrenados únicamente con conjuntos de datos de laboratorio.
+	\item La aplicación de técnicas de preprocesamiento de imágenes ---normalización, corrección de iluminación y aumento de datos (\textit{data augmentation})--- mejora la precisión de clasificación del modelo propuesto.
+	\item El modelo CNN seleccionado obtiene valores de exactitud, precisión, exhaustividad y puntuación F1 que evidencian su capacidad para discriminar los tres niveles de severidad de la rancha.
 \end{enumerate}
+
+\subsection{Variables e indicadores}
+La tabla~\ref{tab:variables} presenta la operacionalización de las variables del estudio.
+
+\begin{table}[H]
+	\centering
+	\caption{Operacionalización de variables}
+	\label{tab:variables}
+	\footnotesize
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{@{}p{4.3cm}p{3.1cm}X@{}}
+		\toprule
+		\textbf{Variable} & \textbf{Dimensión} & \textbf{Indicadores} \\
+		\midrule
+		\textbf{Independiente:} modelo de clasificación basado en CNN con transferencia de aprendizaje & Arquitectura & EfficientNet-B0; ResNet-50 \\
+		 & Preprocesamiento & Normalización; corrección de iluminación; aumento de datos \\
+		\midrule
+		\textbf{Dependiente:} clasificación del nivel de severidad de la rancha & Categorías & Hoja sana; severidad media; severidad alta \\
+		 & Desempeño del modelo & Exactitud; precisión; exhaustividad; puntuación F1 \\
+		\bottomrule
+	\end{tabularx}
+	\par\smallskip\footnotesize\textit{Fuente:} Elaboración propia.
+\end{table}
 
 \section{Variables y operacionalización}
 Para cada variable se considera:

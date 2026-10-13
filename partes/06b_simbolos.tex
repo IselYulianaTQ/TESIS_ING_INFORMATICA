@@ -1,0 +1,29 @@
+\chapter*{Símbolos}
+\addcontentsline{toc}{chapter}{Símbolos}
+
+\noindent
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{3cm}p{11.8cm}@{}}
+$K$ & Número de clases ($K=3$: hoja sana, severidad media y severidad alta). \\
+$N$ & Número de imágenes del conjunto considerado. \\
+$i,\;j,\;k$ & Índices de imagen ($i$) y de clase ($j$, $k$). \\
+$\mathbf{x}$ & Imagen de entrada (o entrada de un bloque de la red). \\
+$\mathbf{h}$ & Salida de un bloque residual. \\
+$\theta$ & Conjunto de parámetros (pesos) de la red. \\
+$\mathcal{L}(\theta)$ & Función de pérdida (entropía cruzada categórica). \\
+$z_{ik}$ & Puntuación que la red asigna a la clase $k$ para la imagen $i$. \\
+$p_{ik}$ & Probabilidad predicha de que la imagen $i$ pertenezca a la clase $k$. \\
+$y_{ik}$ & Etiqueta real: vale 1 si la imagen $i$ pertenece a la clase $k$ y 0 en caso contrario. \\
+$\mathcal{F}(\cdot)$ & Función residual aprendida por un bloque de la red. \\
+$W_i$ & Pesos de las capas de un bloque residual. \\
+$d,\;w,\;r$ & Profundidad, ancho y resolución de la red (escalamiento compuesto). \\
+$\phi$ & Coeficiente de escalamiento compuesto. \\
+$\alpha,\;\beta,\;\gamma$ & Constantes que reparten el escalamiento entre profundidad, ancho y resolución. \\
+$n_{ij}$ & Número de imágenes de la clase real $i$ que el modelo asigna a la clase $j$ (matriz de confusión). \\
+$\mathrm{Exactitud}$ & Proporción de imágenes clasificadas correctamente. \\
+$P_k$ & Precisión de la clase $k$. \\
+$R_k$ & Exhaustividad de la clase $k$. \\
+$F1_k$ & Puntuación F1 de la clase $k$. \\
+$F1_{\mathrm{macro}}$ & Promedio de la puntuación F1 de todas las clases. \\
+\end{tabular}
+\renewcommand{\arraystretch}{1}

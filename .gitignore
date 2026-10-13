@@ -7,6 +7,7 @@
 *.fls
 *.lof
 *.lot
+*.loe
 *.log
 *.out
 *.run.xml
@@ -24,3 +25,5 @@ datos_privados/
 # Archivos de Windows
 Thumbs.db
 desktop.ini
+# Archivos comprimidos (no subir)
+*.zip
