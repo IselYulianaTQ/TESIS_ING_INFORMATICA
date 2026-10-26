@@ -1,14 +1,14 @@
-\chapter{Aspectos generales}
+\chapter{Generalidades}
 
-% *************************
-% **     PROBLEMA        **
-% *************************
-\section{Problema de investigación}\label{sec:problema}
+% *************************************
+% **  1.1 PLANTEAMIENTO DEL PROBLEMA  **
+% *************************************
+\section{Planteamiento del problema}\label{sec:problema}
 
 \subsection{Descripción del problema}
 A nivel mundial, la papa (\textit{Solanum tuberosum}) es el cuarto cultivo alimentario más importante, con una producción aproximada de 374 millones de toneladas métricas anuales \citep{fao2023}. Su principal amenaza fitosanitaria es la rancha, ocasionada por el oomiceto \textit{Phytophthora infestans}, patógeno responsable de la Gran Hambruna Irlandesa del siglo XIX y presente hoy en todas las regiones productoras del mundo. Las pérdidas globales atribuidas a esta enfermedad superan los 6,500 millones de dólares anuales \citep{haverkort2008}, lo que la convierte en uno de los problemas fitosanitarios más costosos de la agricultura moderna.
 
-En el Perú, la papa es el cultivo de mayor consumo interno y una fuente fundamental de ingresos para las comunidades rurales del interior del país. Las zonas altoandinas, donde la alta precipitación y la temperatura moderada favorecen la reproducción del patógeno, registran los índices más elevados de incidencia de rancha. Según el MIDAGRI \citep{midagri2022}, en temporadas de alta humedad la enfermedad puede destruir entre el 30~\% y el 70~\% de la cosecha si no se aplican medidas de control oportunas.
+En el Perú, la papa es el cultivo de mayor consumo interno y una fuente fundamental de ingresos para las comunidades rurales del interior del país. Las zonas altoandinas, donde la alta precipitación y la temperatura moderada favorecen la reproducción del patógeno, registran los índices más elevados de incidencia de rancha. Según el \citet{midagri2022}, en temporadas de alta humedad la enfermedad puede destruir entre el 30~\% y el 70~\% de la cosecha si no se aplican medidas de control oportunas.
 
 En la región Cusco, y de forma particular en la provincia de Anta, la situación se agudiza por la combinación de factores climáticos, socioeconómicos y tecnológicos. Las lluvias intensas entre noviembre y abril generan las condiciones ideales para que \textit{P. infestans} complete su ciclo infeccioso en 48 a 72 horas \citep{inia2021}. Aun así, la evaluación del estado fitosanitario de los cultivos sigue realizándose de forma manual y subjetiva, sin apoyo de herramientas tecnológicas que permitan una clasificación objetiva y oportuna de la severidad de la enfermedad.
 
@@ -17,9 +17,12 @@ En los cultivos de papa variedad Yungay de la provincia de Anta, Cusco, la clasi
 
 Como consecuencia, los productores incurren con frecuencia en retrasos en la detección y en errores de cuantificación de la severidad, lo que posterga la aplicación de medidas de control fitosanitario en el momento crítico de la infección. Este comportamiento impacta directamente en el rendimiento del cultivo de papa variedad Yungay en la zona, reduciendo la productividad y generando pérdidas económicas evitables para las familias agricultoras de la provincia de Anta.
 
-\subsection{Formulación del problema}
+% *************************************
+% **  1.2 FORMULACIÓN DEL PROBLEMA    **
+% *************************************
+\section{Formulación del problema}
 
-\subsubsection{Problema general}
+\subsection{Problema general}
 En la provincia de Anta, Cusco, la evaluación del nivel de severidad de la rancha (\textit{Phytophthora infestans}) en hojas de papa variedad Yungay se realiza mediante inspección visual directa, un proceso subjetivo que limita la detección oportuna de la enfermedad y reduce la eficiencia en la toma de decisiones fitosanitarias, ocasionando pérdidas económicas significativas para los productores de la zona. Esta situación pone de manifiesto la necesidad de desarrollar una solución tecnológica que permita clasificar de manera objetiva, automatizada y oportuna el nivel de severidad de la enfermedad.
 
 En este contexto se formula la siguiente pregunta de investigación:
@@ -27,7 +30,7 @@ En este contexto se formula la siguiente pregunta de investigación:
 \cajaPTC{%
 ¿De qué manera \PP{el desarrollo de un modelo de clasificación automática} \TT{basado en redes neuronales convolucionales (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje} influye en \CC{la clasificación objetiva y oportuna del nivel de severidad de la rancha (\textit{Phytophthora infestans}) en hojas de papa variedad Yungay en la provincia de Anta, Cusco}?}
 
-\subsubsection{Problemas específicos}
+\subsection{Problemas específicos}
 \begin{enumerate}
 	\item ¿Qué características visuales presentan las hojas de papa variedad Yungay en las categorías sana, severidad media y severidad alta, y cómo se distribuyen en el conjunto de imágenes recolectado directamente en las parcelas de la provincia de Anta?
 	\item ¿Qué nivel de desempeño alcanza el modelo CNN propuesto al clasificar imágenes capturadas bajo las condiciones reales de campo de la provincia de Anta, en comparación con modelos entrenados sobre conjuntos de datos de laboratorio?
@@ -35,10 +38,10 @@ En este contexto se formula la siguiente pregunta de investigación:
 	\item ¿Qué valores de exactitud (\textit{accuracy}), precisión (\textit{precision}), exhaustividad (\textit{recall}) y puntuación F1 obtiene el modelo CNN en la clasificación de los tres niveles de severidad de la rancha en hojas de papa variedad Yungay?
 \end{enumerate}
 
-% *************************
-% **     OBJETIVOS       **
-% *************************
-\section{Objetivos}\label{sec:objetivos}
+% *************************************
+% **     1.3 OBJETIVOS               **
+% *************************************
+\section{Objetivos de la investigación}\label{sec:objetivos}
 
 \subsection{Objetivo general}
 \cajaPTC{%
@@ -52,27 +55,37 @@ En este contexto se formula la siguiente pregunta de investigación:
 	\item Medir el desempeño del modelo CNN seleccionado en la clasificación de los tres niveles de severidad de la rancha mediante las métricas de exactitud (\textit{accuracy}), precisión (\textit{precision}), exhaustividad (\textit{recall}) y puntuación F1.
 \end{enumerate}
 
-% *************************
-% **     JUSTIFICACIÓN   **
-% *************************
-\section{Justificación}\label{sec:justificacion}
-Principal amenaza fitosanitaria del cultivo de papa en la provincia de Anta, Cusco, la rancha --causada por el oomiceto \textit{Phytophthora infestans}-- puede ocasionar pérdidas de hasta el 70~\% de la producción en temporadas de alta precipitación \citep{midagri2022}. En ese escenario, detectar la enfermedad de forma temprana y objetiva resulta crítico para reducir el impacto económico sobre los agricultores de la zona. Frente a esa necesidad, la presente investigación propone un modelo de Redes Neuronales Convolucionales (CNN) para clasificar automáticamente el nivel de severidad de la rancha en hojas de papa variedad Yungay, a partir de imágenes capturadas en condiciones reales de campo.
+% *************************************
+% **     1.4 JUSTIFICACIÓN           **
+% *************************************
+\section{Justificación de la investigación}\label{sec:justificacion}
+Principal amenaza fitosanitaria del cultivo de papa en la provincia de Anta, Cusco, la rancha --causada por el oomiceto \textit{Phytophthora infestans}-- puede ocasionar pérdidas de hasta el 70~\% de la producción en temporadas de alta precipitación \citep{midagri2022}. En ese escenario, detectar la enfermedad de forma temprana y objetiva resulta crítico para reducir el impacto económico sobre los agricultores de la zona. Frente a esa necesidad, la presente investigación propone un modelo de CNN para clasificar automáticamente el nivel de severidad de la rancha en hojas de papa variedad Yungay, a partir de imágenes capturadas en condiciones reales de campo.
 
 La urgencia del problema se entiende al observar las condiciones de la zona. La provincia de Anta concentra aproximadamente 4,200 hectáreas de cultivo de papa \citep{midagri2022}, con la variedad Yungay como la de mayor prevalencia. Durante la temporada de lluvias (noviembre--abril), la humedad relativa supera el 80~\% y favorece ciclos de infección de \textit{P. infestans} con períodos de incubación de apenas 48 a 72 horas \citep{inia2021}. A ello se suma que la evaluación fitosanitaria actual se realiza mediante inspección visual directa, un proceso subjetivo que retrasa la toma de decisiones y promueve el uso indiscriminado de agroquímicos. Disponer de una herramienta de clasificación automática, objetiva y de bajo costo se convierte, por tanto, en una necesidad tecnológica apremiante para la agricultura de la región.
 
-Los beneficiarios directos de esta solución son los agricultores y técnicos agrícolas de la provincia de Anta, quienes podrían identificar de manera oportuna el nivel de severidad de la enfermedad y decidir con mejor criterio el momento y la dosis de aplicación de fungicidas, reduciendo pérdidas económicas de entre S/.~3,500 y S/.~8,000 por hectárea \citep{inia2021}. De forma indirecta, la investigación beneficia a instituciones del sector agrario --como el INIA y el MIDAGRI-- al ofrecer una metodología replicable para el monitoreo fitosanitario en otras provincias productoras de papa del Cusco y del sur andino del Perú.
+\subsection{Justificación teórica}
+En el plano teórico, el estudio genera conocimiento sobre el comportamiento de los modelos CNN en entornos andinos de alta variabilidad fotométrica y morfológica, un terreno poco explorado frente a la literatura centrada en datasets de laboratorio como PlantVillage \citep{mohanty2016}. El dataset propio, construido con imágenes de campo en Anta, constituirá además un recurso inédito para futuros estudios de fitopatología computacional en la región.
 
-El aporte del estudio se despliega en tres planos. En el plano teórico, genera conocimiento sobre el comportamiento de los modelos CNN en entornos andinos de alta variabilidad fotométrica y morfológica, un terreno poco explorado frente a la literatura centrada en datasets de laboratorio como PlantVillage \citep{mohanty2016}; el dataset propio, construido con imágenes de campo en Anta, constituirá además un recurso inédito para futuros estudios de fitopatología computacional en la región. En el plano práctico, el modelo resultante distinguirá los tres niveles de severidad de la rancha --hoja sana, severidad media y severidad alta-- a partir de fotografías tomadas con dispositivos móviles convencionales, lo que facilita su adopción sin equipamiento especializado. Y en el plano metodológico, la combinación de transferencia de aprendizaje (\textit{transfer learning}) sobre arquitecturas preentrenadas --EfficientNet-B0 y ResNet-50-- con técnicas de aumento de datos (\textit{data augmentation}) ofrece una estrategia eficiente para contextos con conjuntos de datos de tamaño moderado, condición inherente a los estudios de campo en zonas rurales \citep{chen2020,too2019}.
+\subsection{Justificación práctica}
+Los beneficiarios directos de esta solución son los agricultores y técnicos agrícolas de la provincia de Anta, quienes podrían identificar de manera oportuna el nivel de severidad de la enfermedad y decidir con mejor criterio el momento y la dosis de aplicación de fungicidas, reduciendo pérdidas económicas de entre S/.~3,500 y S/.~8,000 por hectárea \citep{inia2021}. De forma indirecta, la investigación beneficia a instituciones del sector agrario --como el Instituto Nacional de Innovación Agraria (INIA) y el MIDAGRI-- al ofrecer una metodología replicable para el monitoreo fitosanitario en otras provincias productoras de papa del Cusco y del sur andino del Perú.
 
-% *************************
-% **     ALCANCES        **
-% *************************
-\section{Alcances y limitaciones}\label{sec:alcances}
+En el plano práctico, el modelo resultante distinguirá los tres niveles de severidad de la rancha --hoja sana, severidad media y severidad alta-- a partir de fotografías tomadas con dispositivos móviles convencionales, lo que facilita su adopción sin equipamiento especializado.
+
+\subsection{Justificación tecnológica: elección de EfficientNet-B0 y ResNet-50 con transferencia de aprendizaje}
+En el plano tecnológico, la combinación de transferencia de aprendizaje (\textit{transfer learning}) sobre arquitecturas preentrenadas --EfficientNet-B0 y ResNet-50-- con técnicas de aumento de datos (\textit{data augmentation}) ofrece una estrategia eficiente para contextos con conjuntos de datos de tamaño moderado, condición inherente a los estudios de campo en zonas rurales \citep{chen2020,too2019}. Las características de ambas arquitecturas se describen en la sección~\ref{sec:arquitecturas}.
+
+% *************************************
+% **  1.5 ALCANCES Y DELIMITACIÓN    **
+% *************************************
+\section{Alcances y delimitación del estudio}\label{sec:alcances}
 
 \subsection{Alcances}
-El presente trabajo de investigación tiene como alcance el diseño, entrenamiento y evaluación comparativa de modelos de Redes Neuronales Convolucionales (CNN) orientados a la clasificación automática del nivel de severidad de la rancha (\textit{Phytophthora infestans}) en hojas de papa variedad Yungay. La clasificación contempla tres categorías: hoja sana, severidad media y severidad alta. Con el propósito de identificar la arquitectura de mayor rendimiento, se compararán dos modelos preentrenados (EfficientNet-B0 y ResNet-50) aplicando transferencia de aprendizaje (\textit{transfer learning}) y aumento de datos (\textit{data augmentation}) como estrategias para optimizar el desempeño en condiciones de campo. El modelo seleccionado será evaluado mediante las métricas de exactitud (\textit{accuracy}), precisión (\textit{precision}), exhaustividad (\textit{recall}) y puntuación F1. El dataset empleado combinará imágenes propias capturadas en parcelas de la provincia de Anta con imágenes provenientes del dataset público PlantVillage.
+El presente trabajo de investigación tiene como alcance el diseño, entrenamiento y evaluación comparativa de modelos de CNN orientados a la clasificación automática del nivel de severidad de la rancha (\textit{Phytophthora infestans}) en hojas de papa variedad Yungay. La clasificación contempla tres categorías: hoja sana, severidad media y severidad alta. Con el propósito de identificar la arquitectura de mayor rendimiento, se compararán dos modelos preentrenados (EfficientNet-B0 y ResNet-50) aplicando transferencia de aprendizaje (\textit{transfer learning}) y aumento de datos (\textit{data augmentation}) como estrategias para optimizar el desempeño en condiciones de campo. El modelo seleccionado será evaluado mediante las métricas de exactitud (\textit{accuracy}), precisión (\textit{precision}), exhaustividad (\textit{recall}) y puntuación F1. El dataset empleado combinará imágenes propias capturadas en parcelas de la provincia de Anta con imágenes provenientes del dataset público PlantVillage.
 
 Quedan fuera del alcance de esta investigación el desarrollo de una aplicación móvil o interfaz de usuario para el despliegue del modelo, la validación de aceptación o usabilidad con agricultores, la detección de plagas o enfermedades distintas de la rancha, y el despliegue del modelo en producción o en dispositivos embebidos.
 
-\subsection{Limitaciones}
-A nivel temporal, la recolección de imágenes en campo queda sujeta a la temporada de lluvias, única ventana del año en que \textit{P. infestans} alcanza niveles de incidencia suficientes para obtener muestras representativas de los tres niveles de severidad definidos en el estudio. A nivel espacial, el trabajo se circunscribe a parcelas de cultivo de papa variedad Yungay de la provincia de Anta, región Cusco, por lo que los resultados y el desempeño del modelo están referidos a las condiciones agroecológicas propias de dicha zona.
+\subsection{Delimitación espacial}
+A nivel espacial, el trabajo se circunscribe a parcelas de cultivo de papa variedad Yungay de la provincia de Anta, región Cusco, por lo que los resultados y el desempeño del modelo están referidos a las condiciones agroecológicas propias de dicha zona.
+
+\subsection{Delimitación temporal}
+A nivel temporal, la recolección de imágenes en campo queda sujeta a la temporada de lluvias, única ventana del año en que \textit{P. infestans} alcanza niveles de incidencia suficientes para obtener muestras representativas de los tres niveles de severidad definidos en el estudio.

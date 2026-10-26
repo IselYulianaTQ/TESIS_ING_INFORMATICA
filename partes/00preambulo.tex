@@ -6,11 +6,19 @@
 \usepackage{csquotes}         % comillas correctas (lo requiere biblatex)
 
 % ============================ PÁGINA ============================
-\usepackage[right=2cm,left=2.5cm,top=2cm,bottom=2cm,headsep=0.5cm,footskip=0.8cm]{geometry}
+% APA 7: márgenes de 2.54 cm (1 pulgada) en los cuatro lados
+\usepackage[margin=2.54cm,headheight=15pt,headsep=0.6cm]{geometry}
 \usepackage{setspace}
-\onehalfspacing               % interlineado 1.5 (APA 7 puro pide \doublespacing;
-                              % usar lo que diga el reglamento de la escuela)
-\setlength{\parindent}{1.27cm} % sangría de primera línea APA 7 (0.5 pulgadas)
+\doublespacing                % APA 7: interlineado doble en todo el texto
+\setlength{\parindent}{1.27cm} % APA 7: sangría de primera línea de 1.27 cm (0.5 pulgadas)
+
+% APA 7: número de página arriba a la derecha (también en páginas de capítulo)
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
 
 % ============================ PAQUETES ==========================
 \usepackage{amssymb, amsmath} % matemáticas
@@ -24,6 +32,10 @@
 \usepackage[absolute,overlay]{textpos} % entorno textblock* (carátula)
 \usepackage{orcidlink}        % \orcidlink
 \usepackage{ragged2e}         % alineación de texto
+% APA 7: texto alineado a la izquierda (sin justificar), conservando la sangría
+\setlength{\RaggedRightParindent}{1.27cm}
+\setlength{\RaggedRightRightskip}{0pt plus 1fil} % borde derecho libre: no corta ni estira palabras
+\AtBeginDocument{\RaggedRight}
 \usepackage{caption}
 \usepackage{subcaption}       % figuras múltiples
 \usepackage{booktabs}         % líneas de tabla estilo APA (sin líneas verticales)
@@ -56,31 +68,48 @@
   \fcolorbox{black!35}{black!4}{\parbox{0.93\textwidth}{\vspace{4pt}\setstretch{1.15}#1\vspace{4pt}}}
   \end{center}}
 
+% Marca para secciones por redactar (sale en rojo en el PDF; borrarla al completar la sección)
+\newcommand{\pendiente}[1]{{\color{red}[Pendiente: #1]}}
+
 % Entrada de glosario: término en negrita + definición
-\newcommand{\glos}[2]{\noindent\textbf{#1.} #2\par\medskip}
+\newcommand{\glos}[2]{\noindent\textbf{#1.} #2\par}
 
 % ====================== TÍTULOS DE CAPÍTULO =====================
 \usepackage{titlesec}
-% Capítulo centrado: "CAPÍTULO I" y debajo el título en mayúsculas
+% APA 7 nivel 1: centrado, negrita, mismo tamaño que el texto, sin mayúsculas sostenidas.
+% Capítulo: "Capítulo I" y debajo el título ("Introducción")
 \renewcommand{\thechapter}{\Roman{chapter}}
 \renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
 \titleformat{\chapter}[display]
-  {\normalfont\large\bfseries\centering}
-  {\MakeUppercase{\chaptertitlename}\ \thechapter}{0.5em}{\MakeUppercase}
+  {\normalfont\normalsize\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{0pt}{}
 \titleformat{name=\chapter,numberless}[display]
-  {\normalfont\large\bfseries\centering}{}{0pt}{\MakeUppercase}
-\titlespacing*{\chapter}{0pt}{0pt}{1.5em}
-\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
-\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
-\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsubsection}{1em}{}
+  {\normalfont\normalsize\bfseries\centering}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
+% Niveles de título APA 7:
+%   nivel 1 = capítulo (centrado, negrita)
+%   nivel 2 = sección 1.1 (izquierda, negrita)
+%   nivel 3 = subsección 1.1.1 (izquierda, negrita cursiva)
+%   nivel 4 = subsubsección 1.1.1.1 (con sangría, negrita, termina en punto; el texto sigue en la misma línea)
+\titleformat{\section}{\normalfont\normalsize\bfseries\raggedright}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape\raggedright}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[runin]{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}[.]
+% APA 7: sin líneas en blanco antes ni después de los títulos (el doble espacio ya separa)
+\titlespacing*{\section}{0pt}{0pt}{0pt}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
+\titlespacing*{\subsubsection}{\parindent}{0pt}{0.5em}
 \setcounter{secnumdepth}{3}   % numerar hasta 1.1.1.1
-\setcounter{tocdepth}{2}      % el índice muestra hasta 1.1.1
+\setcounter{tocdepth}{3}      % el índice muestra hasta 1.1.1.1
 
 % Espacio para los números romanos (III, VIII) en el índice
-\usepackage{tocloft}
+\usepackage[titles]{tocloft}  % [titles]: los índices usan el título de capítulo (página nueva, formato APA)
 \setlength{\cftchapnumwidth}{2.8em}
 \setlength{\cftsecindent}{2.8em}
 \setlength{\cftsubsecindent}{5.3em}
+\setlength{\cftsubsubsecindent}{8.5em}
+\makeatletter
+\renewcommand{\@tocrmarg}{2.55em plus 1fil} % títulos largos del índice pasan a la línea siguiente
+\makeatother
 \renewcommand{\cftchapaftersnum}{.}
 \renewcommand{\cftdot}{.}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}} % puntos también en capítulos
@@ -105,7 +134,31 @@
 \makeatother
 \newcommand{\eqcaption}[1]{\addcontentsline{loe}{equation}{\protect\makebox[2.3em][l]{(\theequation)}#1}}
 % Nota debajo de figuras/tablas:  \nota{Adaptado de \textcite{sampieri}.}
-\newcommand{\nota}[1]{\par\vspace{0.3em}{\small\noindent\textit{Nota.} #1}}
+% APA 7: la nota va alineada a la izquierda, con el mismo tamaño de letra que el texto
+\newcommand{\nota}[1]{\par{\noindent\textit{Nota.} #1\par}}
+
+% APA 7: el cuerpo de las tablas puede ir a espacio simple, 1.5 o doble (se usa simple
+% para que sean legibles); el número, el título y la nota de la tabla siguen a doble espacio.
+\usepackage{etoolbox}
+\AtBeginEnvironment{tabular}{\linespread{1}\selectfont}
+\AtBeginEnvironment{tabularx}{\linespread{1}\selectfont}
+% APA 7: tablas y figuras después de su mención en el texto, arriba o abajo de la página
+% (o en página propia), evitando dejarlas a mitad de página
+\usepackage{flafter}
+% Permite que tablas y figuras compartan página con el texto (evita páginas casi vacías)
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+% Si una tabla o figura va sola en su página, se coloca arriba (no centrada verticalmente)
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{\baselineskip}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 
 % ==================== REFERENCIAS APA 7 =========================
 \usepackage[backend=biber, style=apa, natbib=true]{biblatex}

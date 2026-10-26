@@ -1,18 +1,29 @@
-\chapter*{Abreviaturas}
-\addcontentsline{toc}{chapter}{Abreviaturas}
+\chapter*{Siglas y acrónimos}
+\addcontentsline{toc}{chapter}{Siglas y acrónimos}
 
-\noindent
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{@{}>{\bfseries}p{3cm}p{11.8cm}@{}}
-CNN      & Red Neuronal Convolucional (\textit{Convolutional Neural Network}). \\
-FAOSTAT  & Base de datos estadística de la Organización de las Naciones Unidas para la Alimentación y la Agricultura. \\
+% Tabla en formato APA 7 (número en negrita, título en cursiva, solo líneas horizontales).
+% Incluir solo siglas que aparecen en el texto; cada una se define la primera vez que se usa:
+% término completo seguido de la sigla entre paréntesis.
+{\linespread{1}\selectfont\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{3.2cm}p{12.2cm}@{}}
+\caption{Lista de siglas y acrónimos}\label{tab:siglas}\\
+\toprule
+\multicolumn{1}{c}{Sigla} & \multicolumn{1}{c}{Significado} \\
+\midrule
+\endfirsthead
+\caption[]{Lista de siglas y acrónimos (continuación)}\\
+\toprule
+\multicolumn{1}{c}{Sigla} & \multicolumn{1}{c}{Significado} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+CNN      & Red neuronal convolucional (\textit{convolutional neural network}). \\
 INIA     & Instituto Nacional de Innovación Agraria. \\
-MBConv   & Convolución de cuello de botella invertido móvil (\textit{Mobile Inverted Bottleneck Convolution}). \\
+MBConv   & Convolución de cuello de botella invertido móvil (\textit{mobile inverted bottleneck convolution}). \\
 MIDAGRI  & Ministerio de Desarrollo Agrario y Riego. \\
-ReLU     & Unidad lineal rectificada (\textit{Rectified Linear Unit}). \\
-ResNet   & Red residual (\textit{Residual Network}). \\
-RGB      & Rojo, verde y azul (\textit{Red, Green, Blue}). \\
-SE       & Compresión y excitación (\textit{Squeeze-and-Excitation}). \\
-UNSAAC   & Universidad Nacional de San Antonio Abad del Cusco. \\
-\end{tabular}
-\renewcommand{\arraystretch}{1}
+ReLU     & Unidad lineal rectificada (\textit{rectified linear unit}). \\
+ResNet   & Red residual (\textit{residual network}). \\
+RGB      & Rojo, verde y azul (\textit{red, green, blue}). \\
+SE       & Compresión y excitación (\textit{squeeze-and-excitation}). \\
+\end{longtable}}

@@ -1,42 +1,49 @@
+% =====================================================================
+%  PORTADA (modelo UNSAAC). Los datos (grado, tesistas, códigos, asesor,
+%  lugar y año) se cambian en main.tex. El título se escribe aquí.
+% =====================================================================
 \thispagestyle{empty}
 \begin{center}
-  {\normalsize UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\par}
-  {\normalsize ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
-  {\small\scshape facultad de ingeniería eléctrica, electrónica, informática y mecánica\par}
-  \vspace{0.9cm}
-  \includegraphics[width=5.6cm]{imagenes/logo.png}\par
-  \vspace{2.2cm}
-  {\normalsize PLAN DE TESIS\par}
-  \vspace{0.15cm}
-  \rule{\textwidth}{3pt}\par
-  \vspace{0.12cm}
-  {\bfseries\normalsize
-   ``{\color{tituloazul}DETECCIÓN Y CLASIFICACIÓN DE LA RANCHA (PHYTOPHTHORA INFESTANS)}
-   {\color{titulorojo}EN CULTIVOS DE PAPA YUNGAY}
-   {\color{tituloamarillo}MEDIANTE REDES NEURONALES CONVOLUCIONALES}
-   {\color{titulorojo}EN ANTA, CUSCO}''\par}
-  \vspace{0.12cm}
-  \rule{\textwidth}{3pt}\par
-\end{center}
+\linespread{1.15}\selectfont
 
-\vspace{0.9cm}
-\begin{flushleft}
-\hspace*{0.31\textwidth}\begin{minipage}{0.66\textwidth}
-\setlength{\parskip}{0.55em}
-Para optar al título profesional de:\\
-\hspace*{1em}{\large\scshape Ingeniero Informático y de Sistemas}
+% ---- Universidad, facultad y escuela ----
+{\bfseries UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\par}
+\vspace{0.25cm}
+{FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA,\\ INFORMÁTICA Y MECÁNICA\par}
+\vspace{0.15cm}
+{ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
 
-Presentado por:\\
-\hspace*{1em}{\large\scshape Br. Celia Quispe Quispe}\\[0.7em]
-\hspace*{1em}{\large\scshape Br. Isel Yuliana Ticona Quispe}
-
-Asesor:\\
-\hspace*{1em}{\large\scshape Mgt. Raul Huillca Huallparimachi}
-\end{minipage}
-\end{flushleft}
+\vspace{0.8cm}
+% ---- Escudo ----
+\includegraphics[width=4.6cm]{imagenes/logo.png}\par
 
 \vfill
-\begin{center}
-\lugarFecha
+% ---- Título entre líneas ----
+\rule{\textwidth}{0.8pt}\par
+\vspace{0.35cm}
+{\bfseries\large\linespread{1.3}\selectfont
+``{\color{tituloazul}DETECCIÓN Y CLASIFICACIÓN DE LA RANCHA (\textit{PHYTOPHTHORA INFESTANS})}
+{\color{titulorojo}EN CULTIVOS DE PAPA YUNGAY}
+{\color{tituloamarillo}MEDIANTE REDES NEURONALES CONVOLUCIONALES}
+{\color{titulorojo}EN ANTA, CUSCO}''\par}
+\vspace{0.35cm}
+\rule{\textwidth}{2pt}\par
+
+\vfill
+% ---- Datos (rótulos en negrita, datos en letra normal) ----
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l@{\hspace{3.5em}}l@{}}
+\multicolumn{2}{@{}l}{\textbf{Para optar al título profesional de:}} \\
+\multicolumn{2}{@{}l}{\hspace{1.5em}\MakeUppercase{\gradoTitulo}} \\[0.6em]
+\textbf{Presentado por:} & \textbf{Código:} \\
+\tesistaUNO & \codigoUNO \\
+\tesistaDOS & \codigoDOS \\[0.6em]
+\textbf{Asesor:} & \\
+\asesor & \\
+\end{tabular}
+
+\vfill
+% ---- Lugar y año ----
+{\bfseries\lugarFecha\par}
 \end{center}
 \clearpage

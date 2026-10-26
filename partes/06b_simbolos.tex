@@ -1,9 +1,22 @@
 \chapter*{Símbolos}
 \addcontentsline{toc}{chapter}{Símbolos}
 
-\noindent
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{@{}p{3cm}p{11.8cm}@{}}
+% Tabla en formato APA 7 (número en negrita, título en cursiva, solo líneas horizontales).
+% Es "longtable" para que pueda continuar en la página siguiente si no entra.
+{\linespread{1}\selectfont\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{3.2cm}p{12.2cm}@{}}
+\caption{Lista de símbolos}\label{tab:simbolos}\\
+\toprule
+\multicolumn{1}{c}{Símbolo} & \multicolumn{1}{c}{Descripción} \\
+\midrule
+\endfirsthead
+\caption[]{Lista de símbolos (continuación)}\\
+\toprule
+\multicolumn{1}{c}{Símbolo} & \multicolumn{1}{c}{Descripción} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
 $K$ & Número de clases ($K=3$: hoja sana, severidad media y severidad alta). \\
 $N$ & Número de imágenes del conjunto considerado. \\
 $i,\;j,\;k$ & Índices de imagen ($i$) y de clase ($j$, $k$). \\
@@ -25,5 +38,4 @@ $P_k$ & Precisión de la clase $k$. \\
 $R_k$ & Exhaustividad de la clase $k$. \\
 $F1_k$ & Puntuación F1 de la clase $k$. \\
 $F1_{\mathrm{macro}}$ & Promedio de la puntuación F1 de todas las clases. \\
-\end{tabular}
-\renewcommand{\arraystretch}{1}
+\end{longtable}}
