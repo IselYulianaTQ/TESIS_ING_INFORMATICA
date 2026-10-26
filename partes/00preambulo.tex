@@ -98,6 +98,9 @@
 \titlespacing*{\section}{0pt}{0pt}{0pt}
 \titlespacing*{\subsection}{0pt}{0pt}{0pt}
 \titlespacing*{\subsubsection}{\parindent}{0pt}{0.5em}
+% nivel 5 = \paragraph{Título.} (con sangría, negrita cursiva; el texto sigue en la misma línea)
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\paragraph}{\parindent}{0pt}{0.5em}
 \setcounter{secnumdepth}{3}   % numerar hasta 1.1.1.1
 \setcounter{tocdepth}{3}      % el índice muestra hasta 1.1.1.1
 
