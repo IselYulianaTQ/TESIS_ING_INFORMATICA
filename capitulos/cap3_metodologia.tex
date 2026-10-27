@@ -52,6 +52,8 @@ Para comparar las dos arquitecturas se plantean las siguientes hipótesis estad�
 
 \paragraph{Nivel de significancia y prueba.} Se fija un nivel de significancia $\alpha = 0.05$. Se usará una prueba $t$ de Student pareada sobre las puntuaciones F1 (y la exactitud) de ambos modelos en cada uno de los $k = 5$ pliegues de la validación cruzada, ya que se trata de mediciones apareadas sobre las mismas particiones. Si $p < 0.05$, se rechaza $H_0$ en favor de $H_1$. Si las diferencias no cumplen el supuesto de normalidad, se aplicará la prueba no paramétrica de Wilcoxon de rangos con signo. Cabe señalar una limitación: los pliegues de una validación cruzada no son del todo independientes, lo que puede inflar el error tipo I de la prueba $t$ pareada; si fuera necesario reforzar el contraste, se considerará la prueba 5x2cv propuesta por \citet{dietterich1998}.
 
+\paragraph{Contraste de las hipótesis específicas.} La hipótesis específica 1 se verificará de forma descriptiva, mediante el análisis exploratorio de las características visuales (coloración, extensión y distribución de las lesiones) de las imágenes de cada categoría. La hipótesis específica 2 se contrastará con el mismo procedimiento estadístico: para cada arquitectura se comparará la exactitud obtenida con y sin aumento de datos en los cinco pliegues, mediante la prueba $t$ de Student pareada (o la de Wilcoxon) con $\alpha = 0.05$. La hipótesis específica 3 corresponde a las hipótesis estadísticas $H_0$ y $H_1$ planteadas arriba.
+
 % *************************************
 % **  3.2 TIPO Y NIVEL
 % *************************************
@@ -62,7 +64,7 @@ La investigación es de tipo \textbf{aplicado}. El tipo expresa la finalidad pri
 
 Esta clasificación se sustenta en cinco puntos:
 \begin{itemize}
-	\item \textbf{Correspondencia con el problema:} el problema es práctico (decisiones fitosanitarias tardías y pérdidas económicas) y el estudio busca una herramienta que lo atienda.
+	\item \textbf{Correspondencia con el problema:} el problema es práctico (decisiones fitosanitarias tardías y pérdidas económicas) y el estudio busca una solución tecnológica que lo atienda.
 	\item \textbf{Correspondencia con los objetivos:} el objetivo general (detectar y clasificar la severidad de la rancha) y los específicos (caracterizar, implementar y evaluar) son de naturaleza aplicativa.
 	\item \textbf{Fundamentación teórica:} la clasificación se apoya en la fuente metodológica citada.
 	\item \textbf{Justificación frente a otro tipo:} no es básica, porque no pretende explicar fenómenos ni aportar a la teoría general del aprendizaje profundo.
@@ -122,12 +124,12 @@ La Tabla~\ref{tab:matriz-decision} resume las alternativas que se consideraron y
 % **  3.3 DISEÑO
 % *************************************
 \section{Diseño de investigación}\label{sec:diseno}
-El diseño es \textbf{experimental comparativo, de corte transversal}, en concordancia con el enfoque cuantitativo y el alcance explicativo: la arquitectura del modelo se manipula como variable independiente y se observa su efecto sobre las métricas de desempeño, en un único ciclo de entrenamiento y evaluación bajo condiciones controladas. El diseño comprende cuatro fases sucesivas:
+El diseño es \textbf{experimental comparativo, de corte transversal}, en concordancia con el enfoque cuantitativo y el alcance explicativo: la arquitectura del modelo se manipula como variable independiente y se observa su efecto sobre las métricas de desempeño. El desarrollo de los modelos será iterativo (sección~\ref{sec:procedimiento}), pero la evaluación comparativa final se hará una sola vez y bajo condiciones controladas, lo que le da el carácter transversal. El diseño comprende cuatro fases sucesivas:
 
 \begin{description}
 	\item[Fase 1. Construcción del conjunto de datos.] Recolección de imágenes propias en parcelas de la provincia de Anta, complementadas con imágenes seleccionadas de PlantVillage. Etiquetado manual en las tres categorías de severidad, con apoyo de criterio agronómico, y análisis exploratorio de datos para conocer la distribución de las clases y detectar si hay desbalance.
 	\item[Fase 2. Preprocesamiento y aumento de datos.] Redimensionamiento, normalización, corrección de iluminación y aumento de datos (rotación, volteo horizontal, ajuste de brillo y contraste, recorte aleatorio) para incrementar la variabilidad del conjunto de entrenamiento y mitigar el desbalance de clases.
-	\item[Fase 3. Entrenamiento y comparación de modelos.] Implementación de EfficientNet-B0 y ResNet-50 preentrenadas, mediante transferencia de aprendizaje con ajuste fino (\textit{fine-tuning}) de las capas finales, bajo idénticas condiciones (mismo conjunto de datos, misma partición y mismo entorno de cómputo).
+	\item[Fase 3. Entrenamiento y comparación de modelos.] Implementación de EfficientNet-B0 y ResNet-50 preentrenadas, mediante transferencia de aprendizaje con ajuste fino (\textit{fine-tuning}) progresivo, empezando por las capas finales, bajo idénticas condiciones (mismo conjunto de datos, misma partición y mismo entorno de cómputo). Cada arquitectura se entrenará con y sin aumento de datos.
 	\item[Fase 4. Evaluación comparativa.] Cálculo de exactitud, precisión, exhaustividad y puntuación F1 sobre el conjunto de prueba para ambas arquitecturas, con análisis de matrices de confusión por clase y selección del modelo de mejor desempeño.
 \end{description}
 
@@ -185,15 +187,17 @@ Para cada variable se considera la \textbf{dimensión}, que es un componente esp
 La población está conformada por todas las hojas de las plantas de papa variedad Yungay cultivadas en la provincia de Anta, Cusco, que pueden presentar distintos niveles de severidad de rancha durante la temporada de lluvias, de la que depende la mayor parte de la campaña de papa en el país \citep{midagri2024}.
 
 \subsection{Muestra}
-La muestra es un conjunto de imágenes digitales de hojas de papa Yungay, tomadas con un dispositivo móvil convencional en parcelas de la provincia de Anta y complementadas con imágenes seleccionadas del conjunto público PlantVillage (disponible en Kaggle), que corresponden a las tres categorías del estudio: hoja sana, severidad media y severidad alta.
+La muestra es un conjunto de imágenes digitales de hojas de papa Yungay, tomadas con un dispositivo móvil convencional en parcelas de la provincia de Anta, que corresponden a las tres categorías del estudio: hoja sana, severidad media y severidad alta.
+
+\paragraph{Imágenes complementarias.} Para ampliar el entrenamiento se agregarán imágenes seleccionadas del conjunto público PlantVillage (disponible en Kaggle). Estas imágenes no forman parte de la muestra, porque no provienen de la población de estudio y fueron tomadas en condiciones de laboratorio; por ello, solo se usarán en el entrenamiento. El conjunto de prueba estará formado únicamente por imágenes de campo de Anta, de modo que el desempeño reportado corresponda a condiciones reales, ya que los modelos entrenados con imágenes de laboratorio tienden a perder validez en campo \citep{wu2023}.
 
 \paragraph{Técnica de muestreo.} El muestreo es no probabilístico, por conveniencia e intencional. El propósito no es generalizar estadísticamente los resultados a una población de agricultores, sino construir un conjunto de datos representativo y balanceado para el entrenamiento. Se elegirán parcelas accesibles de distintos sectores de Anta que presenten los tres niveles de severidad, buscando variedad en la iluminación, el ángulo de captura y el estado fenológico de la planta.
 
-\paragraph{Tamaño de muestra estimado.} Se prevé recolectar al menos 1,000 imágenes propias de campo (entre 330 y 350 por clase, aproximadamente) y completarlas con una selección de PlantVillage hasta reunir de 3,000 a 3,600 imágenes en total (de 1,000 a 1,200 por clase) antes del aumento de datos. Este tamaño se definió a partir de la literatura revisada, en la que estudios comparables trabajan con conjuntos de tamaño moderado y transferencia de aprendizaje.
+\paragraph{Tamaño de muestra estimado.} Se prevé recolectar al menos 1,000 imágenes propias de campo (entre 334 y 350 por clase, aproximadamente) y completarlas con una selección de PlantVillage hasta reunir de 3,000 a 3,600 imágenes en total (de 1,000 a 1,200 por clase) antes del aumento de datos. Este tamaño se definió a partir de la literatura revisada, en la que estudios comparables trabajan con conjuntos de tamaño moderado y transferencia de aprendizaje.
 
-\paragraph{Tratamiento del desbalance.} Es posible que las imágenes de campo de la clase severidad alta sean pocas, ya que los productores suelen aplicar fungicida ante los primeros síntomas. Si eso ocurre, se aplicará aumento de datos dirigido a esa clase y se aumentará en la misma proporción el aporte de PlantVillage, dejando constancia del ajuste en el informe final.
+\paragraph{Tratamiento del desbalance.} Es posible que en las parcelas visitadas se encuentren pocas hojas de alguna categoría, por ejemplo, de severidad alta. Si eso ocurre, se aplicará aumento de datos dirigido a esa clase y se aumentará en la misma proporción el aporte de PlantVillage en el entrenamiento, dejando constancia del ajuste en el informe final.
 
-\paragraph{Partición del conjunto de datos.} Se destinará el 80~\% de las imágenes al entrenamiento, el 10~\% a la validación y el 10~\% a la prueba, con una partición estratificada por clase. El conjunto de prueba permanecerá aislado durante todo el entrenamiento, y la validación cruzada $k$-fold ($k = 5$) se aplicará sobre el 90~\% restante, de modo que ambos esquemas no se superpongan.
+\paragraph{Partición del conjunto de datos.} Las imágenes de campo se dividirán de forma estratificada por clase: el 80~\% para el entrenamiento, el 10~\% para la validación y el 10~\% para la prueba. Las imágenes de PlantVillage se sumarán solo a la parte de entrenamiento. El conjunto de prueba permanecerá aislado durante todo el entrenamiento, y la validación cruzada $k$-fold ($k = 5$) se aplicará sobre el resto de los datos, de modo que ambos esquemas no se superpongan. En cada pliegue, las imágenes de PlantVillage permanecerán siempre en la parte de entrenamiento, para que la validación de cada pliegue también se haga solo con imágenes de campo.
 
 % *************************************
 % **  3.6 TÉCNICAS E INSTRUMENTOS
@@ -204,8 +208,8 @@ La muestra es un conjunto de imágenes digitales de hojas de papa Yungay, tomada
 \begin{itemize}
 	\item \textbf{Observación directa y registro fotográfico:} captura de imágenes de hojas en parcelas con dispositivo móvil convencional.
 	\item \textbf{Ficha de registro fotográfico de campo:} instrumento que documenta código de imagen, fecha, sector o parcela, coordenadas, condición climática, estado fenológico, nivel de severidad asignado y dispositivo de captura (Tabla~\ref{tab:ficha}).
-	\item \textbf{Criterio agronómico de etiquetado:} asignación de cada imagen a una de las tres categorías de severidad con apoyo de un especialista.
-	\item \textbf{Descarga y filtrado de PlantVillage:} selección de las imágenes relevantes del conjunto público.
+	\item \textbf{Criterio agronómico de etiquetado:} asignación de cada imagen a una de las tres categorías de severidad con apoyo de un especialista, usando como guía los rangos de área infectada; las imágenes sin acuerdo se descartarán.
+	\item \textbf{Descarga y filtrado de PlantVillage:} selección de las imágenes relevantes del conjunto público y su etiquetado en las tres categorías con el mismo criterio, ya que el conjunto distingue la enfermedad, pero no su nivel de severidad.
 \end{itemize}
 
 \begin{table}[tbp]
@@ -270,7 +274,7 @@ Para desarrollar el modelo se seguirá un ciclo iterativo basado en prototipos, 
 \subsection{Construcción y carga del conjunto de datos}
 \begin{enumerate}[a)]
 	\item Recolección de imágenes en parcelas de Anta durante la temporada de lluvias, con apoyo de criterio agronómico para el etiquetado en las tres categorías.
-	\item Descarga y filtrado de imágenes relevantes de PlantVillage.
+	\item Descarga y filtrado de imágenes relevantes de PlantVillage, y su etiquetado por nivel de severidad.
 	\item Análisis exploratorio: distribución de clases, resolución e iluminación, y detección de valores atípicos o imágenes de baja calidad.
 \end{enumerate}
 
@@ -279,7 +283,7 @@ Para desarrollar el modelo se seguirá un ciclo iterativo basado en prototipos, 
 	\item Redimensionamiento estándar según la entrada de cada arquitectura (224\,$\times$\,224 px).
 	\item Normalización de píxeles y corrección de iluminación mediante OpenCV.
 	\item Aumento de datos: rotación, volteo horizontal, variación de brillo y contraste, y recorte aleatorio.
-	\item Partición estratificada 80/10/10 (entrenamiento, validación y prueba).
+	\item Partición estratificada 80/10/10 de las imágenes de campo (entrenamiento, validación y prueba); las de PlantVillage solo se suman al entrenamiento.
 \end{enumerate}
 
 \subsection{Entrenamiento de modelos}
@@ -292,9 +296,10 @@ Para desarrollar el modelo se seguirá un ciclo iterativo basado en prototipos, 
 
 \subsection{Evaluación comparativa}
 \begin{enumerate}[a)]
-	\item Predicción sobre el conjunto de prueba, que no se habrá usado durante el entrenamiento.
+	\item Predicción sobre el conjunto de prueba, formado solo por imágenes de campo de Anta y no usado durante el entrenamiento.
 	\item Cálculo de exactitud, precisión, exhaustividad y puntuación F1, de forma global y por clase, con matrices de confusión.
 	\item Prueba estadística de comparación entre ambos modelos para contrastar $H_0$ frente a $H_1$ (prueba $t$ pareada sobre los F1 de los cinco pliegues, o Wilcoxon si no hay normalidad), con $\alpha = 0.05$.
+	\item Prueba estadística de comparación de cada arquitectura con y sin aumento de datos, para contrastar la hipótesis específica 2.
 	\item Selección del modelo de mejor desempeño según el criterio de éxito: exactitud superior al 85~\%.
 \end{enumerate}
 
@@ -341,7 +346,7 @@ La Tabla~\ref{tab:matriz} presenta la matriz de consistencia de la investigació
 2. ¿Cómo implementar un \PP{modelo de clasificación de severidad} \TT{basado en CNN (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta}?
 & 2. Implementar un \PP{modelo de clasificación de severidad} \TT{basado en CNN (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta}.
 & 2. El \PP{modelo} \TT{con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta} clasifica con mayor exactitud que sin aumento de datos.
-& Arquitectura; normalización; corrección de iluminación; aumento de datos (con y sin). \\
+& Arquitectura; normalización; corrección de iluminación; aumento de datos (con y sin); prueba \textit{t} pareada. \\
 \addlinespace
 3. ¿En qué medida \PP{el desempeño en la clasificación de severidad} \TT{de EfficientNet-B0 difiere del de ResNet-50} \CC{en hojas de papa Yungay de Anta}?
 & 3. Evaluar en qué medida \PP{el desempeño en la clasificación de severidad} \TT{de EfficientNet-B0 difiere del de ResNet-50} \CC{en hojas de papa Yungay de Anta}.
