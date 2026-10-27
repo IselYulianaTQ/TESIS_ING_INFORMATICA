@@ -27,3 +27,14 @@ Thumbs.db
 desktop.ini
 # Archivos comprimidos (no subir)
 *.zip
+
+# Diapositivas del asesor: material de clase de consulta local (no subir)
+indicaciones/
+
+# Archivos temporales de Office (se crean mientras el archivo esta abierto)
+~$*
+
+# Configuracion local del editor y de Claude (no subir)
+.vscode/
+.claude/
+*-SAVE-ERROR

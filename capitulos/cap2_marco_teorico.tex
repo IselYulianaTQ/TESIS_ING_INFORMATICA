@@ -4,13 +4,65 @@
 % **     2.1 ANTECEDENTES            **
 % *************************************
 \section{Antecedentes de la investigación}
-% Cada antecedente: autor y año (\textcite{clave}), objetivo, metodología, resultados y aporte a esta investigación.
+% Cada antecedente: autor y año, objetivo, metodología, resultados y aporte a esta investigación.
+% Todos los datos fueron verificados en la fuente original (resumen o texto completo).
+Para esta sección se revisaron estudios publicados desde el 2021 que aplican el aprendizaje profundo o la visión artificial a la detección de la rancha o de otras enfermedades de la papa. Se dio prioridad a los trabajos realizados con imágenes de campo y a los desarrollados en el Perú. En total, se presentan siete antecedentes internacionales y seis nacionales, ordenados por año de publicación.
 
 \subsection{Antecedentes internacionales}
-\pendiente{redactar los antecedentes internacionales (p.~ej., \citet{mohanty2016}, \citet{too2019}, \citet{chen2020}) indicando objetivo, metodología, resultados y aporte a esta investigación}
+\citet{gao2021} buscaron reconocer de forma automática las lesiones de rancha en imágenes de campo para cuantificar la severidad de la enfermedad. Su motivación fue que la evaluación visual que hacen los fitomejoradores es lenta, puede ser subjetiva y requiere personal con experiencia. Recolectaron cerca de 500 imágenes RGB de campo de distintos genotipos de papa, con severidades de 0~\% a 70~\%, y a partir de ellas obtuvieron 2,100 imágenes recortadas con las que entrenaron un modelo de aprendizaje profundo que segmenta las lesiones.
+
+\textbf{Aporte a la investigación:} demuestra que la severidad de la rancha puede estimarse con imágenes tomadas en campo, lo que respalda la idea de reemplazar la evaluación visual por un procedimiento automático.
+
+\citet{rashid2021} propusieron un modelo de aprendizaje profundo de dos niveles para reconocer enfermedades en la hoja de papa. En el primer nivel, la red YOLOv5 separa las hojas dentro de la imagen de la planta; en el segundo, una red neuronal convolucional detecta el tizón temprano y el tizón tardío. El modelo se entrenó y probó con 4,062 imágenes recolectadas en Punjab Central, en Pakistán, y alcanzó una exactitud de 99.75~\%. Al evaluarlo también con el conjunto PlantVillage, los autores obtuvieron resultados favorables frente a otros modelos, tanto en exactitud como en costo computacional.
+
+\textbf{Aporte a la investigación:} muestra que conviene aislar primero la hoja del resto de la imagen antes de clasificarla, un paso que puede mejorar el desempeño con fotografías de campo.
+
+\citet{li2022} propusieron un método para detectar el tizón temprano y el tizón tardío en hojas de papa con fondos complejos, como los que se encuentran en el campo. El método tiene tres etapas: primero separa cada hoja del fondo mediante segmentación de instancias (Mask R-CNN); luego clasifica cada hoja (VGG16, ResNet-50 e InceptionV3), y finalmente delimita las zonas enfermas mediante segmentación semántica (UNet, PSPNet y DeepLabV3+). Trabajaron con 500 imágenes de campo tomadas en la estación experimental de la Universidad Agrícola de Hebei, en China, que ampliaron con aumento de datos. En la clasificación, VGG16 obtuvo una exactitud de 95.33~\% y ResNet-50, de 94.67~\%; en la segmentación de las lesiones, el mejor resultado fue el de UNet, con una intersección sobre unión media de 89.91~\%.
+
+\textbf{Aporte a la investigación:} demuestra que ResNet-50 clasifica con buena exactitud hojas de papa fotografiadas en campo y que es posible delimitar el área enferma, lo cual es la base para estimar la severidad.
+
+\citet{shaheed2023} propusieron EfficientRMT-Net, un modelo que combina ResNet-50 con transformadores de visión para clasificar las hojas de papa en tres clases: hoja sana, tizón temprano y tizón tardío. Con el subconjunto de papa del conjunto público PlantVillage lograron una exactitud de 97.6~\%, y al probar el modelo con hojas de tomate y de vid obtuvieron 91.3~\% y 90~\%, respectivamente.
+
+\textbf{Aporte a la investigación:} confirma que ResNet-50 es eficaz como extractor de características en hojas de papa. Sin embargo, como el estudio usa imágenes de laboratorio, queda pendiente saber cómo se comporta con imágenes de campo.
+
+\citet{wu2023} se ocuparon de un problema frecuente: los modelos de reconocimiento de enfermedades pierden validez cuando se aplican a imágenes obtenidas en condiciones distintas a las del entrenamiento, como sucede al pasar del laboratorio al campo. Para enfrentarlo, propusieron un método de adaptación de dominio no supervisada llamado MSUN, que alcanzó exactitudes de 56.06~\% en PlantDoc, 72.31~\% en Plant-Pathology, 96.78~\% en Corn-Leaf-Diseases y 50.58~\% en Tomato-Leaf-Diseases, mejores que las de otras técnicas de adaptación de dominio.
+
+\textbf{Aporte a la investigación:} pone en evidencia lo difícil que es llevar a condiciones reales un modelo entrenado en laboratorio, lo que justifica construir un conjunto de imágenes propio, tomado en campo.
+
+\citet{li2024} se propusieron detectar hojas de papa con rancha en ambientes complejos, donde las hojas aparecen superpuestas, dañadas o parcialmente ocultas, con un modelo liviano capaz de funcionar en dispositivos de bajo costo. Reunieron 2,592 imágenes, tomadas en campos de cultivo de la provincia de Yunnan, en China, y obtenidas de internet, y las ampliaron a 19,950 mediante aumento de datos. Después modificaron la red YOLOv5 incorporando una red base ShuffleNetV2, módulos de atención y una red piramidal de características bidireccional. Con estos cambios, el modelo redujo sus parámetros de 7.02 a 3.87 millones, procesó 51 imágenes por segundo y alcanzó una precisión promedio de 77.65~\%, frente al 74.43~\% del modelo original.
+
+\textbf{Aporte a la investigación:} muestra que los fondos complejos de las imágenes de campo reducen el desempeño en comparación con las de laboratorio y que los modelos livianos facilitan su uso en dispositivos móviles.
+
+\citet{yuan2025} propusieron un método liviano para graduar la severidad de la rancha en hojas de papa y reemplazar así la evaluación manual, que es subjetiva y toma mucho tiempo. Su modelo combina una red YOLOv8 mejorada, que localiza cada hoja, con una red UNet3Plus, que segmenta el área infectada. Según la proporción de área infectada, la severidad se clasifica en seis niveles, que van desde una infección despreciable (hasta 0.1~\%) hasta una infección severa (más del 50~\%). Con conjuntos de datos reales, el modelo logró una precisión de 95.73~\% al localizar las hojas y una intersección sobre unión media de 82.65~\% al segmentar el área infectada, con menos parámetros y un menor costo computacional.
+
+\textbf{Aporte a la investigación:} es el antecedente más próximo en lo que respecta a la clasificación por niveles de severidad, y su escala, basada en el porcentaje de área foliar infectada, sirve de referencia para definir las categorías de este estudio.
 
 \subsection{Antecedentes nacionales}
-\pendiente{redactar los antecedentes nacionales (p.~ej., \citet{cairampoma2026}, \citet{davila2026}) y, si las hubiera, tesis de la UNSAAC, indicando objetivo, metodología, resultados y aporte}
+\citet{bobadilla2023} desarrollaron un sistema de visión artificial basado en redes neuronales para identificar los defectos que causa el gusano blanco (\textit{Premnotrypes vorax}) en tubérculos de papa de las variedades Yungay y Huevo de indio. El sistema se programó en Python con TensorFlow, bajo un enfoque cuantitativo y experimental, y clasificó correctamente el 96.33~\% de los tubérculos de papa Yungay y el 95.12~\% de los de papa Huevo de indio.
+
+\textbf{Aporte a la investigación:} es un antecedente peruano de visión artificial aplicado a la variedad Yungay, aunque se centra en los tubérculos y en una plaga, no en las hojas ni en la rancha.
+
+\citet{quispe2025} evaluaron la red neuronal convolucional ResNet-9 para identificar el tizón temprano y el tizón tardío en hojas de papa. Utilizaron 12,009 imágenes del repositorio PlantVillage, disponibles en Kaggle, repartidas en tres clases (tizón temprano, tizón tardío y hoja sana). El modelo, entrenado en Google Colab, alcanzó una exactitud de 99.55~\%.
+
+\textbf{Aporte a la investigación:} confirma el buen desempeño de las arquitecturas residuales para clasificar la rancha y la utilidad de Google Colab como entorno de entrenamiento. No obstante, al trabajar solo con imágenes de laboratorio, no permite conocer el comportamiento del modelo en campo.
+
+\citet{chipa2026}, de la Universidad Nacional Micaela Bastidas de Apurímac, compararon cinco arquitecturas de redes neuronales convolucionales para clasificar las enfermedades foliares de la papa: tres preentrenadas (ResNet-50, MobileNet y VGG16) y dos entrenadas desde cero (AlexNet y LeNet-5). Trabajaron con 6,691 imágenes de repositorios públicos de Kaggle, divididas en cinco clases (tizón temprano, tizón tardío, virus del enrollamiento de la hoja, virus del mosaico y hojas sanas), y probaron distintos tamaños de lote, optimizadores y números de épocas. El mejor desempeño lo obtuvo VGG16, con 99.87~\%, y con ese modelo desarrollaron una aplicación móvil para la detección en tiempo real.
+
+\textbf{Aporte a la investigación:} es un antecedente del sur andino que compara arquitecturas preentrenadas, entre ellas ResNet-50, y que lleva el modelo a una aplicación móvil. Al igual que otros trabajos, sin embargo, se basa en imágenes de repositorios públicos y no en imágenes de campo.
+
+\citet{sanchez2026} desarrollaron una técnica de aprendizaje automático para detectar la rancha en hojas de papa. Su modelo, basado en ResNet-50, se construyó mediante transferencia de aprendizaje y ajuste fino, con 2,059 imágenes tomadas con un dispositivo móvil convencional en el caserío Sapalí, en Cajamarca. En el conjunto de prueba obtuvo una exactitud de 93~\%, una precisión de 94~\%, una exhaustividad de 92~\%, una puntuación F1 de 93~\% y un área bajo la curva (AUC) de 0.9852. Con estos resultados, los autores concluyeron que la técnica es eficaz para diagnosticar la rancha de forma automatizada sin necesidad de equipos de captura avanzados.
+
+\textbf{Aporte a la investigación:} es el antecedente más cercano a este estudio, ya que aplica transferencia de aprendizaje con ResNet-50 sobre imágenes de campo peruanas tomadas con celular. La diferencia es que la presente investigación clasifica tres niveles de severidad y compara dos arquitecturas en la variedad Yungay de Anta.
+
+\citet{cairampoma2026} propusieron un método automatizado basado en Mask R-CNN para identificar lesiones de rancha en los foliolos de la papa. Las imágenes se tomaron con un dron a unos 3~m de altura, durante la temporada de lluvias, en parcelas de Huasahuasi, en los Andes centrales del Perú. De 100 fotografías obtuvieron 200 imágenes, y destinaron el 75~\% al entrenamiento y el 25~\% a la validación. El modelo, con una red base ResNet-101, alcanzó una exactitud de 73.5~\%.
+
+\textbf{Aporte a la investigación:} confirma que es viable detectar la rancha con aprendizaje profundo en campos andinos; a la vez, el número reducido de imágenes deja ver que hace falta un conjunto de datos más grande.
+
+\citet{davila2026} abordaron la detección de \textit{Phytophthora infestans} en hojas de papa peruanas mediante segmentación semántica, con una arquitectura U-Net y tres codificadores: ResNet-50, EfficientNet-B0 y MobileNetV2. Usaron imágenes del Centro Internacional de la Papa y organizaron el trabajo en cuatro fases: adquisición del conjunto de datos, preprocesamiento, entrenamiento y evaluación. El mejor desempeño fue el de ResNet-50, con una intersección sobre unión (IoU) de 0.94 al segmentar la hoja y de 0.89 al segmentar las lesiones.
+
+\textbf{Aporte a la investigación:} utiliza las mismas arquitecturas que se compararán en este estudio, aunque con otro propósito: la segmentación, y no la clasificación por niveles de severidad.
+
+Por último, en la revisión no se encontraron antecedentes locales, es decir, estudios realizados en la región Cusco que apliquen el aprendizaje profundo a la evaluación de la rancha en la papa.
 
 % *************************************
 % **     2.2 BASES TEÓRICAS          **
@@ -23,13 +75,20 @@
 \subsection{Fundamentos agronómicos}
 
 \subsubsection{El cultivo de papa y la variedad Yungay}
-\pendiente{características del cultivo de papa y de la variedad Yungay, con fuentes verificadas}
+La papa es un cultivo transitorio cuyo periodo vegetativo dura alrededor de seis meses. En el Perú, el 61.8~\% de su superficie se cultiva bajo secano, de modo que la campaña empieza cuando llegan las lluvias: el 83.9~\% de la superficie se siembra entre julio y diciembre, y el 79.1~\% se cosecha entre enero y junio del año siguiente \citep{midagri2024}.
+
+La variedad Yungay surgió de los trabajos de mejoramiento genético que dirigió el ingeniero Carlos Ochoa Nieves en la Universidad Nacional Agraria La Molina. En 1971, uno de los híbridos más destacados, identificado como KB-103, recibió el nombre de Yungay \citep{agraria2021yungay}. Esta variedad se cosecha entre seis y siete meses después de la siembra, produce de 15 a 30 tubérculos por planta y sobresale por su alta productividad y su tolerancia a la sequía. Según un estudio del Centro Internacional de la Papa presentado en el 2018, es la variedad más adoptada por los agricultores peruanos: ocupa el 22~\% de la superficie de papa del país, unas 60 mil hectáreas \citep{agraria2021yungay}.
 
 \subsubsection{La rancha (\textit{Phytophthora infestans})}
-\pendiente{agente causal, síntomas en la hoja, ciclo de la enfermedad y condiciones que la favorecen}
+La rancha, también llamada tizón tardío, es causada por el oomiceto \textit{Phytophthora infestans}. Más de 170 años después de la Gran Hambruna Irlandesa, continúa siendo la enfermedad más destructiva de la producción de papa en el mundo, y sus pérdidas, junto con los costos de control, pueden llegar a 10,000 millones de dólares al año. Para manejarla se usan estrategias integradas que combinan el control químico con variedades resistentes \citep{dongzhou2022}. Su aparición está muy ligada al clima; en el Perú, por ejemplo, las anomalías de temperatura y de lluvias de la campaña agrícola 2023/2024 crearon condiciones favorables para la rancha en la sierra norte \citep{midagri2024}.
+
+En la hoja, la rancha aparece primero como zonas de color verde claro o verde oliva que pronto se tornan de color marrón negruzco y adquieren un aspecto húmedo y aceitoso. El tizón temprano, otra enfermedad foliar común de la papa, se presenta de manera distinta: produce manchas pequeñas y agrupadas, redondas o irregulares, de color marrón oscuro o negro \citep{li2022}. Reconocer estas diferencias es importante para que el modelo no confunda una enfermedad con la otra. Conforme avanza la severidad, la hoja pasa de mostrar una ligera decoloración y algunas manchas a presentar un daño considerable y, al final, un deterioro severo; el cambio se nota tanto en el color como en la superficie afectada \citep{yuan2025}. Esta progresión visual es la que permite clasificar las imágenes según su nivel de severidad.
 
 \subsubsection{Evaluación de la severidad de la rancha}
-\pendiente{cómo se mide la severidad y criterio para definir las categorías hoja sana, severidad media y severidad alta}
+La severidad de una enfermedad es la proporción o el porcentaje de tejido enfermo visible respecto del total del tejido del cultivo \citep{ngugi2024}. En fitopatología se estima principalmente a simple vista; aunque ya existen sensores capaces de medirla, la observación visual sigue siendo el método predominante, sobre todo en el trabajo de campo \citep{bock2022}. Desde 1892, año en que Cobb elaboró diagramas para orientar la estimación de la severidad de la roya del trigo, se han creado escalas y diagramas de área estándar para hacer más exactas estas estimaciones. Aun así, la exactitud sigue dependiendo del evaluador, es decir, de su experiencia, su habilidad y su entrenamiento \citep{bock2022}. En el caso de la rancha, la evaluación visual es lenta, puede ser subjetiva y requiere personal con experiencia, mientras que la segmentación automática de las lesiones en imágenes permite estimar la severidad con rapidez \citep{gao2021}. Con todo, el uso del aprendizaje profundo para estimar la severidad de las enfermedades de los cultivos es todavía un área poco explorada \citep{ngugi2024}.
+
+Para graduar la severidad de la rancha a partir de imágenes, \citet{yuan2025} utilizaron una escala basada en la proporción de área foliar infectada: infección despreciable (hasta 0.1~\%), síntomas iniciales (de 0.1~\% a 10~\%), infección moderada (de 10~\% a 50~\%) e infección severa (más del 50~\%). Con esta escala como referencia, en la presente investigación las hojas se agruparán en tres categorías: \textbf{hoja sana}, cuando no hay síntomas visibles de rancha (área infectada de hasta 0.1~\%); \textbf{severidad media}, cuando el área infectada es mayor a 0.1~\% y no pasa del 50~\%; y \textbf{severidad alta}, cuando el área infectada supera el 50~\% de la hoja. Cada imagen se asignará a su categoría con el apoyo del especialista agronómico.
+% NOTA: los umbrales son una propuesta basada en Yuan et al. (2025); confirmar con el asesor y el especialista.
 
 % *************************************
 % **  2.2.2 FUND. COMPUTACIONALES  **
@@ -37,10 +96,10 @@
 \subsection{Fundamentos computacionales}
 
 \subsubsection{Visión por computadora}
-\pendiente{definición de visión por computadora y su aplicación al diagnóstico de enfermedades en cultivos}
+Identificar enfermedades en los cultivos a partir de imágenes requiere técnicas de visión artificial para adquirir y analizar esas imágenes, y en este campo el aprendizaje profundo ha tenido un impacto considerable \citep{ngugi2024}. Detectar enfermedades en las plantas de forma manual toma tiempo y se presta a errores; por eso se han incorporado el aprendizaje automático y el aprendizaje profundo, y dentro de ellos las redes neuronales convolucionales han resultado especialmente adecuadas para detectar enfermedades en las hojas \citep{shoaib2023}. Estas técnicas, sin embargo, todavía enfrentan dificultades relacionadas con la disponibilidad de datos y la calidad de las imágenes \citep{shoaib2023}.
 
 \subsubsection{Redes neuronales convolucionales}
-Una red neuronal convolucional procesa la imagen de entrada $\mathbf{x}$ mediante una secuencia de capas convolucionales, funciones de activación y operaciones de reducción espacial (\textit{pooling}), que extraen de forma jerárquica características visuales cada vez más abstractas, como bordes, texturas y patrones de lesión. Las últimas capas transforman esas características en una puntuación $z_{ik}$ por clase, que la función \textit{softmax} convierte en probabilidades (ecuación~\ref{eq:softmax}). Durante el entrenamiento se minimiza la entropía cruzada categórica entre las etiquetas reales y las probabilidades predichas (ecuación~\ref{eq:xent}).
+Una red neuronal convolucional procesa la imagen de entrada $\mathbf{x}$ a través de una serie de capas convolucionales, funciones de activación y operaciones de reducción espacial (\textit{pooling}). Estas capas extraen, de manera jerárquica, características visuales cada vez más abstractas: primero bordes, luego texturas y, después, patrones de lesión. Las últimas capas convierten esas características en una puntuación $z_{ik}$ por clase, y la función \textit{softmax} las transforma en probabilidades (ecuación~\ref{eq:softmax}). Durante el entrenamiento, la red ajusta sus parámetros para minimizar la entropía cruzada categórica entre las etiquetas reales y las probabilidades predichas (ecuación~\ref{eq:xent}). Este tipo de arquitecturas ha evolucionado de forma constante, desde AlexNet hasta redes más recientes como HRNet \citep{alzubaidi2021}.
 \begin{equation}\eqcaption{Función \textit{softmax}}\label{eq:softmax}
 p_{ik}=\frac{e^{z_{ik}}}{\sum_{j=1}^{K} e^{z_{ij}}}
 \end{equation}
@@ -50,7 +109,7 @@ p_{ik}=\frac{e^{z_{ik}}}{\sum_{j=1}^{K} e^{z_{ij}}}
 donde $K=3$ es el número de clases, $N$ el número de imágenes, $\theta$ el conjunto de parámetros de la red e $y_{ik}$ vale 1 si la imagen $i$ pertenece a la clase $k$ y 0 en caso contrario.
 
 \subsubsection{Transferencia de aprendizaje}
-La transferencia de aprendizaje consiste en reutilizar el conocimiento adquirido por un modelo entrenado en una tarea de origen para resolver una tarea de destino \citep{pan2010}. En este estudio se partirá de modelos preentrenados sobre el conjunto ImageNet \citep{deng2009}, se sustituirá la capa final de clasificación por una de tres salidas (hoja sana, severidad media y severidad alta) y se ajustarán los pesos con el dataset construido (figura~\ref{fig:transfer}). Esta estrategia reduce los requerimientos de datos y de cómputo frente a un entrenamiento desde cero, y ha mostrado buenos resultados en la identificación de enfermedades en plantas \citep{chen2020,too2019}. El ajuste fino (\textit{fine-tuning}) de las capas superiores o de toda la red se definirá durante la experimentación.
+La transferencia de aprendizaje consiste en aprovechar lo que un modelo aprendió en una tarea de origen para resolver una tarea de destino \citep{zhuang2021}. En este estudio se partirá de modelos preentrenados con el conjunto ImageNet \citep{deng2009}: se reemplazará su capa final de clasificación por otra de tres salidas (hoja sana, severidad media y severidad alta) y se ajustarán los pesos con el conjunto de datos construido (figura~\ref{fig:transfer}). Frente a un entrenamiento desde cero, esta estrategia necesita menos datos y menos cómputo, y ya ha dado buenos resultados en la identificación de enfermedades de la papa \citep{shaheed2023,sanchez2026}. Durante la experimentación se decidirá si el ajuste fino (\textit{fine-tuning}) se aplica solo a las capas superiores o a toda la red.
 
 \begin{figure}[tbp]
 	\caption{Esquema de transferencia de aprendizaje}
@@ -70,10 +129,10 @@ La transferencia de aprendizaje consiste en reutilizar el conocimiento adquirido
 \end{figure}
 
 \subsubsection{Preprocesamiento y aumento de datos}
-Las imágenes se redimensionarán a la resolución de entrada de cada red, se tratarán en formato RGB y se normalizarán con los valores de media y desviación estándar empleados en el preentrenamiento. Se aplicará además una corrección de iluminación para atenuar las variaciones de luz natural a lo largo de la jornada. Para ampliar de forma artificial la variabilidad del conjunto de entrenamiento y reducir el sobreajuste, se aplicarán transformaciones como rotaciones, volteos, recortes aleatorios y variaciones de brillo y contraste \citep{shorten2019}, únicamente sobre el conjunto de entrenamiento.
+Antes del entrenamiento, las imágenes se redimensionarán a la resolución de entrada de cada red, se trabajarán en formato RGB y se normalizarán con la media y la desviación estándar usadas en el preentrenamiento. También se aplicará una corrección de iluminación para reducir el efecto de los cambios de luz natural a lo largo del día. Además, para dar más variedad al conjunto de entrenamiento y disminuir el sobreajuste, se aplicarán transformaciones como rotaciones, volteos, recortes aleatorios y cambios de brillo y contraste \citep{mumuni2022}. Estas transformaciones se aplicarán únicamente al conjunto de entrenamiento.
 
 \subsubsection{Métricas de evaluación}
-El desempeño se evaluará a partir de la matriz de confusión (tabla~\ref{tab:confusion}), donde $n_{ij}$ es el número de imágenes de la clase real $i$ que el modelo asigna a la clase $j$.
+Ninguna métrica, por sí sola, refleja todas las cualidades que se esperan de un modelo de clasificación; por ello, se recomienda reportar varias a la vez \citep{hicks2022}. El desempeño se evaluará a partir de la matriz de confusión (tabla~\ref{tab:confusion}), en la que $n_{ij}$ es el número de imágenes de la clase real $i$ que el modelo asigna a la clase $j$.
 
 \begin{table}[tbp]
 	\caption{Estructura de la matriz de confusión para las tres clases}
@@ -92,7 +151,7 @@ El desempeño se evaluará a partir de la matriz de confusión (tabla~\ref{tab:c
 	\end{tabular}
 \end{table}
 
-A partir de ella se calculan la exactitud (ecuación~\ref{eq:exactitud}) y, para cada clase $k$, la precisión (ecuación~\ref{eq:precision}), la exhaustividad (ecuación~\ref{eq:recall}) y la puntuación F1 (ecuación~\ref{eq:f1}); el promedio de esta última entre clases se obtiene con la ecuación~\ref{eq:f1macro}.
+Con esta matriz se calcula la exactitud (ecuación~\ref{eq:exactitud}) y, para cada clase $k$, la precisión (ecuación~\ref{eq:precision}), la exhaustividad (ecuación~\ref{eq:recall}) y la puntuación F1 (ecuación~\ref{eq:f1}). El promedio de la puntuación F1 de todas las clases se obtiene con la ecuación~\ref{eq:f1macro}.
 \begin{equation}\eqcaption{Exactitud}\label{eq:exactitud}
 \mathrm{Exactitud}=\frac{\sum_{k=1}^{K} n_{kk}}{N}
 \end{equation}
@@ -115,7 +174,7 @@ F1_{\mathrm{macro}}=\frac{1}{K}\sum_{k=1}^{K} F1_k
 \section{Arquitecturas seleccionadas}\label{sec:arquitecturas}
 
 \subsection{ResNet-50}
-ResNet-50 es una red residual de 50 capas propuesta por \citet{he2016}. Su aporte principal son las conexiones residuales: en lugar de aprender directamente una transformación, cada bloque aprende una función residual $\mathcal{F}$ y la suma a su entrada (ecuación~\ref{eq:residual}), lo que facilita el entrenamiento de redes profundas. La figura~\ref{fig:residual} muestra un bloque de tipo cuello de botella (\textit{bottleneck}), formado por convoluciones de $1{\times}1$, $3{\times}3$ y $1{\times}1$.
+ResNet-50 es una red residual de 50 capas propuesta por \citet{he2016}. Su principal aporte son las conexiones residuales: cada bloque, en lugar de aprender directamente una transformación, aprende una función residual $\mathcal{F}$ y la suma a su propia entrada (ecuación~\ref{eq:residual}). Gracias a ello, es más fácil entrenar redes profundas. En la figura~\ref{fig:residual} se observa un bloque de tipo cuello de botella (\textit{bottleneck}), compuesto por convoluciones de $1{\times}1$, $3{\times}3$ y $1{\times}1$.
 \begin{equation}\eqcaption{Bloque residual}\label{eq:residual}
 \mathbf{h}=\mathcal{F}(\mathbf{x},\{W_i\})+\mathbf{x}
 \end{equation}
@@ -146,27 +205,30 @@ ResNet-50 es una red residual de 50 capas propuesta por \citet{he2016}. Su aport
 \end{figure}
 
 \subsection{EfficientNet-B0}
-EfficientNet-B0, propuesta por \citet{tan2019}, es la red base de la familia EfficientNet. Emplea bloques de convolución de cuello de botella invertido móvil (MBConv) con módulos de compresión y excitación (SE) y se caracteriza por un escalamiento compuesto de la profundidad $d$, el ancho $w$ y la resolución $r$ mediante un único coeficiente $\phi$ (ecuación~\ref{eq:scaling}). En este estudio se utilizará la variante B0, la de menor tamaño de la familia.
+EfficientNet-B0, propuesta por \citet{tan2019}, es la red base de la familia EfficientNet. Está formada por bloques de convolución de cuello de botella invertido móvil (MBConv) con módulos de compresión y excitación (SE). Lo que la distingue es el escalamiento compuesto: la profundidad $d$, el ancho $w$ y la resolución $r$ de la red crecen de forma equilibrada a partir de un único coeficiente $\phi$ (ecuación~\ref{eq:scaling}). En este estudio se usará la variante B0, que es la más pequeña de la familia.
 \begin{equation}\eqcaption{Escalamiento compuesto de EfficientNet}\label{eq:scaling}
 d=\alpha^{\phi},\quad w=\beta^{\phi},\quad r=\gamma^{\phi},\qquad \text{sujeto a }\ \alpha\cdot\beta^{2}\cdot\gamma^{2}\approx 2,\ \ \alpha,\beta,\gamma\ge 1
 \end{equation}
+Para EfficientNet-B0, los valores que mejor resultado dieron fueron $\alpha=1.2$, $\beta=1.1$ y $\gamma=1.15$ \citep{tan2019}.
 
 \subsection{Comparación de las arquitecturas}
-La tabla~\ref{tab:arquitecturas} compara las dos arquitecturas.
+En la tabla~\ref{tab:arquitecturas} se comparan las dos arquitecturas. En el conjunto ImageNet, EfficientNet-B0 logra una exactitud algo mayor que la de ResNet-50, pese a tener cerca de cinco veces menos parámetros y a realizar unas once veces menos operaciones. Esto la vuelve una opción atractiva cuando los recursos de cómputo son limitados \citep{tan2019}.
 
 \begin{table}[tbp]
 	\caption{Comparación de las arquitecturas que se emplearán}
 	\label{tab:arquitecturas}
 	\renewcommand{\arraystretch}{1.3}
-	\begin{tabularx}{\textwidth}{@{}p{3.6cm}XX@{}}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 		\toprule
 		\multicolumn{1}{c}{Característica} & \multicolumn{1}{c}{ResNet-50} & \multicolumn{1}{c}{EfficientNet-B0} \\
 		\midrule
 		Referencia & \citet{he2016} & \citet{tan2019} \\
 		Idea principal & Conexiones residuales & Escalamiento compuesto y bloques MBConv \\
-		Parámetros (aprox.) & 25.6 millones & 5.3 millones \\
+		Parámetros & 26 millones & 5.3 millones \\
+		Operaciones por imagen (FLOPs) & 4,100 millones & 390 millones \\
+		Exactitud top-1 en ImageNet & 76.0~\% & 77.1~\% \\
 		Resolución de entrada típica & $224{\times}224$ píxeles & $224{\times}224$ píxeles \\
 		\bottomrule
 	\end{tabularx}
-	\nota{Datos tomados de \textcite{he2016} y \textcite{tan2019}.}
+	\nota{Los parámetros, las operaciones y la exactitud provienen de la Tabla~2 de \textcite{tan2019}, que compara ambas redes en ImageNet. FLOPs = operaciones de punto flotante; top-1 = porcentaje de imágenes en que la clase con mayor probabilidad es la correcta.}
 \end{table}

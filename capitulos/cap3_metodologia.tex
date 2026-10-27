@@ -26,17 +26,18 @@ Dado que el diseño del estudio es experimental (Sección~\ref{sec:diseno}: mani
 
 \subsection{Hipótesis general}
 \cajaPTC{%
-El \PP{desarrollo de un modelo de clasificación automática} \TT{basado en redes neuronales convolucionales (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje} mejora \CC{la clasificación objetiva y oportuna del nivel de severidad de la rancha (\textit{Phytophthora infestans}) en hojas de papa variedad Yungay en la provincia de Anta, Cusco}.}
+% Mismos componentes del título (Test del espejo), con colores estándar del asesor.
+\PP{La detección y clasificación de severidad de la rancha (\textit{Phytophthora infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco} alcanza una exactitud superior al 85~\%.}
 
 La hipótesis general se contrasta mediante el criterio de éxito del estudio: una exactitud superior al 85\,\%, umbral que supera la consistencia estimada de la inspección visual humana (60\,\% a 70\,\%).
 
 \subsection{Hipótesis específicas}
 Cada hipótesis específica responde a un sub-problema del Capítulo~I.
+% Una hipótesis por problema específico (correspondencia 1 a 1), con sus tres piezas en color.
 \begin{enumerate}
-	\item Las hojas de papa variedad Yungay de las categorías sana, severidad media y severidad alta presentan características visuales diferenciables (coloración, extensión y distribución de las lesiones) en las imágenes recolectadas en las parcelas de la provincia de Anta.
-	\item El modelo CNN propuesto alcanza un desempeño aceptable al clasificar imágenes capturadas en condiciones reales de campo, aunque inferior al reportado por modelos entrenados únicamente con conjuntos de datos de laboratorio.
-	\item La aplicación de técnicas de preprocesamiento de imágenes ---normalización, corrección de iluminación y aumento de datos (\textit{data augmentation})--- mejora la precisión de clasificación del modelo propuesto.
-	\item El modelo CNN seleccionado obtiene valores de exactitud, precisión, exhaustividad y puntuación F1 que evidencian su capacidad para discriminar los tres niveles de severidad de la rancha.
+	\item Las \PP{hojas de papa Yungay sanas y afectadas por la rancha presentan características visuales diferenciables según su nivel de severidad (coloración, extensión y distribución de las lesiones)} \TT{en las imágenes digitales tomadas con un dispositivo móvil} \CC{en las parcelas de Anta, Cusco}.
+	\item El \PP{modelo de clasificación de severidad de la rancha} \TT{basado en redes neuronales convolucionales (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta, Cusco} clasifica la severidad con mayor exactitud que el mismo modelo entrenado sin aumento de datos.
+	\item \PP{El desempeño en la clasificación de severidad de la rancha} \TT{de EfficientNet-B0 difiere significativamente del de ResNet-50, según exactitud, precisión, exhaustividad y puntuación F1,} \CC{en hojas de papa Yungay de Anta, Cusco}.
 \end{enumerate}
 
 \subsection{Hipótesis estadísticas}
@@ -70,7 +71,7 @@ La clasificación se justifica en cinco puntos:
 Debe precisarse que el tipo no se deduce del lugar donde se recogen los datos: que las imágenes provengan de parcelas de Anta no vuelve aplicada a la investigación; lo hace su finalidad.
 
 \subsection{Enfoque de investigación}
-Se adopta un enfoque \textbf{cuantitativo}, siguiendo la clasificación de las rutas de investigación de \textcite{sampieri}, quienes distinguen las rutas cuantitativa, cualitativa y mixta. La pregunta de investigación busca establecer en qué medida un modelo basado en Redes Neuronales Convolucionales mejora el desempeño de la clasificación de la severidad de la rancha frente al método de referencia, la inspección visual, cuya consistencia se estima entre 60\,\% y 70\,\%. Esto exige medir y comparar numéricamente indicadores como la exactitud, la precisión, la exhaustividad y la puntuación F1. Como los datos son imágenes etiquetadas, matrices de confusión y métricas, el enfoque cuantitativo es el que permite responder la pregunta con evidencia verificable.
+Se adopta un enfoque \textbf{cuantitativo}, siguiendo la clasificación de las rutas de investigación de \textcite{sampieri}, quienes distinguen las rutas cuantitativa, cualitativa y mixta. La investigación busca detectar y clasificar la severidad de la rancha mediante redes neuronales convolucionales y establecer en qué medida difiere el desempeño de EfficientNet-B0 respecto del de ResNet-50, con un criterio de éxito superior al de la inspección visual, cuya consistencia se estima entre 60\,\% y 70\,\%. Esto exige medir y comparar numéricamente indicadores como la exactitud, la precisión, la exhaustividad y la puntuación F1. Como los datos son imágenes etiquetadas, matrices de confusión y métricas, el enfoque cuantitativo es el que permite responder la pregunta con evidencia verificable.
 
 \subsection{Alcance de investigación}
 El alcance es \textbf{explicativo}. Un estudio explicativo manipula variables independientes para analizar su efecto sobre las dependientes; aquí se manipula la arquitectura del modelo (EfficientNet-B0 o ResNet-50) y se observa su efecto sobre la exactitud, la precisión, la exhaustividad y la puntuación F1. El estudio no se limita a describir el desempeño de cada arquitectura por separado: busca establecer si la diferencia observada entre ambas es estadísticamente significativa, mediante el contraste de hipótesis de la Sección~\ref{sec:hipotesis}, de modo que el efecto pueda atribuirse a la arquitectura y no al azar. Este alcance es coherente con el diseño experimental declarado, pues solo una manipulación controlada de la variable independiente permite sostener conclusiones de tipo explicativo.
@@ -96,8 +97,8 @@ La Tabla~\ref{tab:matriz-decision} resume las alternativas consideradas y justif
 	\bottomrule
 	\endfoot
 	Pregunta de investigación &
-	¿En qué medida un modelo basado en Redes Neuronales Convolucionales mejora el desempeño en la clasificación automática del nivel de severidad de la rancha causada por \textit{Phytophthora infestans} en hojas de papa variedad Yungay en la provincia de Anta, Cusco? &
-	Pregunta de tipo comparativo y de medición (\enquote{¿en qué medida?}), orientada a cuantificar el desempeño de modelos y no a comprender percepciones o experiencias. \\
+	¿Cómo detectar y clasificar la severidad de la rancha (\textit{Phytophthora infestans}) en papa Yungay mediante redes neuronales convolucionales en Anta, Cusco? &
+	Pregunta orientada a construir y validar una solución tecnológica cuyo resultado se mide con métricas numéricas (exactitud, puntuación F1); su tercer problema específico (\enquote{¿en qué medida?}) exige además una comparación cuantitativa entre arquitecturas, y no busca comprender percepciones o experiencias. \\
 	\midrule
 	Opción 1: enfoque cualitativo &
 	Explorar, mediante entrevistas a agricultores y técnicos agrícolas, su percepción sobre la severidad de la rancha y su experiencia con la inspección visual. &
@@ -140,10 +141,10 @@ La Tabla~\ref{tab:fases-objetivos} muestra la correspondencia entre las fases de
 		\toprule
 		\multicolumn{1}{c}{Fase} & \multicolumn{1}{c}{Actividad principal} & \multicolumn{1}{c}{Objetivo específico} & \multicolumn{1}{c}{Producto esperado} \\
 		\midrule
-		1 & Construcción y etiquetado del conjunto de datos & OE1 & Conjunto de datos etiquetado en tres categorías \\
-		2 & Preprocesamiento y aumento de datos & OE3 (parcial) & Conjunto preprocesado y aumentado \\
-		3 & Entrenamiento comparativo de EfficientNet-B0 y ResNet-50 & OE2, OE3 & Modelos entrenados y comparados, con y sin preprocesamiento \\
-		4 & Evaluación y selección del modelo & OE4 & Métricas globales y por clase, y matrices de confusión \\
+		1 & Construcción y etiquetado del conjunto de datos & OE1 & Conjunto de datos etiquetado en tres categorías y caracterización de cada nivel de severidad \\
+		2 & Preprocesamiento y aumento de datos & OE2 & Conjunto preprocesado y aumentado \\
+		3 & Entrenamiento comparativo de EfficientNet-B0 y ResNet-50 & OE2 & Modelos entrenados con transferencia de aprendizaje, con y sin aumento de datos \\
+		4 & Evaluación y selección del modelo & OE3 & Métricas globales y por clase, matrices de confusión y prueba estadística \\
 		\bottomrule
 	\end{tabularx}
 	\nota{OE = objetivo específico.}
@@ -169,7 +170,7 @@ La Tabla~\ref{tab:variables} presenta la operacionalización de las variables de
 		\textbf{Dependiente:} desempeño en la clasificación del nivel de severidad de la rancha & Desempeño global & Exactitud; puntuación F1 macro-promediada \\
 		 & Desempeño por clase & Precisión; exhaustividad; puntuación F1 (hoja sana, severidad media, severidad alta); matriz de confusión \\
 		\midrule
-		\textbf{De control} & Condiciones del experimento & Composición y partición del conjunto de datos (80\,\%/10\,\%/10\,\%); número de épocas; tasa de aprendizaje inicial; semilla aleatoria; entorno de cómputo (GPU de Google Colab) \\
+		\textbf{De control} & Condiciones del experimento & Composición y partición del conjunto de datos (80\,\%/10\,\%/10\,\%); número de épocas; tasa de aprendizaje inicial; semilla aleatoria; entorno de cómputo (unidad de procesamiento gráfico [GPU, por sus siglas en inglés] de Google Colab) \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -326,30 +327,25 @@ La tabla~\ref{tab:matriz} presenta la matriz de consistencia de la investigació
 \bottomrule
 \endfoot
 \multicolumn{4}{@{}l}{\textbf{General}} \\*
-¿De qué manera el desarrollo de un modelo de clasificación automática basado en redes neuronales convolucionales (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje influye en la clasificación objetiva y oportuna del nivel de severidad de la rancha en hojas de papa variedad Yungay en la provincia de Anta, Cusco?
-& Desarrollar un modelo de clasificación automática basado en redes neuronales convolucionales (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje para clasificar de manera objetiva y oportuna el nivel de severidad de la rancha en hojas de papa variedad Yungay en la provincia de Anta, Cusco.
-& El desarrollo de un modelo de clasificación automática basado en redes neuronales convolucionales con transferencia de aprendizaje influye de manera favorable en la clasificación objetiva y oportuna del nivel de severidad de la rancha.
-& \textbf{Independiente:} modelo basado en CNN con transferencia de aprendizaje.\newline \textbf{Dependiente:} clasificación del nivel de severidad de la rancha. \\
+¿Cómo \PP{detectar y clasificar la severidad de la rancha (\textit{P.~infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco}?
+& \PP{Detectar y clasificar la severidad de la rancha (\textit{P.~infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco}.
+& \PP{La detección y clasificación de severidad de la rancha} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco} alcanza una exactitud superior al 85~\%.
+& \textbf{Independiente:} arquitectura del modelo basado en CNN con transferencia de aprendizaje.\newline \textbf{Dependiente:} desempeño en la clasificación del nivel de severidad de la rancha. \\
 \midrule
 \multicolumn{4}{@{}l}{\textbf{Específicos}} \\*
-1. ¿Qué características visuales presentan las hojas en las categorías sana, severidad media y severidad alta, y cómo se distribuyen en el conjunto de imágenes recolectado?
-& 1. Construir un dataset de imágenes de hojas de papa variedad Yungay que represente las tres categorías, con imágenes de Anta y de PlantVillage.
-& 1. Las hojas de las tres categorías presentan características visuales diferenciables en las imágenes de campo.
+1. ¿Cuáles son las \PP{características de las hojas sanas y afectadas, según su nivel de severidad,} \TT{a partir de imágenes digitales tomadas con dispositivo móvil} \CC{en las parcelas de Anta}?
+& 1. Caracterizar las \PP{hojas sanas y afectadas, según su nivel de severidad,} \TT{a partir de imágenes digitales tomadas con dispositivo móvil} \CC{en las parcelas de Anta}.
+& 1. Las \PP{hojas sanas y afectadas presentan características visuales diferenciables según su severidad} \TT{en las imágenes digitales} \CC{de las parcelas de Anta}.
 & Características visuales por categoría; número de imágenes por categoría. \\
 \addlinespace
-2. ¿Qué nivel de desempeño alcanza el modelo CNN en condiciones reales de campo, frente a modelos entrenados con datos de laboratorio?
-& 2. Implementar y comparar el desempeño de EfficientNet-B0 y ResNet-50 con transferencia de aprendizaje bajo condiciones reales de campo.
-& 2. El modelo alcanza un desempeño aceptable en imágenes de campo, aunque inferior al de modelos entrenados solo con datos de laboratorio.
-& Desempeño de cada arquitectura sobre imágenes de campo. \\
+2. ¿Cómo implementar un \PP{modelo de clasificación de severidad} \TT{basado en CNN (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta}?
+& 2. Implementar un \PP{modelo de clasificación de severidad} \TT{basado en CNN (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta}.
+& 2. El \PP{modelo} \TT{con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta} clasifica con mayor exactitud que sin aumento de datos.
+& Arquitectura; normalización; corrección de iluminación; aumento de datos (con y sin). \\
 \addlinespace
-3. ¿En qué medida el preprocesamiento (normalización, corrección de iluminación y aumento de datos) optimiza la precisión del modelo?
-& 3. Evaluar el efecto de las técnicas de preprocesamiento sobre la precisión de clasificación.
-& 3. El preprocesamiento mejora la precisión de clasificación del modelo.
-& Normalización; corrección de iluminación; aumento de datos; precisión con y sin preprocesamiento. \\
-\addlinespace
-4. ¿Qué valores de exactitud, precisión, exhaustividad y puntuación F1 obtiene el modelo en los tres niveles de severidad?
-& 4. Medir el desempeño del modelo seleccionado mediante exactitud, precisión, exhaustividad y puntuación F1.
-& 4. El modelo seleccionado obtiene valores de las métricas que evidencian su capacidad para discriminar los tres niveles de severidad.
-& Exactitud; precisión; exhaustividad; puntuación F1. \\
+3. ¿En qué medida \PP{el desempeño en la clasificación de severidad} \TT{de EfficientNet-B0 difiere del de ResNet-50} \CC{en hojas de papa Yungay de Anta}?
+& 3. Evaluar en qué medida \PP{el desempeño en la clasificación de severidad} \TT{de EfficientNet-B0 difiere del de ResNet-50} \CC{en hojas de papa Yungay de Anta}.
+& 3. \PP{El desempeño en la clasificación de severidad} \TT{de EfficientNet-B0 difiere significativamente del de ResNet-50} \CC{en hojas de papa Yungay de Anta}.
+& Exactitud; precisión; exhaustividad; puntuación F1; prueba \textit{t} pareada. \\
 \end{longtable}
 }

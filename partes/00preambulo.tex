@@ -2,8 +2,8 @@
 \usepackage[english, spanish, es-noshorthands, es-tabla, es-ucroman]{babel} % español (el último = idioma principal); inglés para el Abstract
 \usepackage[utf8]{inputenc}   % acentos sin código
 \usepackage[T1]{fontenc}      % acentos correctos en el PDF (copiar/buscar)
-\usepackage{lmodern}
-\usepackage{csquotes}         % comillas correctas (lo requiere biblatex)
+\usepackage{newtxtext}        % Times New Roman 12 pt, fuente recomendada por APA 7
+\usepackage[spanish=mexican]{csquotes} % comillas inglesas “ ” como en APA 7 (lo requiere biblatex)
 
 % ============================ PÁGINA ============================
 % APA 7: márgenes de 2.54 cm (1 pulgada) en los cuatro lados
@@ -21,7 +21,8 @@
 \fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
 
 % ============================ PAQUETES ==========================
-\usepackage{amssymb, amsmath} % matemáticas
+\usepackage{amsmath} % matemáticas
+\usepackage{newtxmath}       % fórmulas en Times; ya incluye los símbolos de amssymb (va después de amsmath)
 \usepackage{graphicx}         % imágenes
 \usepackage{float}            % posición [H] para figuras/tablas
 \usepackage{listings}         % código fuente
@@ -49,14 +50,13 @@
 \usetikzlibrary{arrows.meta,positioning,calc}
 
 % ===================== MACROS DEL PROYECTO ======================
-% Colores del título en la carátula
-\definecolor{tituloazul}{HTML}{4E79A7}
-\definecolor{titulorojo}{HTML}{C8553D}
-\definecolor{tituloamarillo}{HTML}{D4A53C}
-
-% Formato [P] proceso, [T] tecnología, [C] contexto
-\definecolor{colP}{HTML}{1F5E8C} % azul
-\definecolor{colT}{HTML}{9E2A2B} % rojo
+% Formato [P] proceso/acción, [T] tecnología/método, [C] contexto/aplicación.
+% Colores ESTÁNDAR indicados por el asesor para todos los estudiantes (26/10/2026):
+%   proceso/acción = café, tecnología/método = rojo, contexto/aplicación = verde.
+% Se usan en el título (portada), el problema y el objetivo general, los problemas
+% y objetivos específicos y las hipótesis.
+\definecolor{colP}{HTML}{8B4513} % café
+\definecolor{colT}{HTML}{C62828} % rojo
 \definecolor{colC}{HTML}{2E7D32} % verde
 \newcommand{\PP}[1]{{\bfseries\color{colP}#1}}
 \newcommand{\TT}[1]{{\bfseries\color{colT}#1}}
@@ -65,7 +65,7 @@
 % Caja para el problema general, el objetivo general y la hipótesis general
 \newcommand{\cajaPTC}[1]{%
   \begin{center}
-  \fcolorbox{black!35}{black!4}{\parbox{0.93\textwidth}{\vspace{4pt}\setstretch{1.15}#1\vspace{4pt}}}
+  \fcolorbox{black!35}{black!4}{\parbox{0.93\textwidth}{\vspace{4pt}\setstretch{1.15}\setlength{\RaggedRightParindent}{0pt}\RaggedRight#1\vspace{4pt}}}
   \end{center}}
 
 % Marca para secciones por redactar (sale en rojo en el PDF; borrarla al completar la sección)
@@ -166,6 +166,23 @@
 % ==================== REFERENCIAS APA 7 =========================
 \usepackage[backend=biber, style=apa, natbib=true]{biblatex}
 \addbibresource{partes/Bibliografia.bib}
+% APA 7 en español: "y" en lugar de "&" entre los dos últimos autores, tanto en las
+% citas entre paréntesis como en la lista de referencias.
+\DeclareDelimFormat[parencite,textcite]{finalnamedelim}{\addspace\bibstring{and}\space}
+\DeclareDelimFormat[bib,biblist]{finalnamedelim}{\addspace\bibstring{and}\space}
+% En español no va coma antes de "y" (en inglés sí): "Dong, S. y Zhou, S."
+\makeatletter
+\renewcommand*{\apablx@ifrevnameappcomma}{%
+  \iftoggle{apablx@wantcomma}
+    {\ifboolexpr{test {\ifnumless{\value{listcount}}{\value{liststop}-1}} or test \ifmorenames}}
+    {\@secondoftwo}}
+\makeatother
+% APA 7 usa raya corta (–) en los rangos de páginas; el estilo español de biblatex pone guion (-).
+% APA 7 en español para páginas web cuyo contenido cambia: "Recuperado el [fecha] de [URL]", sin coma.
+\DefineBibliographyExtras{spanish}{%
+  \protected\def\bibrangedash{\textendash}%
+  \def\urldatecomma{\addspace}}
+\DefineBibliographyStrings{spanish}{retrieved={Recuperado}, from={de}}
 % Citas:  \textcite{clave}  -> Hernández Sampieri y Mendoza (2023)
 %         \parencite{clave} -> (Hernández Sampieri y Mendoza, 2023)
 %         \citep y \citet también funcionan (compatibilidad natbib)

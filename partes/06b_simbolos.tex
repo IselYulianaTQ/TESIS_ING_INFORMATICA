@@ -19,7 +19,7 @@
 \endlastfoot
 $K$ & Número de clases ($K=3$: hoja sana, severidad media y severidad alta). \\
 $N$ & Número de imágenes del conjunto considerado. \\
-$i,\;j,\;k$ & Índices de imagen ($i$) y de clase ($j$, $k$). \\
+$i,\;j,\;k$ & Índices de imagen ($i$) y de clase ($j$, $k$). En la validación cruzada, $k$ indica además el número de pliegues ($k=5$). \\
 $\mathbf{x}$ & Imagen de entrada (o entrada de un bloque de la red). \\
 $\mathbf{h}$ & Salida de un bloque residual. \\
 $\theta$ & Conjunto de parámetros (pesos) de la red. \\
@@ -27,15 +27,20 @@ $\mathcal{L}(\theta)$ & Función de pérdida (entropía cruzada categórica). \\
 $z_{ik}$ & Puntuación que la red asigna a la clase $k$ para la imagen $i$. \\
 $p_{ik}$ & Probabilidad predicha de que la imagen $i$ pertenezca a la clase $k$. \\
 $y_{ik}$ & Etiqueta real: vale 1 si la imagen $i$ pertenece a la clase $k$ y 0 en caso contrario. \\
-$\mathcal{F}(\cdot)$ & Función residual aprendida por un bloque de la red. \\
+$\mathcal{F}$ & Función residual aprendida por un bloque de la red. \\
 $W_i$ & Pesos de las capas de un bloque residual. \\
 $d,\;w,\;r$ & Profundidad, ancho y resolución de la red (escalamiento compuesto). \\
 $\phi$ & Coeficiente de escalamiento compuesto. \\
-$\alpha,\;\beta,\;\gamma$ & Constantes que reparten el escalamiento entre profundidad, ancho y resolución. \\
+$\alpha,\;\beta,\;\gamma$ & Constantes que reparten el escalamiento entre profundidad, ancho y resolución (EfficientNet). \\
+$\alpha$ & En la prueba de hipótesis, nivel de significancia ($\alpha=0.05$). \\
 $n_{ij}$ & Número de imágenes de la clase real $i$ que el modelo asigna a la clase $j$ (matriz de confusión). \\
 $\mathrm{Exactitud}$ & Proporción de imágenes clasificadas correctamente. \\
 $P_k$ & Precisión de la clase $k$. \\
 $R_k$ & Exhaustividad de la clase $k$. \\
 $F1_k$ & Puntuación F1 de la clase $k$. \\
 $F1_{\mathrm{macro}}$ & Promedio de la puntuación F1 de todas las clases. \\
+$H_0$ & Hipótesis nula: el desempeño de EfficientNet-B0 y ResNet-50 no difiere significativamente. \\
+$H_1$ & Hipótesis alternativa: el desempeño de EfficientNet-B0 y ResNet-50 difiere significativamente. \\
+$p$ & Valor $p$: probabilidad de obtener la diferencia observada si $H_0$ fuera cierta. \\
+$t$ & Estadístico de la prueba $t$ de Student pareada. \\
 \end{longtable}}
