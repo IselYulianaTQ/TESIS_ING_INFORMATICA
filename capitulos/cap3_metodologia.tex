@@ -96,8 +96,9 @@ La Tabla~\ref{tab:matriz-decision} resume las alternativas que se consideraron y
 	\multicolumn{1}{c}{Elemento} & \multicolumn{1}{c}{Descripción} & \multicolumn{1}{c}{Justificación} \\
 	\midrule
 	\endhead
-	\bottomrule
 	\endfoot
+	\bottomrule
+	\endlastfoot
 	Pregunta de investigación &
 	¿Cómo detectar y clasificar la severidad de la rancha (\textit{Phytophthora infestans}) en papa Yungay mediante redes neuronales convolucionales en Anta, Cusco? &
 	Pregunta orientada a construir y validar una solución tecnológica cuyo resultado se mide con métricas numéricas (exactitud, puntuación F1); su tercer problema específico (\enquote{¿en qué medida?}) exige además una comparación cuantitativa entre arquitecturas, y no busca comprender percepciones o experiencias. \\
@@ -246,13 +247,13 @@ Para desarrollar el modelo se seguirá un ciclo iterativo basado en prototipos, 
 	\caption{Flujo metodológico general}
 	\label{fig:flujo}
 	\begin{tikzpicture}[
-	  caja/.style={draw, rounded corners=2pt, fill=gray!8, minimum height=1.3cm, text width=3.8cm, align=center, font=\sffamily\small},
+	  caja/.style={draw, rounded corners=2pt, fill=gray!8, minimum height=1.3cm, text width=4.3cm, align=center, font=\sffamily\small, execute at begin node={\hyphenpenalty=10000\relax}},
 	  flecha/.style={-{Stealth[length=2.2mm]}, thick}]
 	\node[caja] (a) at (0,0)     {1. Recolección de imágenes\\(parcelas de Anta y PlantVillage)};
-	\node[caja] (b) at (4.9,0)   {2. Etiquetado en tres categorías\\(sana, media y alta)};
-	\node[caja] (c) at (9.8,0)   {3. Preprocesamiento\\(normalización e iluminación)};
-	\node[caja] (d) at (9.8,-2.1){4. Aumento de datos\\(conjunto de entrenamiento)};
-	\node[caja] (e) at (4.9,-2.1){5. Transferencia de aprendizaje\\(EfficientNet-B0 y ResNet-50)};
+	\node[caja] (b) at (5.15,0)  {2. Etiquetado en tres categorías\\(sana, media y alta)};
+	\node[caja] (c) at (10.3,0)  {3. Preprocesamiento\\(normalización e iluminación)};
+	\node[caja] (d) at (10.3,-2.1){4. Aumento de datos\\(conjunto de entrenamiento)};
+	\node[caja] (e) at (5.15,-2.1){5. Transferencia de aprendizaje\\(EfficientNet-B0 y ResNet-50)};
 	\node[caja] (f) at (0,-2.1)  {6. Evaluación\\(exactitud, precisión, exhaustividad y F1)};
 	\draw[flecha] (a)--(b);
 	\draw[flecha] (b)--(c);
@@ -329,8 +330,9 @@ La Tabla~\ref{tab:matriz} presenta la matriz de consistencia de la investigació
 \multicolumn{1}{c}{Problema} & \multicolumn{1}{c}{Objetivo} & \multicolumn{1}{c}{Hipótesis} & \multicolumn{1}{>{\centering\arraybackslash}p{3.7cm}@{}}{Variables e indicadores} \\
 \midrule
 \endhead
-\bottomrule
 \endfoot
+\bottomrule
+\endlastfoot
 \multicolumn{4}{@{}l}{\textbf{General}} \\*
 ¿Cómo \PP{detectar y clasificar la severidad de la rancha (\textit{P.~infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco}?
 & \PP{Detectar y clasificar la severidad de la rancha (\textit{P.~infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco}.

@@ -6,11 +6,12 @@
 
 \clearpage\phantomsection
 \addcontentsline{toc}{chapter}{Índice de figuras}
-\listoffigures
+% Las llaves limitan el cambio a la lista: sin el espacio extra entre capítulos
+{\renewcommand{\addvspace}[1]{}\listoffigures}
 
 \clearpage\phantomsection
 \addcontentsline{toc}{chapter}{Índice de tablas}
-\listoftables
+{\renewcommand{\addvspace}[1]{}\listoftables}
 
 \clearpage\phantomsection
 \addcontentsline{toc}{chapter}{Índice de ecuaciones}
