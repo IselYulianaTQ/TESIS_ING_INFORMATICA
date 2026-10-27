@@ -109,7 +109,7 @@ p_{ik}=\frac{e^{z_{ik}}}{\sum_{j=1}^{K} e^{z_{ij}}}
 donde $K=3$ es el número de clases, $N$ el número de imágenes, $\theta$ el conjunto de parámetros de la red e $y_{ik}$ vale 1 si la imagen $i$ pertenece a la clase $k$ y 0 en caso contrario.
 
 \subsubsection{Transferencia de aprendizaje}
-La transferencia de aprendizaje consiste en aprovechar lo que un modelo aprendió en una tarea de origen para resolver una tarea de destino \citep{zhuang2021}. En este estudio se partirá de modelos preentrenados con el conjunto ImageNet \citep{deng2009}: se reemplazará su capa final de clasificación por otra de tres salidas (hoja sana, severidad media y severidad alta) y se ajustarán los pesos con el conjunto de datos construido (figura~\ref{fig:transfer}). Frente a un entrenamiento desde cero, esta estrategia necesita menos datos y menos cómputo, y ya ha dado buenos resultados en la identificación de enfermedades de la papa \citep{shaheed2023,sanchez2026}. Durante la experimentación se decidirá si el ajuste fino (\textit{fine-tuning}) se aplica solo a las capas superiores o a toda la red.
+La transferencia de aprendizaje consiste en aprovechar lo que un modelo aprendió en una tarea de origen para resolver una tarea de destino \citep{zhuang2021}. En este estudio se partirá de modelos preentrenados con el conjunto ImageNet \citep{deng2009}: se reemplazará su capa final de clasificación por otra de tres salidas (hoja sana, severidad media y severidad alta) y se ajustarán los pesos con el conjunto de datos construido (Figura~\ref{fig:transfer}). Frente a un entrenamiento desde cero, esta estrategia necesita menos datos y menos cómputo, y ya ha dado buenos resultados en la identificación de enfermedades de la papa \citep{shaheed2023,sanchez2026}. Durante la experimentación se decidirá si el ajuste fino (\textit{fine-tuning}) se aplica solo a las capas superiores o a toda la red.
 
 \begin{figure}[tbp]
 	\caption{Esquema de transferencia de aprendizaje}
@@ -132,7 +132,7 @@ La transferencia de aprendizaje consiste en aprovechar lo que un modelo aprendi�
 Antes del entrenamiento, las imágenes se redimensionarán a la resolución de entrada de cada red, se trabajarán en formato RGB y se normalizarán con la media y la desviación estándar usadas en el preentrenamiento. También se aplicará una corrección de iluminación para reducir el efecto de los cambios de luz natural a lo largo del día. Además, para dar más variedad al conjunto de entrenamiento y disminuir el sobreajuste, se aplicarán transformaciones como rotaciones, volteos, recortes aleatorios y cambios de brillo y contraste \citep{mumuni2022}. Estas transformaciones se aplicarán únicamente al conjunto de entrenamiento.
 
 \subsubsection{Métricas de evaluación}
-Ninguna métrica, por sí sola, refleja todas las cualidades que se esperan de un modelo de clasificación; por ello, se recomienda reportar varias a la vez \citep{hicks2022}. El desempeño se evaluará a partir de la matriz de confusión (tabla~\ref{tab:confusion}), en la que $n_{ij}$ es el número de imágenes de la clase real $i$ que el modelo asigna a la clase $j$.
+Ninguna métrica, por sí sola, refleja todas las cualidades que se esperan de un modelo de clasificación; por ello, se recomienda reportar varias a la vez \citep{hicks2022}. El desempeño se evaluará a partir de la matriz de confusión (Tabla~\ref{tab:confusion}), en la que $n_{ij}$ es el número de imágenes de la clase real $i$ que el modelo asigna a la clase $j$.
 
 \begin{table}[tbp]
 	\caption{Estructura de la matriz de confusión para las tres clases}
@@ -174,7 +174,7 @@ F1_{\mathrm{macro}}=\frac{1}{K}\sum_{k=1}^{K} F1_k
 \section{Arquitecturas seleccionadas}\label{sec:arquitecturas}
 
 \subsection{ResNet-50}
-ResNet-50 es una red residual de 50 capas propuesta por \citet{he2016}. Su principal aporte son las conexiones residuales: cada bloque, en lugar de aprender directamente una transformación, aprende una función residual $\mathcal{F}$ y la suma a su propia entrada (ecuación~\ref{eq:residual}). Gracias a ello, es más fácil entrenar redes profundas. En la figura~\ref{fig:residual} se observa un bloque de tipo cuello de botella (\textit{bottleneck}), compuesto por convoluciones de $1{\times}1$, $3{\times}3$ y $1{\times}1$.
+ResNet-50 es una red residual de 50 capas propuesta por \citet{he2016}. Su principal aporte son las conexiones residuales: cada bloque, en lugar de aprender directamente una transformación, aprende una función residual $\mathcal{F}$ y la suma a su propia entrada (ecuación~\ref{eq:residual}). Gracias a ello, es más fácil entrenar redes profundas. En la Figura~\ref{fig:residual} se observa un bloque de tipo cuello de botella (\textit{bottleneck}), compuesto por convoluciones de $1{\times}1$, $3{\times}3$ y $1{\times}1$.
 \begin{equation}\eqcaption{Bloque residual}\label{eq:residual}
 \mathbf{h}=\mathcal{F}(\mathbf{x},\{W_i\})+\mathbf{x}
 \end{equation}
@@ -212,7 +212,7 @@ d=\alpha^{\phi},\quad w=\beta^{\phi},\quad r=\gamma^{\phi},\qquad \text{sujeto a
 Para EfficientNet-B0, los valores que mejor resultado dieron fueron $\alpha=1.2$, $\beta=1.1$ y $\gamma=1.15$ \citep{tan2019}.
 
 \subsection{Comparación de las arquitecturas}
-En la tabla~\ref{tab:arquitecturas} se comparan las dos arquitecturas. En el conjunto ImageNet, EfficientNet-B0 logra una exactitud algo mayor que la de ResNet-50, pese a tener cerca de cinco veces menos parámetros y a realizar unas once veces menos operaciones. Esto la vuelve una opción atractiva cuando los recursos de cómputo son limitados \citep{tan2019}.
+En la Tabla~\ref{tab:arquitecturas} se comparan las dos arquitecturas. En el conjunto ImageNet, EfficientNet-B0 logra una exactitud algo mayor que la de ResNet-50, pese a tener cerca de cinco veces menos parámetros y a realizar unas once veces menos operaciones. Esto la vuelve una opción atractiva cuando los recursos de cómputo son limitados \citep{tan2019}.
 
 \begin{table}[tbp]
 	\caption{Comparación de las arquitecturas que se emplearán}

@@ -1,6 +1,6 @@
 \chapter{Metodología de la investigación}
 
-La presente sección describe la ruta metodológica seguida para responder a la pregunta de investigación. Se plantean primero las hipótesis; luego se declaran, de forma justificada, el tipo, el enfoque, el alcance y el diseño del estudio (Tabla~\ref{tab:marco}), y se desarrollan las variables, la población y muestra, las técnicas de recolección y análisis de datos, y el procedimiento de desarrollo del modelo.
+En este capítulo se describe la ruta metodológica que se seguirá para responder la pregunta de investigación. Primero se plantean las hipótesis; luego se declaran y justifican el tipo, el enfoque, el alcance y el diseño del estudio (Tabla~\ref{tab:marco}); y, por último, se desarrollan las variables, la población y la muestra, las técnicas de recolección y análisis de datos, y el procedimiento para desarrollar el modelo.
 
 \begin{table}[tbp]
 	\caption{Marco metodológico de la investigación}
@@ -22,17 +22,17 @@ La presente sección describe la ruta metodológica seguida para responder a la 
 % **  3.1 HIPÓTESIS
 % *************************************
 \section{Hipótesis}\label{sec:hipotesis}
-Dado que el diseño del estudio es experimental (Sección~\ref{sec:diseno}: manipulación de la variable independiente y análisis de su efecto sobre las dependientes), la investigación formula hipótesis contrastables. La hipótesis general se obtiene directamente del título: se mantienen sus tres componentes, \PP{proceso}, \TT{tecnología} y \CC{contexto}, y solo cambia la estructura gramatical.
+Como el diseño del estudio es experimental, es decir, se manipula la variable independiente y se analiza su efecto sobre las dependientes (sección~\ref{sec:diseno}), la investigación plantea hipótesis que pueden contrastarse. La hipótesis general se obtiene directamente del título: conserva sus tres componentes, \PP{proceso}, \TT{tecnología} y \CC{contexto}, y solo cambia la estructura gramatical.
 
 \subsection{Hipótesis general}
 \cajaPTC{%
 % Mismos componentes del título (Test del espejo), con colores estándar del asesor.
 \PP{La detección y clasificación de severidad de la rancha (\textit{Phytophthora infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco} alcanza una exactitud superior al 85~\%.}
 
-La hipótesis general se contrasta mediante el criterio de éxito del estudio: una exactitud superior al 85\,\%, umbral que supera la consistencia estimada de la inspección visual humana (60\,\% a 70\,\%).
+La hipótesis general se contrastará con el criterio de éxito del estudio: una exactitud superior al 85~\%. Este umbral se fijó tomando como referencia los antecedentes que trabajaron con imágenes de campo, cuyas exactitudes van desde 73.5~\% \citep{cairampoma2026} hasta 93~\% \citep{sanchez2026}.
 
 \subsection{Hipótesis específicas}
-Cada hipótesis específica responde a un sub-problema del Capítulo~I.
+Cada hipótesis específica responde a uno de los problemas específicos planteados en el Capítulo~I.
 % Una hipótesis por problema específico (correspondencia 1 a 1), con sus tres piezas en color.
 \begin{enumerate}
 	\item Las \PP{hojas de papa Yungay sanas y afectadas por la rancha presentan características visuales diferenciables según su nivel de severidad (coloración, extensión y distribución de las lesiones)} \TT{en las imágenes digitales tomadas con un dispositivo móvil} \CC{en las parcelas de Anta, Cusco}.
@@ -48,9 +48,9 @@ Para comparar las dos arquitecturas se plantean las siguientes hipótesis estad�
 	\item[Hipótesis alternativa ($H_1$).] El desempeño de clasificación, medido por la puntuación F1 macro-promediada (y la exactitud), \textbf{difiere} de forma estadísticamente significativa entre EfficientNet-B0 y ResNet-50 en esa misma tarea y contexto.
 \end{description}
 
-\paragraph{Carácter no direccional de $H_1$.} La literatura revisada ofrece razones teóricas para esperar un buen desempeño de EfficientNet-B0 (su escalamiento compuesto de profundidad, ancho y resolución favorece la generalización con conjuntos de datos de tamaño moderado). Sin embargo, la evidencia empírica de los antecedentes no es concluyente sobre cuál arquitectura es superior: algunos estudios reportan mejor desempeño de la familia ResNet u otras familias, y la referencia que sugiere una ventaja de EfficientNet-B0 corresponde a un diseño conceptual con resultados simulados. Por ello se opta por una hipótesis alternativa no direccional, y la arquitectura de mejor desempeño se determinará empíricamente.
+\paragraph{Carácter no direccional de $H_1$.} Hay razones teóricas para esperar un buen desempeño de EfficientNet-B0, ya que en ImageNet supera ligeramente a ResNet-50 con muchos menos parámetros \citep{tan2019}. Sin embargo, los antecedentes no permiten afirmar cuál de las dos arquitecturas es superior en hojas de papa: en el estudio de \citet{davila2026}, por ejemplo, ResNet-50 obtuvo mejores resultados que EfficientNet-B0. Por ello, se opta por una hipótesis alternativa no direccional, y la arquitectura con mejor desempeño se determinará de forma empírica.
 
-\paragraph{Nivel de significancia y prueba.} Se fija $\alpha = 0{,}05$. Se emplea una prueba $t$ de Student pareada sobre las puntuaciones F1 (y la exactitud) de ambos modelos en cada uno de los $k = 5$ pliegues de la validación cruzada, por tratarse de mediciones apareadas sobre las mismas particiones. Si $p < 0{,}05$, se rechaza $H_0$ en favor de $H_1$. Si no se cumple el supuesto de normalidad de las diferencias, se aplica la prueba no paramétrica de Wilcoxon de rangos con signo. Como limitación, los pliegues de una validación cruzada no son estrictamente independientes, lo que puede inflar el error tipo I de la prueba $t$ pareada; de ser necesario reforzar la robustez del contraste, se considerará la prueba 5x2cv de Dietterich.
+\paragraph{Nivel de significancia y prueba.} Se fija un nivel de significancia $\alpha = 0.05$. Se usará una prueba $t$ de Student pareada sobre las puntuaciones F1 (y la exactitud) de ambos modelos en cada uno de los $k = 5$ pliegues de la validación cruzada, ya que se trata de mediciones apareadas sobre las mismas particiones. Si $p < 0.05$, se rechaza $H_0$ en favor de $H_1$. Si las diferencias no cumplen el supuesto de normalidad, se aplicará la prueba no paramétrica de Wilcoxon de rangos con signo. Cabe señalar una limitación: los pliegues de una validación cruzada no son del todo independientes, lo que puede inflar el error tipo I de la prueba $t$ pareada; si fuera necesario reforzar el contraste, se considerará la prueba 5x2cv propuesta por \citet{dietterich1998}.
 
 % *************************************
 % **  3.2 TIPO Y NIVEL
@@ -58,28 +58,28 @@ Para comparar las dos arquitecturas se plantean las siguientes hipótesis estad�
 \section{Tipo y nivel de investigación}
 
 \subsection{Tipo de investigación}
-La investigación es de tipo \textbf{aplicado}. El tipo declara la finalidad principal del estudio, y aquí esa finalidad no es ampliar la teoría sobre redes neuronales, sino resolver un problema concreto: la evaluación subjetiva e inoportuna del nivel de severidad de la rancha mediante inspección visual en los cultivos de papa variedad Yungay de la provincia de Anta. Siguiendo a \textcite{sampieri}, la investigación aplicada genera conocimiento orientado a atender una necesidad práctica determinada.
+La investigación es de tipo \textbf{aplicado}. El tipo expresa la finalidad principal del estudio, y en este caso esa finalidad no es ampliar la teoría sobre redes neuronales, sino resolver un problema concreto: la evaluación subjetiva y tardía del nivel de severidad de la rancha, que se hace por inspección visual en los cultivos de papa variedad Yungay de la provincia de Anta. Según \textcite{sampieri}, la investigación aplicada genera conocimiento orientado a atender una necesidad práctica determinada.
 
-La clasificación se justifica en cinco puntos:
+Esta clasificación se sustenta en cinco puntos:
 \begin{itemize}
-	\item \textbf{Correspondencia con el problema:} el problema es práctico (decisiones fitosanitarias tardías y pérdidas económicas), y el estudio busca una herramienta que lo atienda.
-	\item \textbf{Correspondencia con los objetivos:} el objetivo general (desarrollar un modelo de clasificación) y los específicos (construir, implementar, evaluar y medir) son de naturaleza aplicativa.
-	\item \textbf{Fundamentación teórica:} la clasificación se sustenta en la fuente metodológica citada.
-	\item \textbf{Justificación frente a otro tipo:} no es básica, porque no busca explicar fenómenos ni aportar a la teoría general del aprendizaje profundo.
-	\item \textbf{Coherencia real:} lo que se hace en el estudio (construir un conjunto de datos de campo, entrenar y validar modelos) es consistente con lo declarado.
+	\item \textbf{Correspondencia con el problema:} el problema es práctico (decisiones fitosanitarias tardías y pérdidas económicas) y el estudio busca una herramienta que lo atienda.
+	\item \textbf{Correspondencia con los objetivos:} el objetivo general (detectar y clasificar la severidad de la rancha) y los específicos (caracterizar, implementar y evaluar) son de naturaleza aplicativa.
+	\item \textbf{Fundamentación teórica:} la clasificación se apoya en la fuente metodológica citada.
+	\item \textbf{Justificación frente a otro tipo:} no es básica, porque no pretende explicar fenómenos ni aportar a la teoría general del aprendizaje profundo.
+	\item \textbf{Coherencia real:} lo que se hará en el estudio (construir un conjunto de datos de campo, entrenar y validar modelos) concuerda con lo declarado.
 \end{itemize}
-Debe precisarse que el tipo no se deduce del lugar donde se recogen los datos: que las imágenes provengan de parcelas de Anta no vuelve aplicada a la investigación; lo hace su finalidad.
+Conviene precisar que el tipo no depende del lugar donde se recogen los datos: el hecho de que las imágenes provengan de parcelas de Anta no hace que la investigación sea aplicada; lo que la hace aplicada es su finalidad.
 
 \subsection{Enfoque de investigación}
-Se adopta un enfoque \textbf{cuantitativo}, siguiendo la clasificación de las rutas de investigación de \textcite{sampieri}, quienes distinguen las rutas cuantitativa, cualitativa y mixta. La investigación busca detectar y clasificar la severidad de la rancha mediante redes neuronales convolucionales y establecer en qué medida difiere el desempeño de EfficientNet-B0 respecto del de ResNet-50, con un criterio de éxito superior al de la inspección visual, cuya consistencia se estima entre 60\,\% y 70\,\%. Esto exige medir y comparar numéricamente indicadores como la exactitud, la precisión, la exhaustividad y la puntuación F1. Como los datos son imágenes etiquetadas, matrices de confusión y métricas, el enfoque cuantitativo es el que permite responder la pregunta con evidencia verificable.
+Se adopta un enfoque \textbf{cuantitativo}, de acuerdo con la clasificación de \textcite{sampieri}, que distinguen tres rutas de investigación: cuantitativa, cualitativa y mixta. El estudio busca detectar y clasificar la severidad de la rancha mediante redes neuronales convolucionales y establecer en qué medida el desempeño de EfficientNet-B0 difiere del de ResNet-50, con un criterio de éxito de exactitud superior al 85~\%. Para ello es necesario medir y comparar numéricamente indicadores como la exactitud, la precisión, la exhaustividad y la puntuación F1. Dado que los datos son imágenes etiquetadas, matrices de confusión y métricas, el enfoque cuantitativo es el que permite responder la pregunta con evidencia verificable.
 
 \subsection{Alcance de investigación}
-El alcance es \textbf{explicativo}. Un estudio explicativo manipula variables independientes para analizar su efecto sobre las dependientes; aquí se manipula la arquitectura del modelo (EfficientNet-B0 o ResNet-50) y se observa su efecto sobre la exactitud, la precisión, la exhaustividad y la puntuación F1. El estudio no se limita a describir el desempeño de cada arquitectura por separado: busca establecer si la diferencia observada entre ambas es estadísticamente significativa, mediante el contraste de hipótesis de la Sección~\ref{sec:hipotesis}, de modo que el efecto pueda atribuirse a la arquitectura y no al azar. Este alcance es coherente con el diseño experimental declarado, pues solo una manipulación controlada de la variable independiente permite sostener conclusiones de tipo explicativo.
+El alcance es \textbf{explicativo}. Un estudio explicativo manipula variables independientes para analizar su efecto sobre las dependientes; en este caso se manipula la arquitectura del modelo (EfficientNet-B0 o ResNet-50) y se observa su efecto sobre la exactitud, la precisión, la exhaustividad y la puntuación F1. El estudio no se queda en describir el desempeño de cada arquitectura por separado: busca establecer, mediante el contraste de hipótesis de la sección~\ref{sec:hipotesis}, si la diferencia entre ambas es estadísticamente significativa, de modo que el efecto pueda atribuirse a la arquitectura y no al azar. Este alcance concuerda con el diseño experimental, pues solo una manipulación controlada de la variable independiente permite llegar a conclusiones de tipo explicativo.
 
-En términos de delimitación, el trabajo se desarrolla en un periodo aproximado de doce meses. Este comprende una fase de gabinete y revisión de literatura, la recolección de imágenes de campo (condicionada a la temporada de lluvias), el preprocesamiento y la construcción del conjunto de datos, el entrenamiento y la comparación de los modelos, y la evaluación y redacción final. Las imágenes propias se capturan con dispositivo móvil convencional en parcelas de papa Yungay de la provincia de Anta, región Cusco, y se complementan con imágenes del conjunto público PlantVillage. El procesamiento y el entrenamiento se ejecutan en la nube mediante Google Colab.
+En cuanto a su duración, el trabajo se desarrollará en unos doce meses. En ese periodo se realizarán el trabajo de gabinete y la revisión de literatura, la recolección de imágenes de campo (que depende de la temporada de lluvias), el preprocesamiento y la construcción del conjunto de datos, el entrenamiento y la comparación de los modelos, y la evaluación y la redacción final. Las imágenes propias se tomarán con un dispositivo móvil convencional en parcelas de papa Yungay de la provincia de Anta, región Cusco, y se complementarán con imágenes del conjunto público PlantVillage. El procesamiento y el entrenamiento se ejecutarán en la nube, en Google Colab.
 
 \subsection{Matriz de decisión metodológica}
-La Tabla~\ref{tab:matriz-decision} resume las alternativas consideradas y justifica la elección del enfoque cuantitativo experimental.
+La Tabla~\ref{tab:matriz-decision} resume las alternativas que se consideraron y justifica la elección del enfoque cuantitativo experimental.
 
 {\linespread{1}\selectfont
 \renewcommand{\arraystretch}{1.25}
@@ -106,7 +106,7 @@ La Tabla~\ref{tab:matriz-decision} resume las alternativas consideradas y justif
 	\midrule
 	Opción 2: enfoque mixto &
 	Combinar la evaluación cuantitativa del modelo CNN con entrevistas cualitativas sobre la utilidad percibida de la herramienta. &
-	\textbf{Descartada} por alcance. Sería más completa (validaría desempeño técnico y aceptación del usuario), pero excede el alcance y el cronograma de un plan de tesis de pregrado centrado en el desarrollo y validación del modelo. Se sugiere como línea de trabajo futuro. \\
+	\textbf{Descartada} por alcance. Sería más completa (validaría desempeño técnico y aceptación del usuario), pero excede el alcance y el cronograma de una tesis de pregrado centrada en el desarrollo y validación del modelo. Se sugiere como línea de trabajo futuro. \\
 	\midrule
 	Opción 3: enfoque cuantitativo &
 	Entrenar, comparar y evaluar dos arquitecturas CNN preentrenadas (EfficientNet-B0 y ResNet-50) mediante transferencia de aprendizaje sobre un conjunto de imágenes de hojas de papa, midiendo su desempeño con métricas estándar. &
@@ -122,10 +122,10 @@ La Tabla~\ref{tab:matriz-decision} resume las alternativas consideradas y justif
 % **  3.3 DISEÑO
 % *************************************
 \section{Diseño de investigación}\label{sec:diseno}
-El diseño es \textbf{experimental comparativo, de corte transversal}, coherente con el enfoque cuantitativo y el alcance explicativo: se manipula la arquitectura del modelo como variable independiente y se observa su efecto sobre las métricas de desempeño, en un único ciclo de entrenamiento y evaluación bajo condiciones controladas. El diseño contempla cuatro fases concatenadas:
+El diseño es \textbf{experimental comparativo, de corte transversal}, en concordancia con el enfoque cuantitativo y el alcance explicativo: la arquitectura del modelo se manipula como variable independiente y se observa su efecto sobre las métricas de desempeño, en un único ciclo de entrenamiento y evaluación bajo condiciones controladas. El diseño comprende cuatro fases sucesivas:
 
 \begin{description}
-	\item[Fase 1. Construcción del conjunto de datos.] Recolección de imágenes propias en parcelas de la provincia de Anta, complementadas con imágenes filtradas de PlantVillage. Etiquetado manual (con apoyo de criterio agronómico) en las tres categorías de severidad y análisis exploratorio de datos para caracterizar la distribución de clases y detectar desbalance.
+	\item[Fase 1. Construcción del conjunto de datos.] Recolección de imágenes propias en parcelas de la provincia de Anta, complementadas con imágenes seleccionadas de PlantVillage. Etiquetado manual en las tres categorías de severidad, con apoyo de criterio agronómico, y análisis exploratorio de datos para conocer la distribución de las clases y detectar si hay desbalance.
 	\item[Fase 2. Preprocesamiento y aumento de datos.] Redimensionamiento, normalización, corrección de iluminación y aumento de datos (rotación, volteo horizontal, ajuste de brillo y contraste, recorte aleatorio) para incrementar la variabilidad del conjunto de entrenamiento y mitigar el desbalance de clases.
 	\item[Fase 3. Entrenamiento y comparación de modelos.] Implementación de EfficientNet-B0 y ResNet-50 preentrenadas, mediante transferencia de aprendizaje con ajuste fino (\textit{fine-tuning}) de las capas finales, bajo idénticas condiciones (mismo conjunto de datos, misma partición y mismo entorno de cómputo).
 	\item[Fase 4. Evaluación comparativa.] Cálculo de exactitud, precisión, exhaustividad y puntuación F1 sobre el conjunto de prueba para ambas arquitecturas, con análisis de matrices de confusión por clase y selección del modelo de mejor desempeño.
@@ -175,25 +175,25 @@ La Tabla~\ref{tab:variables} presenta la operacionalización de las variables de
 	\end{tabularx}
 \end{table}
 
-Para cada variable se considera la \textbf{dimensión} (componente específico de una variable compleja) y el \textbf{indicador} (forma concreta de medir cada dimensión). Las variables de control se mantienen constantes para aislar el efecto de la arquitectura.
+Para cada variable se considera la \textbf{dimensión}, que es un componente específico de una variable compleja, y el \textbf{indicador}, que es la forma concreta de medir cada dimensión. Las variables de control se mantendrán constantes para aislar el efecto de la arquitectura.
 
 % *************************************
 % **  3.5 POBLACIÓN Y MUESTRA
 % *************************************
 \section{Población y muestra}
 \subsection{Población}
-El universo teórico está constituido por la totalidad de hojas de plantas de papa variedad Yungay cultivadas en la provincia de Anta, Cusco, susceptibles de presentar distintos niveles de severidad de rancha durante la temporada de lluvias (noviembre a abril).
+La población está conformada por todas las hojas de las plantas de papa variedad Yungay cultivadas en la provincia de Anta, Cusco, que pueden presentar distintos niveles de severidad de rancha durante la temporada de lluvias, de la que depende la mayor parte de la campaña de papa en el país \citep{midagri2024}.
 
 \subsection{Muestra}
-Un conjunto de imágenes fotográficas digitales de hojas de papa Yungay, capturadas con dispositivo móvil convencional en parcelas de la provincia de Anta, complementado con imágenes seleccionadas del conjunto público PlantVillage (disponible en Kaggle), correspondientes a las tres categorías de estudio: hoja sana, severidad media y severidad alta.
+La muestra es un conjunto de imágenes digitales de hojas de papa Yungay, tomadas con un dispositivo móvil convencional en parcelas de la provincia de Anta y complementadas con imágenes seleccionadas del conjunto público PlantVillage (disponible en Kaggle), que corresponden a las tres categorías del estudio: hoja sana, severidad media y severidad alta.
 
-\paragraph{Técnica de muestreo.} No probabilístico, por conveniencia e intencional. El objetivo no es la generalización estadística a una población de agricultores, sino la construcción de un conjunto de datos representativo y balanceado para el entrenamiento. Se seleccionan parcelas accesibles en distintos sectores de Anta que presenten los tres niveles de severidad, procurando variabilidad en iluminación, ángulo de captura y estado fenológico de la planta.
+\paragraph{Técnica de muestreo.} El muestreo es no probabilístico, por conveniencia e intencional. El propósito no es generalizar estadísticamente los resultados a una población de agricultores, sino construir un conjunto de datos representativo y balanceado para el entrenamiento. Se elegirán parcelas accesibles de distintos sectores de Anta que presenten los tres niveles de severidad, buscando variedad en la iluminación, el ángulo de captura y el estado fenológico de la planta.
 
-\paragraph{Tamaño de muestra estimado.} Se plantea recolectar al menos 1\,000 imágenes propias de campo (aproximadamente 330 a 350 por clase), complementadas con una selección de PlantVillage hasta alcanzar un conjunto combinado de 3\,000 a 3\,600 imágenes (1\,000 a 1\,200 por clase) antes del aumento de datos. El tamaño se define en función de la literatura revisada, donde estudios comparables trabajan con conjuntos de tamaño moderado bajo transferencia de aprendizaje.
+\paragraph{Tamaño de muestra estimado.} Se prevé recolectar al menos 1,000 imágenes propias de campo (entre 330 y 350 por clase, aproximadamente) y completarlas con una selección de PlantVillage hasta reunir de 3,000 a 3,600 imágenes en total (de 1,000 a 1,200 por clase) antes del aumento de datos. Este tamaño se definió a partir de la literatura revisada, en la que estudios comparables trabajan con conjuntos de tamaño moderado y transferencia de aprendizaje.
 
-\paragraph{Tratamiento del desbalance.} Si las imágenes de campo de la clase severidad alta resultan insuficientes (situación esperable, pues los productores aplican fungicida ante los primeros síntomas), se aplicará aumento de datos dirigido a la clase minoritaria y se incrementará proporcionalmente la contribución de PlantVillage para esa clase, documentando el ajuste en el informe final.
+\paragraph{Tratamiento del desbalance.} Es posible que las imágenes de campo de la clase severidad alta sean pocas, ya que los productores suelen aplicar fungicida ante los primeros síntomas. Si eso ocurre, se aplicará aumento de datos dirigido a esa clase y se aumentará en la misma proporción el aporte de PlantVillage, dejando constancia del ajuste en el informe final.
 
-\paragraph{Partición del conjunto de datos.} 80\,\% para entrenamiento, 10\,\% para validación y 10\,\% para prueba, con partición estratificada por clase. El conjunto de prueba se mantiene aislado durante todo el entrenamiento, y la validación cruzada $k$-fold ($k = 5$) se aplica sobre el 90\,\% restante, de modo que ambos esquemas no se solapan.
+\paragraph{Partición del conjunto de datos.} Se destinará el 80~\% de las imágenes al entrenamiento, el 10~\% a la validación y el 10~\% a la prueba, con una partición estratificada por clase. El conjunto de prueba permanecerá aislado durante todo el entrenamiento, y la validación cruzada $k$-fold ($k = 5$) se aplicará sobre el 90~\% restante, de modo que ambos esquemas no se superpongan.
 
 % *************************************
 % **  3.6 TÉCNICAS E INSTRUMENTOS
@@ -230,13 +230,13 @@ Un conjunto de imágenes fotográficas digitales de hojas de papa Yungay, captur
 \end{table}
 
 \subsection{Procesamiento y análisis de datos}
-El procesamiento de imágenes y el entrenamiento se realizan en Python, y el análisis se apoya en las métricas de exactitud, precisión, exhaustividad y puntuación F1, calculadas de forma global y por clase, junto con matrices de confusión. La comparación entre arquitecturas se efectúa con la prueba $t$ de Student pareada (o Wilcoxon) descrita en la Sección~\ref{sec:hipotesis}. Las herramientas empleadas se detallan en la Sección~\ref{sec:procedimiento}.
+El procesamiento de las imágenes y el entrenamiento se realizarán en Python. El análisis se basará en la exactitud, la precisión, la exhaustividad y la puntuación F1, calculadas de forma global y por clase, junto con las matrices de confusión. Las arquitecturas se compararán con la prueba $t$ de Student pareada (o la de Wilcoxon) descrita en la sección~\ref{sec:hipotesis}, y las herramientas que se emplearán se detallan en la sección~\ref{sec:procedimiento}.
 
 % *************************************
 % **  3.7 PROCEDIMIENTO
 % *************************************
 \section{Procedimiento}\label{sec:procedimiento}
-Para el desarrollo del modelo se adopta un ciclo iterativo basado en prototipos, coherente con el paradigma de \textit{Design Science Research} (DSR) aplicado a proyectos de inteligencia artificial. En este ciclo, cada prototipo valida progresivamente el flujo de datos, el entrenamiento comparativo y la optimización final del modelo. La figura~\ref{fig:flujo} resume el flujo de trabajo propuesto y las etapas en las que intervienen los algoritmos descritos en el Capítulo~II.
+Para desarrollar el modelo se seguirá un ciclo iterativo basado en prototipos, en línea con el paradigma de investigación en ciencia del diseño (DSR, por sus siglas en inglés), que construye y evalúa artefactos tecnológicos para resolver problemas concretos \citep{hevner2004}. En este ciclo, cada prototipo permite validar por etapas el flujo de datos, el entrenamiento comparativo y la optimización final del modelo. La Figura~\ref{fig:flujo} resume el flujo de trabajo propuesto y las etapas en las que intervienen los algoritmos descritos en el Capítulo~II.
 
 \begin{figure}[tbp]
 	\caption{Flujo metodológico general}
@@ -262,7 +262,7 @@ Para el desarrollo del modelo se adopta un ciclo iterativo basado en prototipos,
 \begin{itemize}
 	\item Lenguaje de programación: Python 3.10.
 	\item Librerías: TensorFlow 2.15 (con Keras integrado), OpenCV 4.9, scikit-learn 1.4, NumPy 1.26, Pandas 2.2, Matplotlib 3.8 y Seaborn 0.13.
-	\item Entorno de cómputo: Google Colab (GPU gratuita); Google Colab Pro como contingencia (S/.~50 a 100 mensuales) si las sesiones gratuitas resultan insuficientes.
+	\item Entorno de cómputo: Google Colab (GPU gratuita); Google Colab Pro, de pago, como contingencia si las sesiones gratuitas resultan insuficientes.
 	\item Almacenamiento: Google Drive (plan gratuito, 15~GB).
 	\item Captura de imágenes: dispositivo móvil convencional.
 \end{itemize}
@@ -286,29 +286,29 @@ Para el desarrollo del modelo se adopta un ciclo iterativo basado en prototipos,
 \begin{enumerate}[a)]
 	\item EfficientNet-B0: carga de pesos preentrenados en ImageNet, congelamiento del \textit{backbone} convolucional, adición de una capa densa de clasificación (3 salidas, activación \textit{softmax}) y ajuste fino progresivo de las últimas capas.
 	\item ResNet-50: mismo procedimiento de transferencia de aprendizaje y ajuste fino, bajo idénticas condiciones.
-	\item Optimizador Adam, función de pérdida \textit{categorical crossentropy}, parada temprana (\textit{early stopping}) según la pérdida de validación para mitigar el sobreajuste, y semilla aleatoria fija para garantizar reproducibilidad.
-	\item Validación cruzada $k$-fold ($k = 5$) sobre el conjunto de entrenamiento y validación.
+	\item Configuración común: optimizador Adam, función de pérdida de entropía cruzada categórica (\textit{categorical crossentropy}), parada temprana (\textit{early stopping}) según la pérdida de validación para mitigar el sobreajuste y semilla aleatoria fija para garantizar la reproducibilidad.
+	\item Validación cruzada: esquema $k$-fold ($k = 5$) sobre el conjunto de entrenamiento y validación.
 \end{enumerate}
 
 \subsection{Evaluación comparativa}
 \begin{enumerate}[a)]
-	\item Predicciones sobre el conjunto de prueba, no visto durante el entrenamiento.
+	\item Predicción sobre el conjunto de prueba, que no se habrá usado durante el entrenamiento.
 	\item Cálculo de exactitud, precisión, exhaustividad y puntuación F1, de forma global y por clase, con matrices de confusión.
-	\item Prueba estadística de comparación entre ambos modelos para contrastar $H_0$ frente a $H_1$ (prueba $t$ pareada sobre los F1 de los cinco pliegues, o Wilcoxon si no hay normalidad), con $\alpha = 0{,}05$.
-	\item Selección del modelo de mejor desempeño según el criterio de éxito: exactitud superior al 85\,\%.
+	\item Prueba estadística de comparación entre ambos modelos para contrastar $H_0$ frente a $H_1$ (prueba $t$ pareada sobre los F1 de los cinco pliegues, o Wilcoxon si no hay normalidad), con $\alpha = 0.05$.
+	\item Selección del modelo de mejor desempeño según el criterio de éxito: exactitud superior al 85~\%.
 \end{enumerate}
 
 \subsection{Validación y control de calidad}
-Validación cruzada $k$-fold, partición estratificada, fijación de semillas aleatorias y comparación contra la línea base de inspección visual humana (60\,\% a 70\,\% de consistencia).
+Para asegurar la validez de los resultados, se aplicarán la validación cruzada $k$-fold y la partición estratificada, y se fijarán las semillas aleatorias en todos los experimentos. Además, los resultados obtenidos se compararán con los reportados por los antecedentes que emplearon imágenes de campo.
 
 \subsection{Reproducibilidad}
-Documentación de todos los hiperparámetros, registro de versiones de librerías, conservación de los cuadernos de Google Colab con historial de ejecución, y almacenamiento del conjunto de datos procesado y de los modelos entrenados (\textit{checkpoints}) en Google Drive.
+Para que el experimento pueda repetirse, se documentarán todos los hiperparámetros y las versiones de las librerías utilizadas. Asimismo, se conservarán los cuadernos de Google Colab con su historial de ejecución, y el conjunto de datos procesado y los modelos entrenados (\textit{checkpoints}) se almacenarán en Google Drive.
 
 % *************************************
 % **  3.8 MATRIZ DE CONSISTENCIA    **
 % *************************************
 \section{Matriz de consistencia}\label{sec:consistencia}
-La tabla~\ref{tab:matriz} presenta la matriz de consistencia de la investigación.
+La Tabla~\ref{tab:matriz} presenta la matriz de consistencia de la investigación.
 
 {\linespread{1}\selectfont
 \renewcommand{\arraystretch}{1.25}
