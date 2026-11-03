@@ -5,12 +5,12 @@
 % Es "longtable" para que pueda continuar en la página siguiente si no entra.
 {\linespread{1}\selectfont\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{@{}p{3.2cm}p{12.2cm}@{}}
-\caption{Lista de símbolos}\label{tab:simbolos}\\
+\caption{Lista de Símbolos}\label{tab:simbolos}\\
 \toprule
 \multicolumn{1}{c}{Símbolo} & \multicolumn{1}{c}{Descripción} \\
 \midrule
 \endfirsthead
-\caption[]{Lista de símbolos (continuación)}\\
+\caption[]{Lista de Símbolos (continuación)}\\
 \toprule
 \multicolumn{1}{c}{Símbolo} & \multicolumn{1}{c}{Descripción} \\
 \midrule
@@ -29,10 +29,7 @@ $p_{ik}$ & Probabilidad predicha de que la imagen $i$ pertenezca a la clase $k$.
 $y_{ik}$ & Etiqueta real: vale 1 si la imagen $i$ pertenece a la clase $k$ y 0 en caso contrario. \\
 $\mathcal{F}$ & Función residual aprendida por un bloque de la red. \\
 $W_i$ & Pesos de las capas de un bloque residual. \\
-$d,\;w,\;r$ & Profundidad, ancho y resolución de la red (escalamiento compuesto). \\
-$\phi$ & Coeficiente de escalamiento compuesto. \\
-$\alpha,\;\beta,\;\gamma$ & Constantes que reparten el escalamiento entre profundidad, ancho y resolución (EfficientNet). \\
-$\alpha$ & En la prueba de hipótesis, nivel de significancia ($\alpha=0.05$). \\
+$\alpha$ & Nivel de significancia de la prueba de hipótesis ($\alpha=0.05$). \\
 $n_{ij}$ & Número de imágenes de la clase real $i$ que el modelo asigna a la clase $j$ (matriz de confusión). \\
 $\mathrm{Exactitud}$ & Proporción de imágenes clasificadas correctamente. \\
 $P_k$ & Precisión de la clase $k$. \\
@@ -44,3 +41,4 @@ $H_1$ & Hipótesis alternativa: el desempeño de EfficientNet-B0 y ResNet-50 dif
 $p$ & Valor $p$: probabilidad de obtener la diferencia observada si $H_0$ fuera cierta. \\
 $t$ & Estadístico de la prueba $t$ de Student pareada. \\
 \end{longtable}}
+\nota{Elaboración propia.}
