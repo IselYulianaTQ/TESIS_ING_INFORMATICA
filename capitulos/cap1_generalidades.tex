@@ -40,7 +40,7 @@ En este contexto se formula la siguiente pregunta de investigación:
 \cajaPTC{%
 % Fórmula del asesor (Tipo 1): ¿Cómo + [proceso] + mediante + [tecnología] + en + [contexto]?
 % Es el título de la tesis, sin agregar ni quitar elementos. Colores iguales a los de la portada.
-¿Cómo \PP{detectar y clasificar la severidad de la rancha (\textit{Phytophthora infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco}?}
+¿Cómo \PP{detectar y clasificar la severidad de la rancha (\textit{Phytophthora infestans})} \CC{en papa Yungay} \TT{mediante EfficientNet-B0 y ResNet-50} \CC{a partir de imágenes de campo en Anta, Cusco}?}
 
 \subsection{Problemas específicos}
 % Estructura del asesor (3 fases): PE1 diagnóstico (descriptivo), PE2 construcción (aplicativo),
@@ -53,26 +53,7 @@ En este contexto se formula la siguiente pregunta de investigación:
 \end{enumerate}
 
 % *************************************
-% **     1.3 OBJETIVOS               **
-% *************************************
-\section{Objetivos de la investigación}\label{sec:objetivos}
-
-\subsection{Objetivo general}
-\cajaPTC{%
-% Misma frase del problema general con el verbo en infinitivo (Test del espejo).
-\PP{Detectar y clasificar la severidad de la rancha (\textit{Phytophthora infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco}.}
-
-\subsection{Objetivos específicos}
-% Algoritmo de traducción del asesor: cada OE es el mismo PE con el verbo en infinitivo
-% (Caracterizar / Implementar / Evaluar). Correspondencia 1 a 1.
-\begin{enumerate}
-	\item Caracterizar las \PP{hojas de papa Yungay sanas y afectadas por la rancha, según su nivel de severidad,} \TT{a partir de imágenes digitales tomadas con un dispositivo móvil} \CC{en las parcelas de Anta, Cusco}.
-	\item Implementar un \PP{modelo de clasificación de severidad de la rancha} \TT{basado en redes neuronales convolucionales (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta, Cusco}.
-	\item Evaluar en qué medida \PP{el desempeño en la clasificación de severidad de la rancha} \TT{de EfficientNet-B0 difiere del de ResNet-50, según exactitud, precisión, exhaustividad y puntuación F1,} \CC{en hojas de papa Yungay de Anta, Cusco}.
-\end{enumerate}
-
-% *************************************
-% **     1.4 JUSTIFICACIÓN           **
+% **     1.3 JUSTIFICACIÓN           **
 % *************************************
 \section{Justificación de la investigación}\label{sec:justificacion}
 La rancha, causada por el oomiceto \textit{Phytophthora infestans}, es la enfermedad más destructiva del cultivo de papa en el mundo \citep{dongzhou2022}. Por eso, detectarla a tiempo y de manera objetiva es clave para reducir el daño económico que sufren los agricultores. Con ese propósito, esta investigación propone un modelo de CNN que clasifique automáticamente el nivel de severidad de la rancha en hojas de papa variedad Yungay, a partir de imágenes tomadas en condiciones reales de campo.
@@ -91,6 +72,25 @@ Los beneficiarios directos serán las instituciones del sector agrario, como el 
 En el aspecto tecnológico, combinar la transferencia de aprendizaje (\textit{transfer learning}) sobre arquitecturas preentrenadas, como EfficientNet-B0 y ResNet-50, con el aumento de datos (\textit{data augmentation}) es una estrategia eficiente cuando el conjunto de datos es de tamaño moderado, algo habitual en los estudios de campo en zonas rurales. La transferencia de aprendizaje reutiliza lo que ya aprendieron modelos entrenados previamente \citep{zhuang2021}, y el aumento de datos amplía de forma artificial el conjunto de entrenamiento \citep{mumuni2022}. En el Perú, \citet{sanchez2026} aplicaron esta estrategia con ResNet-50 sobre 2,059 imágenes de campo tomadas con un dispositivo móvil y obtuvieron una exactitud de 93~\%, lo que demuestra que es viable en condiciones reales.
 
 Se eligieron estas dos arquitecturas porque se complementan. ResNet-50 ya ha sido utilizada y validada en varios estudios recientes sobre enfermedades de la papa, incluso con imágenes de campo \citep{li2022,sanchez2026}. EfficientNet-B0, en cambio, es una red más liviana, que requiere menos parámetros que ResNet-50 \citep{maylianti2025}, y su familia ha logrado exactitudes superiores al 99~\% en la clasificación de enfermedades foliares \citep{atila2021}; esto la hace conveniente cuando los recursos de cómputo son limitados o si, más adelante, se quiere ejecutar el modelo en un celular. Al compararlas, se podrá saber si una arquitectura más liviana rinde igual de bien en las condiciones de campo de Anta. Sus características se detallan en la sección~\ref{sec:arquitecturas}.
+
+% *************************************
+% **     1.4 OBJETIVOS               **
+% *************************************
+\section{Objetivos de la investigación}\label{sec:objetivos}
+
+\subsection{Objetivo general}
+\cajaPTC{%
+% Misma frase del problema general con el verbo en infinitivo (Test del espejo).
+\PP{Detectar y clasificar la severidad de la rancha (\textit{Phytophthora infestans})} \CC{en papa Yungay} \TT{mediante EfficientNet-B0 y ResNet-50} \CC{a partir de imágenes de campo en Anta, Cusco}.}
+
+\subsection{Objetivos específicos}
+% Algoritmo de traducción del asesor: cada OE es el mismo PE con el verbo en infinitivo
+% (Caracterizar / Implementar / Evaluar). Correspondencia 1 a 1.
+\begin{enumerate}
+	\item Caracterizar las \PP{hojas de papa Yungay sanas y afectadas por la rancha, según su nivel de severidad,} \TT{a partir de imágenes digitales tomadas con un dispositivo móvil} \CC{en las parcelas de Anta, Cusco}.
+	\item Implementar un \PP{modelo de clasificación de severidad de la rancha} \TT{basado en redes neuronales convolucionales (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta, Cusco}.
+	\item Evaluar en qué medida \PP{el desempeño en la clasificación de severidad de la rancha} \TT{de EfficientNet-B0 difiere del de ResNet-50, según exactitud, precisión, exhaustividad y puntuación F1,} \CC{en hojas de papa Yungay de Anta, Cusco}.
+\end{enumerate}
 
 % *************************************
 % **  1.5 ALCANCES Y DELIMITACIÓN    **
