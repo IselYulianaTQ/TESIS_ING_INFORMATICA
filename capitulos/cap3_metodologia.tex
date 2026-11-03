@@ -28,7 +28,7 @@ Como el diseño del estudio es experimental, es decir, se manipula la variable i
 \subsection{Hipótesis general}
 \cajaPTC{%
 % Mismos componentes del título (Test del espejo), con colores estándar del asesor.
-\PP{La detección y clasificación de severidad de la rancha (\textit{Phytophthora infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco} alcanza una exactitud superior al 85~\%.}
+\PP{La detección y clasificación de severidad de la rancha (\textit{Phytophthora infestans})} \CC{en papa Yungay} \TT{mediante EfficientNet-B0 y ResNet-50} \CC{a partir de imágenes de campo en Anta, Cusco} alcanza una exactitud superior al 85~\%.}
 
 La hipótesis general se contrastará con el criterio de éxito del estudio: una exactitud superior al 85~\%. Este umbral se fijó tomando como referencia los antecedentes que trabajaron con imágenes de campo, cuyas exactitudes van desde 73.5~\% \citep{cairampoma2026} hasta 93~\% \citep{sanchez2026}.
 
@@ -52,7 +52,6 @@ Para comparar las dos arquitecturas se plantean las siguientes hipótesis estad�
 \paragraph{Carácter no direccional de $H_1$.} Hay razones para esperar un buen desempeño de EfficientNet-B0, cuya familia ha logrado exactitudes superiores al 99~\% en la clasificación de enfermedades foliares \citep{atila2021}. Sin embargo, los antecedentes no permiten afirmar cuál de las dos arquitecturas es superior: en los estudios de \citet{davila2026} y \citet{maylianti2025}, por ejemplo, ResNet-50 obtuvo mejores resultados que EfficientNet-B0. Por ello, se opta por una hipótesis alternativa no direccional, y la arquitectura con mejor desempeño se determinará de forma empírica.
 
 \paragraph{Nivel de significancia y prueba.} Se fija un nivel de significancia $\alpha = 0.05$. Se usará una prueba $t$ de Student pareada sobre las puntuaciones F1 (y la exactitud) de ambos modelos en cada uno de los $k = 5$ pliegues de la validación cruzada, ya que se trata de mediciones apareadas sobre las mismas particiones. Si $p < 0.05$, se rechaza $H_0$ en favor de $H_1$. Si las diferencias no cumplen el supuesto de normalidad, se aplicará la prueba no paramétrica de Wilcoxon de rangos con signo.
-\paragraph{Contraste de las hipótesis específicas.} La hipótesis específica 1 se verificará de forma descriptiva, mediante el análisis exploratorio de las características visuales (coloración, extensión y distribución de las lesiones) de las imágenes de cada categoría. La hipótesis específica 2 se contrastará con el mismo procedimiento estadístico: para cada arquitectura se comparará la exactitud obtenida con y sin aumento de datos en los cinco pliegues, mediante la prueba $t$ de Student pareada (o la de Wilcoxon) con $\alpha = 0.05$. La hipótesis específica 3 corresponde a las hipótesis estadísticas $H_0$ y $H_1$ planteadas arriba.
 
 \paragraph{Contraste de las hipótesis específicas.} La hipótesis específica 1 se verificará de forma descriptiva, mediante el análisis exploratorio de las características visuales (coloración, extensión y distribución de las lesiones) de las imágenes de cada categoría. La hipótesis específica 2 se contrastará con el mismo procedimiento estadístico: para cada arquitectura se comparará la exactitud obtenida con y sin aumento de datos en los cinco pliegues, mediante la prueba $t$ de Student pareada (o la de Wilcoxon) con $\alpha = 0.05$. La hipótesis específica 3 corresponde a las hipótesis estadísticas $H_0$ y $H_1$ planteadas arriba.
 
@@ -75,7 +74,7 @@ Esta clasificación se sustenta en cinco puntos:
 Conviene precisar que el tipo no depende del lugar donde se recogen los datos: el hecho de que las imágenes provengan de parcelas de Anta no hace que la investigación sea aplicada; lo que la hace aplicada es su finalidad.
 
 \subsection{Enfoque de investigación}
-Se adopta un enfoque \textbf{cuantitativo}, de acuerdo con la clasificación de \textcite{sampieri}, que distinguen tres rutas de investigación: cuantitativa, cualitativa y mixta. El estudio busca detectar y clasificar la severidad de la rancha mediante redes neuronales convolucionales y establecer en qué medida el desempeño de EfficientNet-B0 difiere del de ResNet-50, con un criterio de éxito de exactitud superior al 85~\%. Para ello es necesario medir y comparar numéricamente indicadores como la exactitud, la precisión, la exhaustividad y la puntuación F1. Dado que los datos son imágenes etiquetadas, matrices de confusión y métricas, el enfoque cuantitativo es el que permite responder la pregunta con evidencia verificable.
+Se adopta un enfoque \textbf{cuantitativo}, de acuerdo con la clasificación de \textcite{sampieri}, que distinguen tres rutas de investigación: cuantitativa, cualitativa y mixta. El estudio busca detectar y clasificar la severidad de la rancha mediante EfficientNet-B0 y ResNet-50, a partir de imágenes de campo, y establecer en qué medida difiere el desempeño de ambas arquitecturas, con un criterio de éxito de exactitud superior al 85~\%. Para ello es necesario medir y comparar numéricamente indicadores como la exactitud, la precisión, la exhaustividad y la puntuación F1. Dado que los datos son imágenes etiquetadas, matrices de confusión y métricas, el enfoque cuantitativo es el que permite responder la pregunta con evidencia verificable.
 
 \subsection{Alcance de investigación}
 El alcance es \textbf{explicativo}. Un estudio explicativo manipula variables independientes para analizar su efecto sobre las dependientes; en este caso se manipula la arquitectura del modelo (EfficientNet-B0 o ResNet-50) y se observa su efecto sobre la exactitud, la precisión, la exhaustividad y la puntuación F1. El estudio no se queda en describir el desempeño de cada arquitectura por separado: busca establecer, mediante el contraste de hipótesis de la sección~\ref{sec:hipotesis}, si la diferencia entre ambas es estadísticamente significativa, de modo que el efecto pueda atribuirse a la arquitectura y no al azar. Este alcance concuerda con el diseño experimental, pues solo una manipulación controlada de la variable independiente permite llegar a conclusiones de tipo explicativo.
@@ -102,7 +101,7 @@ La Tabla~\ref{tab:matriz-decision} resume las alternativas que se consideraron y
 	\bottomrule
 	\endlastfoot
 	Pregunta de investigación &
-	¿Cómo detectar y clasificar la severidad de la rancha (\textit{Phytophthora infestans}) en papa Yungay mediante redes neuronales convolucionales en Anta, Cusco? &
+	¿Cómo detectar y clasificar la severidad de la rancha (\textit{Phytophthora infestans}) en papa Yungay mediante EfficientNet-B0 y ResNet-50 a partir de imágenes de campo en Anta, Cusco? &
 	Pregunta orientada a construir y validar una solución tecnológica cuyo resultado se mide con métricas numéricas (exactitud, puntuación F1); su tercer problema específico (\enquote{¿en qué medida?}) exige además una comparación cuantitativa entre arquitecturas, y no busca comprender percepciones o experiencias. \\
 	Opción 1: enfoque cualitativo &
 	Explorar, mediante entrevistas a agricultores y técnicos agrícolas, su percepción sobre la severidad de la rancha y su experiencia con la inspección visual. &
@@ -333,9 +332,9 @@ La Tabla~\ref{tab:matriz} presenta la matriz de consistencia de la investigació
 \bottomrule
 \endlastfoot
 \multicolumn{4}{@{}l}{\textbf{General}} \\*
-¿Cómo \PP{detectar y clasificar la severidad de la rancha (\textit{P.~infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco}?
-& \PP{Detectar y clasificar la severidad de la rancha (\textit{P.~infestans})} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco}.
-& \PP{La detección y clasificación de severidad de la rancha} \CC{en papa Yungay} \TT{mediante redes neuronales convolucionales} \CC{en Anta, Cusco} alcanza una exactitud superior al 85~\%.
+¿Cómo \PP{detectar y clasificar la severidad de la rancha (\textit{P.~infestans})} \CC{en papa Yungay} \TT{mediante EfficientNet-B0 y ResNet-50} \CC{a partir de imágenes de campo en Anta, Cusco}?
+& \PP{Detectar y clasificar la severidad de la rancha (\textit{P.~infestans})} \CC{en papa Yungay} \TT{mediante EfficientNet-B0 y ResNet-50} \CC{a partir de imágenes de campo en Anta, Cusco}.
+& \PP{La detección y clasificación de severidad de la rancha} \CC{en papa Yungay} \TT{mediante EfficientNet-B0 y ResNet-50} \CC{a partir de imágenes de campo en Anta, Cusco} alcanza una exactitud superior al 85~\%.
 & \textbf{Independiente:} arquitectura del modelo basado en CNN con transferencia de aprendizaje.\newline \textbf{Dependiente:} desempeño en la clasificación del nivel de severidad de la rancha. \\
 \multicolumn{4}{@{}l}{\textbf{Específicos}} \\*
 1. ¿Cuáles son las \PP{características de las hojas sanas y afectadas, según su nivel de severidad,} \TT{a partir de imágenes digitales tomadas con dispositivo móvil} \CC{en las parcelas de Anta}?
