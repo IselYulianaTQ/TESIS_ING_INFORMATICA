@@ -31,6 +31,9 @@ desktop.ini
 # Diapositivas del asesor: material de clase de consulta local (no subir)
 indicaciones/
 
+# PDF con las observaciones del asesor (consulta local, no subir)
+observaciones/
+
 # Archivos temporales de Office (se crean mientras el archivo esta abierto)
 ~$*
 

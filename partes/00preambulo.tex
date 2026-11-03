@@ -119,9 +119,10 @@
 
 % ================ FIGURAS Y TABLAS ESTILO APA 7 =================
 % Número en negrita, título en cursiva en la línea siguiente, alineado a la izquierda
-\captionsetup[figure]{labelfont=bf, textfont=it, labelsep=newline,
+% Número, título y nota a doble espacio (indicación del docente y APA 7)
+\captionsetup[figure]{labelfont=bf, textfont=it, labelsep=newline, font={stretch=1.655},
   justification=raggedright, singlelinecheck=false, name=Figura}
-\captionsetup[table]{labelfont=bf, textfont=it, labelsep=newline,
+\captionsetup[table]{labelfont=bf, textfont=it, labelsep=newline, font={stretch=1.655},
   justification=raggedright, singlelinecheck=false, name=Tabla}
 % Numeración continua (Figura 1, 2, 3...) como pide APA, no por capítulo (Figura I.1)
 \usepackage{chngcntr}
@@ -138,7 +139,7 @@
 \newcommand{\eqcaption}[1]{\addcontentsline{loe}{equation}{\protect\makebox[2.3em][l]{(\theequation)}#1}}
 % Nota debajo de figuras/tablas:  \nota{Adaptado de \textcite{sampieri}.}
 % APA 7: la nota va alineada a la izquierda, con el mismo tamaño de letra que el texto
-\newcommand{\nota}[1]{\par{\noindent\textit{Nota.} #1\par}}
+\newcommand{\nota}[1]{\par{\setstretch{1.655}\noindent\textit{Nota.} #1\par}}
 
 % APA 7: el cuerpo de las tablas puede ir a espacio simple, 1.5 o doble (se usa simple
 % para que sean legibles); el número, el título y la nota de la tabla siguen a doble espacio.
