@@ -18,27 +18,49 @@
 \bottomrule
 \endlastfoot
 $K$ & Número de clases ($K=3$: hoja sana, severidad media y severidad alta). \\
+\midrule
 $N$ & Número de imágenes del conjunto considerado. \\
+\midrule
 $i,\;j,\;k$ & Índices de imagen ($i$) y de clase ($j$, $k$). En la validación cruzada, $k$ indica además el número de pliegues ($k=5$). \\
+\midrule
 $\mathbf{x}$ & Imagen de entrada (o entrada de un bloque de la red). \\
+\midrule
 $\mathbf{h}$ & Salida de un bloque residual. \\
+\midrule
 $\theta$ & Conjunto de parámetros (pesos) de la red. \\
+\midrule
 $\mathcal{L}(\theta)$ & Función de pérdida (entropía cruzada categórica). \\
+\midrule
 $z_{ik}$ & Puntuación que la red asigna a la clase $k$ para la imagen $i$. \\
+\midrule
 $p_{ik}$ & Probabilidad predicha de que la imagen $i$ pertenezca a la clase $k$. \\
+\midrule
 $y_{ik}$ & Etiqueta real: vale 1 si la imagen $i$ pertenece a la clase $k$ y 0 en caso contrario. \\
+\midrule
 $\mathcal{F}$ & Función residual aprendida por un bloque de la red. \\
+\midrule
 $W_i$ & Pesos de las capas de un bloque residual. \\
+\midrule
 $\alpha$ & Nivel de significancia de la prueba de hipótesis ($\alpha=0.05$). \\
+\midrule
 $n_{ij}$ & Número de imágenes de la clase real $i$ que el modelo asigna a la clase $j$ (matriz de confusión). \\
+\midrule
 $\mathrm{Exactitud}$ & Proporción de imágenes clasificadas correctamente. \\
+\midrule
 $P_k$ & Precisión de la clase $k$. \\
+\midrule
 $R_k$ & Exhaustividad de la clase $k$. \\
+\midrule
 $F1_k$ & Puntuación F1 de la clase $k$. \\
+\midrule
 $F1_{\mathrm{macro}}$ & Promedio de la puntuación F1 de todas las clases. \\
+\midrule
 $H_0$ & Hipótesis nula: el desempeño de EfficientNet-B0 y ResNet-50 no difiere significativamente. \\
+\midrule
 $H_1$ & Hipótesis alternativa: el desempeño de EfficientNet-B0 y ResNet-50 difiere significativamente. \\
+\midrule
 $p$ & Valor $p$: probabilidad de obtener la diferencia observada si $H_0$ fuera cierta. \\
+\midrule
 $t$ & Estadístico de la prueba $t$ de Student pareada. \\
 \end{longtable}}
 \nota{Elaboración propia.}

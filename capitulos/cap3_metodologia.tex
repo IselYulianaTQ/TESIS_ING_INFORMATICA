@@ -11,8 +11,11 @@ En este capítulo se describe la ruta metodológica que se seguirá para respond
 		\multicolumn{1}{c}{Categoría} & \multicolumn{1}{c}{Pregunta que responde} & \multicolumn{1}{c}{Decisión del estudio} \\
 		\midrule
 		Tipo (finalidad) & ¿Para qué se investiga? & \textbf{Aplicada}: se busca resolver un problema práctico de la agricultura de Anta. \\
+		\midrule
 		Enfoque & ¿Cómo se produce y analiza la evidencia? & \textbf{Cuantitativo}: métricas numéricas de desempeño del modelo. \\
+		\midrule
 		Alcance (nivel) & ¿Hasta dónde llega el conocimiento? & \textbf{Explicativo}: se manipula la arquitectura y se mide su efecto. \\
+		\midrule
 		Diseño & ¿Cómo se organiza el estudio? & \textbf{Experimental comparativo}, de corte transversal. \\
 		\bottomrule
 	\end{tabularx}
@@ -74,10 +77,14 @@ Esta clasificación se sustenta en cinco puntos:
 Conviene precisar que el tipo no depende del lugar donde se recogen los datos: el hecho de que las imágenes provengan de parcelas de Anta no hace que la investigación sea aplicada; lo que la hace aplicada es su finalidad.
 
 \subsection{Enfoque de investigación}
-Se adopta un enfoque \textbf{cuantitativo}, de acuerdo con la clasificación de \textcite{sampieri}, que distinguen tres rutas de investigación: cuantitativa, cualitativa y mixta. El estudio busca detectar y clasificar la severidad de la rancha mediante EfficientNet-B0 y ResNet-50, a partir de imágenes de campo, y establecer en qué medida difiere el desempeño de ambas arquitecturas, con un criterio de éxito de exactitud superior al 85~\%. Para ello es necesario medir y comparar numéricamente indicadores como la exactitud, la precisión, la exhaustividad y la puntuación F1. Dado que los datos son imágenes etiquetadas, matrices de confusión y métricas, el enfoque cuantitativo es el que permite responder la pregunta con evidencia verificable.
+Se adopta un enfoque \textbf{cuantitativo}, de acuerdo con la clasificación de \textcite{sampieri}, que distinguen tres rutas de investigación: cuantitativa, cualitativa y mixta. El estudio busca detectar y clasificar la severidad de la rancha mediante EfficientNet-B0 y ResNet-50, a partir de imágenes de campo, y establecer en qué medida difiere el desempeño de ambas arquitecturas, con un criterio de éxito de exactitud superior al 85~\%.
+
+Para ello es necesario medir y comparar numéricamente indicadores como la exactitud, la precisión, la exhaustividad y la puntuación F1. Dado que los datos son imágenes etiquetadas, matrices de confusión y métricas, el enfoque cuantitativo es el que permite responder la pregunta con evidencia verificable.
 
 \subsection{Alcance de investigación}
-El alcance es \textbf{explicativo}. Un estudio explicativo manipula variables independientes para analizar su efecto sobre las dependientes; en este caso se manipula la arquitectura del modelo (EfficientNet-B0 o ResNet-50) y se observa su efecto sobre la exactitud, la precisión, la exhaustividad y la puntuación F1. El estudio no se queda en describir el desempeño de cada arquitectura por separado: busca establecer, mediante el contraste de hipótesis de la sección~\ref{sec:hipotesis}, si la diferencia entre ambas es estadísticamente significativa, de modo que el efecto pueda atribuirse a la arquitectura y no al azar. Este alcance concuerda con el diseño experimental, pues solo una manipulación controlada de la variable independiente permite llegar a conclusiones de tipo explicativo.
+El alcance es \textbf{explicativo}. Un estudio explicativo manipula variables independientes para analizar su efecto sobre las dependientes; en este caso se manipula la arquitectura del modelo (EfficientNet-B0 o ResNet-50) y se observa su efecto sobre la exactitud, la precisión, la exhaustividad y la puntuación F1.
+
+El estudio no se queda en describir el desempeño de cada arquitectura por separado: busca establecer, mediante el contraste de hipótesis de la sección~\ref{sec:hipotesis}, si la diferencia entre ambas es estadísticamente significativa, de modo que el efecto pueda atribuirse a la arquitectura y no al azar. Este alcance concuerda con el diseño experimental, pues solo una manipulación controlada de la variable independiente permite llegar a conclusiones de tipo explicativo.
 
 En cuanto a su duración, el trabajo se desarrollará en unos doce meses. En ese periodo se realizarán el trabajo de gabinete y la revisión de literatura, la recolección de imágenes de campo (que depende de la temporada de lluvias), el preprocesamiento y la construcción del conjunto de datos, el entrenamiento y la comparación de los modelos, y la evaluación y la redacción final. Las imágenes propias se tomarán con un dispositivo móvil convencional en parcelas de papa Yungay de la provincia de Anta, región Cusco, y se complementarán con imágenes del conjunto público PlantVillage. El procesamiento y el entrenamiento se ejecutarán en la nube, en Google Colab.
 
@@ -103,15 +110,19 @@ La Tabla~\ref{tab:matriz-decision} resume las alternativas que se consideraron y
 	Pregunta de investigación &
 	¿Cómo detectar y clasificar la severidad de la rancha (\textit{Phytophthora infestans}) en papa Yungay mediante EfficientNet-B0 y ResNet-50 a partir de imágenes de campo en Anta, Cusco? &
 	Pregunta orientada a construir y validar una solución tecnológica cuyo resultado se mide con métricas numéricas (exactitud, puntuación F1); su tercer problema específico (\enquote{¿en qué medida?}) exige además una comparación cuantitativa entre arquitecturas, y no busca comprender percepciones o experiencias. \\
+	\midrule
 	Opción 1: enfoque cualitativo &
 	Explorar, mediante entrevistas a agricultores y técnicos agrícolas, su percepción sobre la severidad de la rancha y su experiencia con la inspección visual. &
 	\textbf{Descartada} como enfoque principal. No permite responder \enquote{¿en qué medida mejora el desempeño?}, porque no genera métricas comparables (exactitud, puntuación F1). Sería útil solo como complemento exploratorio. \\
+	\midrule
 	Opción 2: enfoque mixto &
 	Combinar la evaluación cuantitativa del modelo CNN con entrevistas cualitativas sobre la utilidad percibida de la herramienta. &
 	\textbf{Descartada} por alcance. Sería más completa (validaría desempeño técnico y aceptación del usuario), pero excede el alcance y el cronograma de una tesis de pregrado centrada en el desarrollo y validación del modelo. Se sugiere como línea de trabajo futuro. \\
+	\midrule
 	Opción 3: enfoque cuantitativo &
 	Entrenar, comparar y evaluar dos arquitecturas CNN preentrenadas (EfficientNet-B0 y ResNet-50) mediante transferencia de aprendizaje sobre un conjunto de imágenes de hojas de papa, midiendo su desempeño con métricas estándar. &
 	\textbf{Elegida.} La pregunta exige cuantificación y comparación numérica; los datos son numéricos (imágenes etiquetadas, matrices de confusión, métricas); el enfoque habilita la generalización objetiva y la replicabilidad del experimento; y es coherente con los antecedentes revisados, donde los estudios comparables emplean un enfoque cuantitativo experimental. \\
+	\midrule
 	Tipo de diseño &
 	Experimental comparativo, de corte transversal, aplicado. &
 	Se manipula una variable independiente (arquitectura: EfficientNet-B0 frente a ResNet-50) y se mide su efecto sobre variables dependientes de desempeño, en condiciones controladas de entrenamiento (mismo conjunto de datos, misma partición y mismo entorno de cómputo en Google Colab). \\
@@ -143,8 +154,11 @@ La Tabla~\ref{tab:fases-objetivos} muestra la correspondencia entre las fases de
 		\multicolumn{1}{c}{Fase} & \multicolumn{1}{c}{Actividad principal} & \multicolumn{1}{c}{Objetivo específico} & \multicolumn{1}{c}{Producto esperado} \\
 		\midrule
 		1 & Construcción y etiquetado del conjunto de datos & OE1 & Conjunto de datos etiquetado en tres categorías y caracterización de cada nivel de severidad \\
+		\midrule
 		2 & Preprocesamiento y aumento de datos & OE2 & Conjunto preprocesado y aumentado \\
+		\midrule
 		3 & Entrenamiento comparativo de EfficientNet-B0 y ResNet-50 & OE2 & Modelos entrenados con transferencia de aprendizaje, con y sin aumento de datos \\
+		\midrule
 		4 & Evaluación y selección del modelo & OE3 & Métricas globales y por clase, matrices de confusión y prueba estadística \\
 		\bottomrule
 	\end{tabularx}
@@ -166,9 +180,13 @@ La Tabla~\ref{tab:variables} presenta la operacionalización de las variables de
 		\multicolumn{1}{c}{Variable} & \multicolumn{1}{c}{Dimensión} & \multicolumn{1}{c}{Indicadores} \\
 		\midrule
 		\textbf{Independiente:} arquitectura del modelo de clasificación basado en CNN con transferencia de aprendizaje & Modelo preentrenado & EfficientNet-B0; ResNet-50 \\
+		\midrule
 		\textbf{Independiente secundaria:} preprocesamiento de imágenes & Técnicas aplicadas & Normalización; corrección de iluminación; aumento de datos (con y sin) \\
+		\midrule
 		\textbf{Dependiente:} desempeño en la clasificación del nivel de severidad de la rancha & Desempeño global & Exactitud; puntuación F1 macro-promediada \\
+		\cmidrule(l){2-3}
 		 & Desempeño por clase & Precisión; exhaustividad; puntuación F1 (hoja sana, severidad media, severidad alta); matriz de confusión \\
+		\midrule
 		\textbf{De control} & Condiciones del experimento & Composición y partición del conjunto de datos (80\,\%/10\,\%/10\,\%); número de épocas; tasa de aprendizaje inicial; semilla aleatoria; entorno de cómputo (unidad de procesamiento gráfico [GPU, por sus siglas en inglés] de Google Colab) \\
 		\bottomrule
 	\end{tabularx}
@@ -219,12 +237,19 @@ La muestra es un conjunto de imágenes digitales de hojas de papa Yungay, tomada
 		\multicolumn{1}{c}{Campo} & \multicolumn{1}{c}{Registro} \\
 		\midrule
 		Código de imagen & \\
+		\midrule
 		Fecha y hora & \\
+		\midrule
 		Sector o parcela & \\
+		\midrule
 		Coordenadas & \\
+		\midrule
 		Condición climática & \\
+		\midrule
 		Estado fenológico & \\
+		\midrule
 		Nivel de severidad asignado & \\
+		\midrule
 		Dispositivo de captura & \\
 		\bottomrule
 	\end{tabularx}
@@ -243,21 +268,35 @@ Para desarrollar el modelo se seguirá un ciclo iterativo basado en prototipos. 
 \begin{figure}[tbp]
 	\caption{Flujo Metodológico General}
 	\label{fig:flujo}
-	\begin{tikzpicture}[
-	  caja/.style={draw, rounded corners=2pt, fill=gray!8, minimum height=1.3cm, text width=4.3cm, align=center, font=\sffamily\small, execute at begin node={\hyphenpenalty=10000\relax}},
-	  flecha/.style={-{Stealth[length=2.2mm]}, thick}]
-	\node[caja] (a) at (0,0)     {1. Recolección de imágenes\\(parcelas de Anta y PlantVillage)};
-	\node[caja] (b) at (5.15,0)  {2. Etiquetado en tres categorías\\(sana, media y alta)};
-	\node[caja] (c) at (10.3,0)  {3. Preprocesamiento\\(normalización e iluminación)};
-	\node[caja] (d) at (10.3,-2.1){4. Aumento de datos\\(conjunto de entrenamiento)};
-	\node[caja] (e) at (5.15,-2.1){5. Transferencia de aprendizaje\\(EfficientNet-B0 y ResNet-50)};
-	\node[caja] (f) at (0,-2.1)  {6. Evaluación\\(exactitud, precisión, exhaustividad y F1)};
+	{\centering
+	\begin{tikzpicture}[font=\sffamily\small,
+	  % color de cada caja = fase del diseño a la que pertenece (sección 3.3)
+	  caja/.style={rounded corners=3pt, draw=#1B, fill=#1, line width=0.8pt, minimum height=2.0cm,
+	    text width=4.4cm, align=center, execute at begin node={\hyphenpenalty=10000\relax}},
+	  num/.style={circle, fill=#1B, text=white, font=\sffamily\footnotesize\bfseries, inner sep=0pt, minimum size=0.5cm},
+	  flecha/.style={-{Stealth[length=2.6mm]}, line width=1pt, draw=figGrisB},
+	  ley/.style={rectangle, draw=#1B, fill=#1, line width=0.8pt, minimum size=0.32cm}]
+	\node[caja=figVerde]   (a) at (0,0)      {\textbf{Recolección de imágenes}\\{\footnotesize parcelas de Anta y PlantVillage}};
+	\node[caja=figVerde]   (b) at (5.3,0)   {\textbf{Etiquetado}\\{\footnotesize hoja sana, severidad media y alta}};
+	\node[caja=figAzul]    (c) at (10.6,0)   {\textbf{Preprocesamiento}\\{\footnotesize normalización e iluminación}};
+	\node[caja=figAzul]    (d) at (10.6,-2.5){\textbf{Aumento de datos}\\{\footnotesize solo conjunto de entrenamiento}};
+	\node[caja=figNaranja] (e) at (5.3,-2.5){\textbf{Transferencia de aprendizaje}\\{\footnotesize EfficientNet-B0 y ResNet-50}};
+	\node[caja=figMorado]  (f) at (0,-2.5)   {\textbf{Evaluación}\\{\footnotesize exactitud, precisión, exhaustividad y F1}};
+	\foreach \n/\c/\k in {a/figVerde/1, b/figVerde/2, c/figAzul/3, d/figAzul/4, e/figNaranja/5, f/figMorado/6}
+	  \node[num=\c] at (\n.north west) {\k};
 	\draw[flecha] (a)--(b);
 	\draw[flecha] (b)--(c);
 	\draw[flecha] (c)--(d);
 	\draw[flecha] (d)--(e);
 	\draw[flecha] (e)--(f);
-	\end{tikzpicture}
+	% leyenda: fases del diseño
+	\begin{scope}[shift={(-2.2,-4.05)}, every node/.style={font=\sffamily\footnotesize}]
+	  \node[ley=figVerde]   (l1) at (0,0)     {}; \node[right=2pt of l1] {Fase 1. Construcción del conjunto de datos};
+	  \node[ley=figAzul]    (l2) at (7.3,0)   {}; \node[right=2pt of l2] {Fase 2. Preprocesamiento y aumento de datos};
+	  \node[ley=figNaranja] (l3) at (0,-0.5)  {}; \node[right=2pt of l3] {Fase 3. Entrenamiento y comparación};
+	  \node[ley=figMorado]  (l4) at (7.3,-0.5){}; \node[right=2pt of l4] {Fase 4. Evaluación comparativa};
+	\end{scope}
+	\end{tikzpicture}\par}
 \nota{Elaboración propia.}
 \end{figure}
 
@@ -336,17 +375,18 @@ La Tabla~\ref{tab:matriz} presenta la matriz de consistencia de la investigació
 & \PP{Detectar y clasificar la severidad de la rancha (\textit{P.~infestans})} \CC{en papa Yungay} \TT{mediante EfficientNet-B0 y ResNet-50} \CC{a partir de imágenes de campo en Anta, Cusco}.
 & \PP{La detección y clasificación de severidad de la rancha} \CC{en papa Yungay} \TT{mediante EfficientNet-B0 y ResNet-50} \CC{a partir de imágenes de campo en Anta, Cusco} alcanza una exactitud superior al 85~\%.
 & \textbf{Independiente:} arquitectura del modelo basado en CNN con transferencia de aprendizaje.\newline \textbf{Dependiente:} desempeño en la clasificación del nivel de severidad de la rancha. \\
+\midrule
 \multicolumn{4}{@{}l}{\textbf{Específicos}} \\*
 1. ¿Cuáles son las \PP{características de las hojas sanas y afectadas, según su nivel de severidad,} \TT{a partir de imágenes digitales tomadas con dispositivo móvil} \CC{en las parcelas de Anta}?
 & 1. Caracterizar las \PP{hojas sanas y afectadas, según su nivel de severidad,} \TT{a partir de imágenes digitales tomadas con dispositivo móvil} \CC{en las parcelas de Anta}.
 & 1. Las \PP{hojas sanas y afectadas presentan características visuales diferenciables según su severidad} \TT{en las imágenes digitales} \CC{de las parcelas de Anta}.
 & Características visuales por categoría; número de imágenes por categoría. \\
-\addlinespace
+\midrule
 2. ¿Cómo implementar un \PP{modelo de clasificación de severidad} \TT{basado en CNN (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta}?
 & 2. Implementar un \PP{modelo de clasificación de severidad} \TT{basado en CNN (EfficientNet-B0 y ResNet-50) con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta}.
 & 2. El \PP{modelo} \TT{con transferencia de aprendizaje y aumento de datos} \CC{para hojas de papa Yungay de Anta} clasifica con mayor exactitud que sin aumento de datos.
 & Arquitectura; normalización; corrección de iluminación; aumento de datos (con y sin); prueba \textit{t} pareada. \\
-\addlinespace
+\midrule
 3. ¿En qué medida \PP{el desempeño en la clasificación de severidad} \TT{de EfficientNet-B0 difiere del de ResNet-50} \CC{en hojas de papa Yungay de Anta}?
 & 3. Evaluar en qué medida \PP{el desempeño en la clasificación de severidad} \TT{de EfficientNet-B0 difiere del de ResNet-50} \CC{en hojas de papa Yungay de Anta}.
 & 3. \PP{El desempeño en la clasificación de severidad} \TT{de EfficientNet-B0 difiere significativamente del de ResNet-50} \CC{en hojas de papa Yungay de Anta}.

@@ -47,7 +47,13 @@
 \usepackage{array}
 \usepackage{url}
 \usepackage{tikz}             % diagramas (flujo metodológico, bloques de red)
-\usetikzlibrary{arrows.meta,positioning,calc}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+% Colores de las figuras (relleno claro y borde oscuro de cada fase o bloque)
+\definecolor{figVerde}{HTML}{E4F2E5}   \definecolor{figVerdeB}{HTML}{2E7D32}
+\definecolor{figAzul}{HTML}{DDEAF7}    \definecolor{figAzulB}{HTML}{2F5C8F}
+\definecolor{figNaranja}{HTML}{FBE7D3} \definecolor{figNaranjaB}{HTML}{B85E16}
+\definecolor{figMorado}{HTML}{ECE3F4}  \definecolor{figMoradoB}{HTML}{6A4C93}
+\definecolor{figAmarB}{HTML}{C79100}   \definecolor{figGrisB}{HTML}{4A4A4A}
 
 % ===================== MACROS DEL PROYECTO ======================
 % Formato [P] proceso/acción, [T] tecnología/método, [C] contexto/aplicación.
@@ -71,8 +77,11 @@
 % Marca para secciones por redactar (sale en rojo en el PDF; borrarla al completar la sección)
 \newcommand{\pendiente}[1]{{\color{red}[Pendiente: #1]}}
 
-% Entrada de glosario: término en negrita + definición
-\newcommand{\glos}[2]{\noindent\textbf{#1.} #2\par}
+% Entrada de glosario: término en negrita + definición y, a la derecha, las páginas donde se usa
+\newcommand{\glos}[3]{\par\noindent\textbf{#1.} #2\nobreak\dotfill\nobreak\,#3\par}
+% Entrada de la lista de siglas: sigla, significado y, a la derecha, las páginas donde se usa
+\newcommand{\sigla}[3]{\par\noindent\hangindent=2.8cm\hangafter=1%
+  \makebox[2.8cm][l]{\textbf{#1}}#2\nobreak\dotfill\nobreak\,#3\par}
 
 % ====================== TÍTULOS DE CAPÍTULO =====================
 \usepackage{titlesec}
