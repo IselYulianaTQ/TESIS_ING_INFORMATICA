@@ -78,10 +78,16 @@
 \newcommand{\pendiente}[1]{{\color{red}[Pendiente: #1]}}
 
 % Entrada de glosario: término en negrita + definición y, a la derecha, las páginas donde se usa
-\newcommand{\glos}[3]{\par\noindent\textbf{#1.} #2\nobreak\dotfill\nobreak\,#3\par}
+% [clave]: nombre del ancla, para que \gl{clave}{texto} lleve aquí desde el texto
+\NewDocumentCommand{\glos}{O{} m m m}{\par{\interlinepenalty=10000 % la entrada no se parte entre dos páginas
+  \noindent\hypertarget{glos.#1}{}\textbf{#2.} #3\nobreak\dotfill\nobreak\,\paginas{#4}\par}}
 % Entrada de la lista de siglas: sigla, significado y, a la derecha, las páginas donde se usa
 \newcommand{\sigla}[3]{\par\noindent\hangindent=2.8cm\hangafter=1%
-  \makebox[2.8cm][l]{\textbf{#1}}#2\nobreak\dotfill\nobreak\,#3\par}
+  \hypertarget{sigla.#1}{}\makebox[2.8cm][l]{\textbf{#1}}#2\nobreak\dotfill\nobreak\,\paginas{#3}\par}
+% En el texto: \sig{CNN} o \sig[OE1]{OE} lleva a la sigla; \gl{rancha}{la rancha} lleva al término
+% del glosario. El enlace no cambia el color del texto (en negro o en el color de \TT, \CC, \PP).
+\NewDocumentCommand{\sig}{o m}{{\hypersetup{linkcolor=.}\hyperlink{sigla.#2}{\mbox{\IfValueTF{#1}{#1}{#2}}}}}
+\NewDocumentCommand{\gl}{m m}{{\hypersetup{linkcolor=.}\hyperlink{glos.#1}{#2}}}
 
 % ====================== TÍTULOS DE CAPÍTULO =====================
 \usepackage{titlesec}
@@ -200,3 +206,38 @@
 % ==================== ENLACES Y MARCADORES ======================
 \usepackage{hyperref}         % siempre al final
 \hypersetup{colorlinks=true, allcolors=black, pdfstartview=Fit, breaklinks=true}
+
+% \paginas{XV, 3--4, 6}: escribe la lista de páginas de siglas y glosario y convierte
+% cada número en un enlace a esa página (al hacer clic, el PDF salta ahí).
+% Usa las anclas que hyperref crea en cada página (page.XV, page.3, ...).
+\ExplSyntaxOn
+\seq_new:N \l__tesis_pags_seq
+\seq_new:N \l__tesis_rango_seq
+\tl_new:N \l__tesis_salida_tl
+\bool_new:N \l__tesis_primero_bool
+\cs_new_protected:Npn \__tesis_pag:n #1 { \hyperlink{page.#1}{#1} }
+\NewDocumentCommand{\paginas}{m}
+  {
+    \tl_clear:N \l__tesis_salida_tl
+    \bool_set_true:N \l__tesis_primero_bool
+    \seq_set_split:Nnn \l__tesis_pags_seq { , } {#1}
+    \seq_map_inline:Nn \l__tesis_pags_seq
+      {
+        \tl_if_blank:nF {##1}
+          {
+            \bool_if:NF \l__tesis_primero_bool
+              { \tl_put_right:Nn \l__tesis_salida_tl { ,~ } }
+            \bool_set_false:N \l__tesis_primero_bool
+            \seq_set_split:Nnn \l__tesis_rango_seq { -- } {##1}
+            \tl_put_right:Nx \l__tesis_salida_tl
+              { \__tesis_pag:n { \seq_item:Nn \l__tesis_rango_seq { 1 } } }
+            \int_compare:nNnT { \seq_count:N \l__tesis_rango_seq } > { 1 }
+              {
+                \tl_put_right:Nx \l__tesis_salida_tl
+                  { \exp_not:n { -- } \__tesis_pag:n { \seq_item:Nn \l__tesis_rango_seq { 2 } } }
+              }
+          }
+      }
+    \tl_use:N \l__tesis_salida_tl
+  }
+\ExplSyntaxOff
