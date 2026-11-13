@@ -1,50 +1,56 @@
 % =====================================================================
-%  PORTADA (modelo UNSAAC). Los datos (grado, tesistas, códigos, asesor,
-%  lugar y año) se cambian en main.tex. El título se escribe aquí.
+%  PORTADA (modelo UNSAAC). Los datos (grado, tesistas, asesor, lugar y
+%  año) se cambian en main.tex. El título se escribe aquí.
 % =====================================================================
 \thispagestyle{empty}
 \begin{center}
 \linespread{1.15}\selectfont
+\bfseries
 
 % ---- Universidad, facultad y escuela ----
-{\bfseries UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\par}
-\vspace{0.25cm}
-{FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA,\\ INFORMÁTICA Y MECÁNICA\par}
-\vspace{0.15cm}
-{ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\par
+\vspace{0.45cm}
+FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA,\\ INFORMÁTICA Y MECÁNICA\par
+\vspace{0.45cm}
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par
 
-\vspace{0.8cm}
+\vspace{0.6cm}
 % ---- Escudo ----
 \includegraphics[width=4.6cm]{imagenes/logo.png}\par
 
-\vfill
-% ---- Título entre líneas ----
-\rule{\textwidth}{0.8pt}\par
-\vspace{0.35cm}
-{\bfseries\large\linespread{1.3}\selectfont
-% Colores estándar del asesor: proceso = café, tecnología = rojo, contexto = verde
-``{\color{colP}DETECCIÓN Y CLASIFICACIÓN DE SEVERIDAD DE LA RANCHA (\textit{PHYTOPHTHORA INFESTANS})}
-{\color{colC}EN PAPA YUNGAY}
-{\color{colT}MEDIANTE EFFICIENTNET-B0 Y RESNET-50}
-{\color{colC}A PARTIR DE IMÁGENES DE CAMPO EN ANTA, CUSCO}''\par}
-\vspace{0.35cm}
-\rule{\textwidth}{2pt}\par
+\vspace{0.6cm}
+TESIS\par
+\vspace{0.4cm}
 
-\vfill
-% ---- Datos (rótulos en negrita, datos en letra normal) ----
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{@{}l@{\hspace{3.5em}}l@{}}
-\multicolumn{2}{@{}l}{\textbf{Para optar al título profesional de:}} \\
-\multicolumn{2}{@{}l}{\hspace{1.5em}\MakeUppercase{\gradoTitulo}} \\[0.6em]
-\textbf{Presentado por:} & \textbf{Código:} \\
-\tesistaUNO & \codigoUNO \\
-\tesistaDOS & \codigoDOS \\[0.6em]
-\textbf{Asesor:} & \\
-\asesor & \\
-\end{tabular}
+% ---- Título en un recuadro de esquinas redondeadas ----
+\begin{tikzpicture}
+\node[draw, rounded corners=10pt, line width=0.6pt, text width=0.86\textwidth,
+      align=center, inner xsep=10pt, inner ysep=12pt]
+  {\linespread{1.3}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000
+   DETECCIÓN Y CLASIFICACIÓN DE SEVERIDAD DE LA RANCHA (\textit{PHYTOPHTHORA INFESTANS})
+   EN PAPA YUNGAY MEDIANTE EFFICIENTNET-B0 Y RESNET-50
+   A PARTIR DE IMÁGENES DE CAMPO EN ANTA, CUSCO\par};
+\end{tikzpicture}\par
+\end{center}
+
+\vspace{0.5cm}
+% ---- Datos (bloque a la derecha; rótulos en negrita, nombres en letra normal) ----
+\noindent\hfill
+\begin{minipage}{0.6\textwidth}
+\linespread{1.3}\selectfont
+\textbf{PRESENTADO POR:}\par
+Br. \MakeUppercase{\tesistaUNO}\par
+Br. \MakeUppercase{\tesistaDOS}\par
+\vspace{0.5cm}
+\textbf{PARA OPTAR AL TÍTULO PROFESIONAL DE \MakeUppercase{\gradoTitulo}}\par
+\vspace{0.5cm}
+\textbf{ASESOR:}\par
+\gradoAsesor\ \MakeUppercase{\asesor}\par
+\end{minipage}
 
 \vfill
 % ---- Lugar y año ----
+\begin{center}
 {\bfseries\lugarFecha\par}
 \end{center}
 \clearpage
