@@ -1,29 +1,191 @@
-\chapter{Desarrollo de la propuesta}
+\chapter{Experimentación}
 \label{cap:desarrollo}
-% Una sección por cada fase de la metodología de desarrollo elegida
-% (ejemplo con CRISP-DM; cambiar por las fases de SCRUM, RUP, DSR, etc.)
 
-\section{Fase 1: Comprensión del negocio}
-Descripción de la organización, requerimientos y objetivos del proyecto.
+En este capítulo se describe la parte experimental de la investigación, siguiendo las fases del diseño presentadas en la sección~\ref{sec:diseno}. En su estado actual contiene el análisis exploratorio de datos (\sig{EDA}, por sus siglas en inglés), que forma parte de la Fase~1 (construcción del \gl{conjunto}{conjunto de datos}). Las secciones de las fases siguientes se completarán a medida que avance el trabajo.
 
-\section{Fase 2: Comprensión de los datos}
-Origen, estructura y calidad de los datos.
+% *************************************
+% **  4.1 ANÁLISIS EXPLORATORIO DE DATOS
+% *************************************
+\section{Análisis exploratorio de datos preliminar}\label{sec:eda}
+Antes de tomar las fotografías en Anta se realizó un análisis exploratorio con tres conjuntos públicos de imágenes de hojas de papa. Este análisis preliminar tuvo dos propósitos: comprobar que el procedimiento de revisión de las imágenes funcione de principio a fin y obtener información útil para el preprocesamiento y el entrenamiento de los modelos. Cuando se disponga de las imágenes propias de Anta, el mismo procedimiento se aplicará sobre ellas.
 
-\section{Fase 3: Preparación de los datos}
-Limpieza, transformación e integración.
+El análisis se hizo en un cuaderno de Google Colab, escrito en Python con las librerías Pillow, NumPy, Pandas, SciPy, Matplotlib y Seaborn. El cuaderno, con su historial de ejecución, se detalla en el Anexo~\ref{anx:eda}.
 
-\section{Fase 4: Modelado}
-Algoritmos aplicados, parámetros y herramientas.
+\subsection{Fuentes de datos}
+La Tabla~\ref{tab:fuentes} resume los tres conjuntos empleados. Dos de ellos tienen imágenes de campo: el de Cajamarca, Perú \parencite{sanchez2026datos}, y el de Java Central, Indonesia, tomado en un entorno no controlado \parencite{shabrina2023datos}. El tercero es PlantVillage, con hojas fotografiadas en laboratorio; se usó la copia publicada por \textcite{pandian2019datos}, en su versión sin \gl{aumento}{aumento de datos}. De cada conjunto solo se tomaron las carpetas de \gl{hojasana}{hojas sanas} y de hojas con \gl{rancha}{rancha}. Las demás clases (otras enfermedades, plagas y especies) se dejaron fuera.
 
-\section{Fase 5: Evaluación}
-Métricas empleadas y validación del modelo.
+\begin{table}[tbp]
+	\caption{Conjuntos de Datos Públicos Usados en el Análisis Exploratorio}
+	\label{tab:fuentes}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}rr@{}}
+		\toprule
+		\multicolumn{1}{c}{Conjunto} & \multicolumn{1}{c}{Condición de captura} & \multicolumn{1}{c}{Carpetas usadas} & \multicolumn{1}{c}{Sana} & \multicolumn{1}{c}{\gl{rancha}{Rancha}} \\
+		\midrule
+		Cajamarca, Perú \parencite{sanchez2026datos} & Campo; resolución variable (de 224 a 864 píxeles de ancho) & \texttt{Health}, \texttt{Phytophthora} & 216 & 268 \\
+		\midrule
+		Java Central, Indonesia \parencite{shabrina2023datos} & Campo, entorno no controlado; 1,500\,$\times$\,1,500 píxeles & \texttt{Healthy}, \texttt{Phytopthora} & 201 & 347 \\
+		\midrule
+		PlantVillage \parencite{pandian2019datos} & Laboratorio, hoja sobre fondo uniforme; 256\,$\times$\,256 píxeles & \texttt{Potato\_\_\_healthy}, \texttt{Potato\_\_\_Late\_blight} & 152 & 1,000 \\
+		\midrule
+		\textbf{Total} & & & \textbf{569} & \textbf{1,615} \\
+		\bottomrule
+	\end{tabularx}
+	\nota{Elaboración propia. En el conjunto de Indonesia la carpeta de \gl{rancha}{rancha} se llama \texttt{Phytopthora}. De las 4,712 imágenes revisadas, 2,184 corresponden a las dos clases del estudio; las 2,528 restantes son de otras enfermedades o plagas del conjunto de Indonesia.}
+\end{table}
 
-\section{Fase 6: Despliegue}
-Implementación de la solución.
+La Figura~\ref{fig:ejemplos} muestra imágenes tomadas al azar de cada clase y conjunto. Las diferencias de captura se ven a simple vista. En Cajamarca suele aparecer la planta completa con el suelo de fondo, y las lesiones se ven pequeñas respecto del encuadre. En Indonesia la toma es más cercana, muchas veces con la hoja sostenida en la mano y fondos variados. En PlantVillage hay una sola hoja desprendida sobre un fondo gris uniforme.
 
-% Ejemplo de código fuente:
-\begin{lstlisting}[language=Python, basicstyle=\ttfamily\small, frame=single, caption={Ejemplo de código}]
-import pandas as pd
-datos = pd.read_csv("ventas.csv")
-print(datos.head())
-\end{lstlisting}
+\begin{figure}[tbp]
+	\caption{Ejemplos de Imágenes por Clase y Conjunto de Datos}
+	\label{fig:ejemplos}
+	{\centering\includegraphics[width=0.92\textwidth]{imagenes/eda/05_ejemplos_por_clase.png}\par}
+	\nota{Elaboración propia con imágenes de \textcite{sanchez2026datos}, \textcite{shabrina2023datos} y \textcite{pandian2019datos}. Seis imágenes al azar por clase y conjunto (semilla 42).}
+\end{figure}
+
+Ninguno de los tres conjuntos indica el nivel de \gl{severidad}{severidad}: solo separan las \gl{hojasana}{hojas sanas} de las hojas con \gl{rancha}{rancha}. Por eso, en este análisis las clases son \textit{Sana} y \textit{\gl{rancha}{Rancha}}. Para el etiquetado en las tres categorías del estudio (\gl{hojasana}{hoja sana}, \gl{severidad}{severidad} media y \gl{severidad}{severidad} alta) se generó una plantilla con las imágenes de \gl{rancha}{rancha}, que se completará con el criterio agronómico descrito en la sección~\ref{sec:procedimiento}.
+
+\subsection{Variables medidas en cada imagen}
+De cada imagen se midieron las variables de la Tabla~\ref{tab:vars-eda}. Las de tamaño se tomaron del archivo original; las de color y textura se calcularon sobre una copia reducida a 512 píxeles en su lado mayor, para que el cálculo fuera rápido y comparable entre conjuntos. Además, se obtuvieron dos huellas para detectar repeticiones: el resumen MD5 del archivo, que identifica copias exactas, y una huella perceptual (dHash) de 64 bits, que identifica la misma foto aunque tenga otro tamaño o compresión.
+
+\begin{table}[tbp]
+	\caption{Variables Medidas en Cada Imagen}
+	\label{tab:vars-eda}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}X@{}}
+		\toprule
+		\multicolumn{1}{c}{Variable} & \multicolumn{1}{c}{Qué mide} \\
+		\midrule
+		Megapíxeles y relación de aspecto & Tamaño de la imagen (ancho\,$\times$\,alto) y forma (ancho entre alto; 1 indica una imagen cuadrada). \\
+		Peso & Tamaño del archivo, en kilobytes. \\
+		Brillo & Promedio de la intensidad en escala de grises (de 0, negro, a 255, blanco). \\
+		Contraste & Desviación estándar de la intensidad en escala de grises. \\
+		Medias R, G y B & Promedio de cada canal de color \sig{RGB}. \\
+		Saturación & Promedio del canal de saturación en el espacio de color HSV. \\
+		Verdor (\sig{ExG}) & Índice de exceso de verde, $\mathrm{ExG} = 2g - r - b$, con cada canal dividido entre $R + G + B$. Es alto en tejido verde y baja cuando hay lesiones pardas. \\
+		Nitidez & Varianza del laplaciano de la imagen en gris; los valores bajos indican una foto borrosa. \\
+		Entropía & Cantidad de información o textura del histograma de grises, en bits. \\
+		\bottomrule
+	\end{tabularx}
+	\nota{Elaboración propia.}
+\end{table}
+
+\subsection{Calidad e integración de los conjuntos}
+Ninguna imagen estaba dañada. Sin embargo, se encontraron 80 imágenes repetidas de forma exacta (40 grupos con el mismo resumen MD5) y 163 pares casi iguales, es decir, con huellas perceptuales que difieren en 4 bits o menos. Ninguno de esos pares tenía clases distintas, pero 109 pares unían imágenes de conjuntos diferentes. Al revisarlos a simple vista (Anexo~\ref{anx:eda}), se comprobó que varias imágenes del conjunto de Cajamarca son la misma fotografía que aparece en el de Indonesia, con menor resolución.
+
+Este hallazgo es importante para la experimentación. Si una misma foto queda en el entrenamiento y también en la prueba, el modelo se evalúa con una imagen que ya conoce y la \gl{exactitud}{exactitud} resulta mayor de lo que realmente es. Por eso, cada grupo de copias se redujo a una sola imagen, la de mayor resolución, por ser la más cercana a la original. La Tabla~\ref{tab:limpieza} muestra el resultado.
+
+\begin{table}[tbp]
+	\caption{Imágenes por Conjunto y Clase Antes y Después de Eliminar las Repeticiones}
+	\label{tab:limpieza}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+		\toprule
+		 & \multicolumn{2}{c}{Sana} & \multicolumn{2}{c}{\gl{rancha}{Rancha}} & \multicolumn{2}{c}{Total} \\
+		\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+		\multicolumn{1}{c}{Conjunto} & Antes & Después & Antes & Después & Antes & Después \\
+		\midrule
+		Cajamarca, Perú & 216 & 145 & 268 & 234 & 484 & 379 \\
+		Java Central, Indonesia & 201 & 199 & 347 & 306 & 548 & 505 \\
+		PlantVillage & 152 & 152 & 1,000 & 1,000 & 1,152 & 1,152 \\
+		\midrule
+		\textbf{Total} & \textbf{569} & \textbf{496} & \textbf{1,615} & \textbf{1,540} & \textbf{2,184} & \textbf{2,036} \\
+		\bottomrule
+	\end{tabularx}
+	\nota{Elaboración propia. Se retiraron 148 imágenes repetidas (73 sanas y 75 con \gl{rancha}{rancha}).}
+\end{table}
+
+El conjunto final tiene \textbf{2,036 imágenes}: 496 sanas y 1,540 con \gl{rancha}{rancha} (Figura~\ref{fig:conjunto-final}). Las clases están desbalanceadas, con una razón de 3.10 imágenes de \gl{rancha}{rancha} por cada imagen sana. Además, PlantVillage aporta 1,000 de las 1,540 imágenes de \gl{rancha}{rancha} (el 64.9~\%), de modo que esa clase está dominada por fotos de laboratorio.
+
+\begin{figure}[tbp]
+	\caption{Conjunto Final sin Repeticiones, por Clase y Conjunto de Datos}
+	\label{fig:conjunto-final}
+	{\centering\includegraphics[width=0.85\textwidth]{imagenes/eda/03b_conjunto_final.png}\par}
+	\nota{Elaboración propia.}
+\end{figure}
+
+En cuanto al tamaño, todas las imágenes de Indonesia miden 1,500\,$\times$\,1,500 píxeles y todas las de PlantVillage, 256\,$\times$\,256. Las de Cajamarca tienen 319 resoluciones distintas, con relaciones de aspecto de 0.68 a 1.66. Como EfficientNet-B0 y \sig{ResNet}-50 reciben imágenes de 224\,$\times$\,224 píxeles, todas deberán reducirse, y las de Cajamarca que no son cuadradas necesitarán además un recorte o un relleno. Ninguna imagen conserva los metadatos EXIF, por lo que no se pudo conocer el dispositivo de captura.
+
+\subsection{Distribución de las variables}
+La Figura~\ref{fig:boxplots} presenta los diagramas de caja de cada variable, separados por clase y por conjunto. En cada caja, la línea central es la mediana y los bordes son el primer y el tercer cuartil; los puntos son valores atípicos, que superan en 1.5 veces el rango intercuartílico a los cuartiles.
+
+\begin{figure}[tbp]
+	\caption{Diagramas de Caja de las Variables por Clase y Conjunto de Datos}
+	\label{fig:boxplots}
+	{\centering\includegraphics[width=\textwidth]{imagenes/eda/07_boxplots_por_clase_y_conjunto.png}\par}
+	\nota{Elaboración propia. Los diagramas solo por clase, sin separar los conjuntos, están en el Anexo~\ref{anx:eda}.}
+\end{figure}
+
+La figura deja ver dos tipos de diferencias. La primera es la que interesa al estudio: las hojas con \gl{rancha}{rancha} tienen menos verdor (\sig{ExG}), menos saturación y un canal verde más bajo que las \gl{hojasana}{hojas sanas}, lo que concuerda con la aparición de lesiones pardas sobre el tejido verde. En el caso del verdor, la diferencia es clara en Indonesia y en PlantVillage, pero en Cajamarca las cajas de ambas clases casi se superponen. Esto es coherente con lo observado en la Figura~\ref{fig:ejemplos}, donde las lesiones ocupan poca parte de la imagen.
+
+La segunda diferencia se debe al origen de la imagen y no a la enfermedad. La nitidez, el peso y los megapíxeles cambian mucho más de un conjunto a otro que de una clase a otra; por ejemplo, PlantVillage tiene la nitidez más alta y el peso más bajo. Como PlantVillage aporta la mayoría de las imágenes de \gl{rancha}{rancha}, estas variables pueden parecer asociadas a la clase sin estarlo. Es el mismo riesgo que señalan \textcite{wu2023}: un modelo puede aprender a reconocer el tipo de foto en lugar de la enfermedad.
+
+Los valores atípicos se concentraron en los megapíxeles (306 en la clase \gl{rancha}{Rancha}), el peso (295), la relación de aspecto (318 entre ambas clases) y la saturación (166). No son errores de medición, sino imágenes de un conjunto que se alejan de las de los otros dos. Por eso, no se eliminaron.
+
+\subsection{Normalidad y correlación entre variables}
+Con la prueba de Shapiro-Wilk ($\alpha = 0.05$) se evaluó si cada variable sigue una distribución normal dentro de cada clase. En 23 de las 24 combinaciones de variable y clase se rechazó la normalidad; la única excepción fue la media del canal rojo en las \gl{hojasana}{hojas sanas} ($p = 0.080$). Por este motivo, se usaron métodos que no suponen normalidad: la correlación de Spearman y la prueba U de Mann-Whitney.
+
+La Figura~\ref{fig:spearman} muestra la matriz de correlación de Spearman entre las variables, a la que se añadió la variable \texttt{es\_rancha} (1 si la hoja tiene \gl{rancha}{rancha} y 0 si está sana). La matriz de Pearson se incluye en el Anexo~\ref{anx:eda} para comparar.
+
+\begin{figure}[tbp]
+	\caption{Mapa de Calor de la Correlación de Spearman entre las Variables}
+	\label{fig:spearman}
+	{\centering\includegraphics[width=0.9\textwidth]{imagenes/eda/09b_mapa_calor_spearman.png}\par}
+	\nota{Elaboración propia. Solo se muestra la mitad inferior de la matriz, porque es simétrica.}
+\end{figure}
+
+Del mapa de calor se desprenden dos resultados. Primero, la variable más relacionada con la clase es el verdor (\sig{ExG}), con $\rho = -0.39$, seguida del peso ($-0.28$), la media del canal verde ($-0.24$) y la saturación ($-0.24$). Las medias de los canales rojo y azul no se relacionan con la clase ($p > 0.05$). Segundo, varios pares de variables miden casi lo mismo, con $|\rho| \geq 0.7$: brillo y canal verde (0.96), contraste y entropía (0.91), megapíxeles y peso (0.89), brillo y canal rojo (0.88), y nitidez y megapíxeles ($-0.77$). Si estas variables se usaran juntas, aportarían información repetida.
+
+\subsection{Diferencias entre hojas sanas y con rancha}
+Para saber si las diferencias entre clases son significativas, se aplicó la prueba U de Mann-Whitney a cada variable, con la corrección de Bonferroni por tratarse de doce pruebas. El tamaño del efecto se midió con la correlación biserial de rangos ($r$), que se interpreta como despreciable si $|r| < 0.1$, pequeño entre 0.1 y 0.3, mediano entre 0.3 y 0.5, y grande por encima de 0.5. La Tabla~\ref{tab:mannwhitney} presenta los resultados.
+
+\begin{table}[tbp]
+	\caption{Comparación de las Variables entre Hojas Sanas y con Rancha (Prueba U de Mann-Whitney)}
+	\label{tab:mannwhitney}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabularx}{\textwidth}{@{}Xrrrrl@{}}
+		\toprule
+		 & \multicolumn{2}{c}{Mediana} & & & \\
+		\cmidrule(lr){2-3}
+		\multicolumn{1}{c}{Variable} & \multicolumn{1}{c}{Sana} & \multicolumn{1}{c}{\gl{rancha}{Rancha}} & \multicolumn{1}{c}{$p$ ajustado} & \multicolumn{1}{c}{$r$} & \multicolumn{1}{c}{Efecto} \\
+		\midrule
+		Verdor (\sig{ExG}) & 0.175 & 0.099 & $< 0.001$ & $-0.53$ & Grande \\
+		Peso (KB) & 95.20 & 17.90 & $< 0.001$ & $-0.38$ & Mediano \\
+		Media del canal verde & 137.48 & 124.96 & $< 0.001$ & $-0.32$ & Mediano \\
+		Saturación & 87.02 & 66.09 & $< 0.001$ & $-0.32$ & Mediano \\
+		Entropía (bits) & 7.31 & 7.21 & $< 0.001$ & $-0.24$ & Pequeño \\
+		Megapíxeles & 0.328 & 0.066 & $< 0.001$ & $-0.22$ & Pequeño \\
+		Contraste & 42.52 & 39.92 & $< 0.001$ & $-0.22$ & Pequeño \\
+		Brillo & 128.61 & 122.44 & $< 0.001$ & $-0.20$ & Pequeño \\
+		Nitidez & 1,052.78 & 2,145.62 & $< 0.001$ & $0.14$ & Pequeño \\
+		Relación de aspecto & 1.000 & 1.000 & $0.003$ & $-0.07$ & Despreciable \\
+		Media del canal rojo & 122.31 & 123.24 & $1.000$ & $0.02$ & Despreciable \\
+		Media del canal azul & 104.87 & 103.80 & $1.000$ & $0.01$ & Despreciable \\
+		\bottomrule
+	\end{tabularx}
+	\nota{Elaboración propia. $n = 496$ \gl{hojasana}{hojas sanas} y $n = 1,540$ hojas con \gl{rancha}{rancha}. El valor $p$ está ajustado con la corrección de Bonferroni. Un $r$ negativo indica que la variable es menor en las hojas con \gl{rancha}{rancha}.}
+\end{table}
+
+Diez de las doce variables presentan diferencias significativas. El único efecto grande corresponde al verdor (\sig{ExG}): la mediana baja de 0.175 en las \gl{hojasana}{hojas sanas} a 0.099 en las hojas con \gl{rancha}{rancha}. Le siguen, con efecto mediano, el peso del archivo, el canal verde y la saturación. Hay que leer con cuidado el peso, los megapíxeles y la nitidez, porque, como se vio en la Figura~\ref{fig:boxplots}, sus diferencias reflejan sobre todo la mezcla de fotos de laboratorio y de campo, no la enfermedad.
+
+\subsection{Implicaciones para la experimentación}
+Los resultados del análisis exploratorio llevan a las siguientes decisiones para las fases siguientes:
+\begin{enumerate}[a)]
+	\item \textbf{Eliminar las repeticiones antes de partir los datos.} La partición en entrenamiento, validación y prueba se hará sobre el conjunto sin repeticiones, para que una misma foto no aparezca en dos particiones.
+	\item \textbf{Compensar el desbalance de clases.} Con una razón de 3.10, se aplicará \gl{aumento}{aumento de datos} dirigido a la clase minoritaria o pesos por clase en la función de pérdida, como se prevé en la sección~\ref{sec:procedimiento}. Las métricas se reportarán por clase y con la \gl{f1}{puntuación F1} macro-promediada, que no se deja llevar por la clase mayoritaria.
+	\item \textbf{Evaluar solo con imágenes de campo.} Las diferencias entre conjuntos confirman lo planteado en la metodología: PlantVillage solo se usará para el entrenamiento, y el conjunto de prueba estará formado por imágenes de campo.
+	\item \textbf{Unificar el tamaño de entrada.} Todas las imágenes se llevarán a 224\,$\times$\,224 píxeles; en las que no son cuadradas se usará un recorte central o un relleno, para no deformar la hoja.
+	\item \textbf{Prestar atención a las lesiones pequeñas.} El verdor fue la variable que mejor separó las clases, pero en las fotos de campo con la planta completa la diferencia fue pequeña. Esto anticipa que las hojas con \gl{severidad}{severidad} media serán las más difíciles de clasificar, y que convendrá tomar las fotos de Anta enfocadas en la hoja.
+\end{enumerate}
+
+% *************************************
+% **  FASES SIGUIENTES (pendientes)
+% *************************************
+\section{Preprocesamiento y aumento de datos}
+Pendiente.
+
+\section{Entrenamiento de los modelos}
+Pendiente.
+
+\section{Evaluación comparativa}
+Pendiente.

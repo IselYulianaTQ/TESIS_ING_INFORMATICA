@@ -5,5 +5,48 @@
 % La matriz de consistencia, la operacionalización de variables y la ficha de registro
 % de imágenes en campo ahora están en el Capítulo III (Metodología).
 
-\chapter{Evidencias}
-Capturas del sistema, constancias, fotografías, etc.
+\chapter{Análisis exploratorio de datos: material complementario}
+\label{anx:eda}
+
+\section*{Cuaderno de Google Colab}
+El análisis exploratorio del Capítulo~IV se realizó en el cuaderno \texttt{01\_EDA.ipynb}, que se conserva con su historial de ejecución en la carpeta \texttt{codigo} del repositorio de la tesis:
+
+\begin{center}
+\url{https://github.com/IselYulianaTQ/TESIS_ING_INFORMATICA/tree/main/codigo}
+\end{center}
+
+El cuaderno está organizado en estas secciones: preparación del entorno, inventario de imágenes, medición de cada imagen, calidad (imágenes dañadas y repetidas), limpieza, tamaño y resolución, ejemplos de cada clase, estadística descriptiva, diagramas de caja, prueba de normalidad, correlación de Pearson y de Spearman, prueba U de Mann-Whitney, plantilla para el etiquetado de la \gl{severidad}{severidad} y resumen de resultados. Las imágenes no se incluyen en el repositorio por su tamaño; se descargan de las fuentes citadas en la Tabla~\ref{tab:fuentes}.
+
+\section*{Figuras complementarias}
+Las Figuras~\ref{fig:anx-repetidas} a~\ref{fig:anx-pearson} complementan las del Capítulo~IV.
+
+\begin{figure}[tbp]
+	\caption{Muestra de Pares de Imágenes Casi Repetidas}
+	\label{fig:anx-repetidas}
+	{\centering\includegraphics[height=0.75\textheight]{imagenes/eda/03_pares_casi_repetidos.png}\par}
+	\nota{Elaboración propia con imágenes de \textcite{sanchez2026datos} y \textcite{shabrina2023datos}. Cada fila es un par cuyas huellas perceptuales difieren en 4 bits o menos.}
+\end{figure}
+
+\begin{figure}[tbp]
+	\caption{Resolución y Tamaño de Archivo de las Imágenes por Conjunto de Datos}
+	\label{fig:anx-resolucion}
+	{\centering\includegraphics[width=\textwidth]{imagenes/eda/04_resolucion_y_peso.png}\par}
+	\nota{Elaboración propia.}
+\end{figure}
+
+\begin{figure}[tbp]
+	\caption{Diagramas de Caja de las Variables por Clase}
+	\label{fig:anx-boxplots}
+	{\centering\includegraphics[width=\textwidth]{imagenes/eda/07b_boxplots_por_clase.png}\par}
+	\nota{Elaboración propia. A diferencia de la Figura~\ref{fig:boxplots}, aquí no se separan los conjuntos de datos.}
+\end{figure}
+
+\begin{figure}[tbp]
+	\caption{Mapa de Calor de la Correlación de Pearson entre las Variables}
+	\label{fig:anx-pearson}
+	{\centering\includegraphics[width=0.9\textwidth]{imagenes/eda/09a_mapa_calor_pearson.png}\par}
+	\nota{Elaboración propia. Como 23 de las 24 combinaciones de variable y clase no siguen una distribución normal, en el análisis se usa la correlación de Spearman (Figura~\ref{fig:spearman}); esta matriz se incluye solo para comparar.}
+\end{figure}
+
+% \chapter{Evidencias}
+% Capturas del sistema, constancias, fotografías, etc.

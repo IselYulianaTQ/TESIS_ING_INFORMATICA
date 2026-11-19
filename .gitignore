@@ -20,6 +20,9 @@ main.pdf
 
 # Datos sensibles (no subir nunca)
 datos_privados/
+
+# Imágenes de los datasets (varios GB; se descargan de Mendeley/Zenodo, no se suben)
+datos/
 *.env
 
 # Archivos de Windows
