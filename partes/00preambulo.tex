@@ -77,17 +77,81 @@
 % Marca para secciones por redactar (sale en rojo en el PDF; borrarla al completar la sección)
 \newcommand{\pendiente}[1]{{\color{red}[Pendiente: #1]}}
 
+% PÁGINAS AUTOMÁTICAS DE SIGLAS Y GLOSARIO
+% Cada \sig{...} y cada \gl{...} del texto anota en el archivo .aux la página en la que
+% quedó impreso. Al compilar de nuevo, las listas de Siglas y del Glosario muestran esas
+% páginas (las seguidas se juntan: 3--5). Así no hay que actualizarlas a mano.
+% El último argumento de \sigla y \glos solo se usa si el término todavía no aparece
+% con \sig o \gl en el texto (o en la primera compilación).
+\makeatletter
+\ExplSyntaxOn
+\NewDocumentCommand{\tesisregistrar}{m}
+  { \protected@write \@auxout {} { \string\tesisusada {#1} {\thepage} } }
+\NewDocumentCommand{\tesisusada}{m m}
+  {
+    \seq_if_exist:cF { g__tesis_pag_#1_seq } { \seq_new:c { g__tesis_pag_#1_seq } }
+    \seq_if_in:cnF { g__tesis_pag_#1_seq } {#2} { \seq_gput_right:cn { g__tesis_pag_#1_seq } {#2} }
+  }
+\tl_new:N \l__tesis_lista_tl
+\int_new:N \l__tesis_ini_int
+\int_new:N \l__tesis_ant_int
+\cs_new_protected:Npn \__tesis_agregar:n #1
+  {
+    \tl_if_empty:NF \l__tesis_lista_tl { \tl_put_right:Nn \l__tesis_lista_tl { , } }
+    \tl_put_right:Nx \l__tesis_lista_tl {#1}
+  }
+\cs_new_protected:Npn \__tesis_cerrar:
+  {
+    \int_compare:nNnF \l__tesis_ini_int < { 0 }
+      {
+        \int_compare:nNnTF \l__tesis_ini_int = \l__tesis_ant_int
+          { \__tesis_agregar:n { \int_use:N \l__tesis_ini_int } }
+          { \__tesis_agregar:n { \int_use:N \l__tesis_ini_int -- \int_use:N \l__tesis_ant_int } }
+      }
+    \int_set:Nn \l__tesis_ini_int { -10 }
+    \int_set:Nn \l__tesis_ant_int { -10 }
+  }
+\cs_new_protected:Npn \__tesis_lista:n #1
+  {
+    \tl_clear:N \l__tesis_lista_tl
+    \int_set:Nn \l__tesis_ini_int { -10 }
+    \int_set:Nn \l__tesis_ant_int { -10 }
+    \seq_map_inline:cn { g__tesis_pag_#1_seq }
+      {
+        \regex_match:nnTF { \A \d+ \Z } {##1}
+          {
+            \int_compare:nNnTF {##1} = { \l__tesis_ant_int + 1 }
+              { \int_set:Nn \l__tesis_ant_int {##1} }
+              {
+                \__tesis_cerrar:
+                \int_set:Nn \l__tesis_ini_int {##1}
+                \int_set:Nn \l__tesis_ant_int {##1}
+              }
+          }
+          { \__tesis_cerrar: \__tesis_agregar:n {##1} }
+      }
+    \__tesis_cerrar:
+  }
+\NewDocumentCommand{\tesispaginas}{m m}
+  {
+    \seq_if_exist:cTF { g__tesis_pag_#1_seq }
+      { \__tesis_lista:n {#1} \exp_args:NV \paginas \l__tesis_lista_tl }
+      { \paginas {#2} }
+  }
+\ExplSyntaxOff
+\makeatother
+
 % Entrada de glosario: término en negrita + definición y, a la derecha, las páginas donde se usa
 % [clave]: nombre del ancla, para que \gl{clave}{texto} lleve aquí desde el texto
 \NewDocumentCommand{\glos}{O{} m m m}{\par{\interlinepenalty=10000 % la entrada no se parte entre dos páginas
-  \noindent\hypertarget{glos.#1}{}\textbf{#2.} #3\nobreak\dotfill\nobreak\,\paginas{#4}\par}}
+  \noindent\hypertarget{glos.#1}{}\textbf{#2.} #3\nobreak\dotfill\nobreak\,\tesispaginas{glos.#1}{#4}\par}}
 % Entrada de la lista de siglas: sigla, significado y, a la derecha, las páginas donde se usa
 \newcommand{\sigla}[3]{\par\noindent\hangindent=2.8cm\hangafter=1%
-  \hypertarget{sigla.#1}{}\makebox[2.8cm][l]{\textbf{#1}}#2\nobreak\dotfill\nobreak\,\paginas{#3}\par}
+  \hypertarget{sigla.#1}{}\makebox[2.8cm][l]{\textbf{#1}}#2\nobreak\dotfill\nobreak\,\tesispaginas{sigla.#1}{#3}\par}
 % En el texto: \sig{CNN} o \sig[OE1]{OE} lleva a la sigla; \gl{rancha}{la rancha} lleva al término
 % del glosario. El enlace no cambia el color del texto (en negro o en el color de \TT, \CC, \PP).
-\NewDocumentCommand{\sig}{o m}{{\hypersetup{linkcolor=.}\hyperlink{sigla.#2}{\mbox{\IfValueTF{#1}{#1}{#2}}}}}
-\NewDocumentCommand{\gl}{m m}{{\hypersetup{linkcolor=.}\hyperlink{glos.#1}{#2}}}
+\NewDocumentCommand{\sig}{o m}{\tesisregistrar{sigla.#2}{\hypersetup{linkcolor=.}\hyperlink{sigla.#2}{\mbox{\IfValueTF{#1}{#1}{#2}}}}}
+\NewDocumentCommand{\gl}{m m}{\tesisregistrar{glos.#1}{\hypersetup{linkcolor=.}\hyperlink{glos.#1}{#2}}}
 
 % ====================== TÍTULOS DE CAPÍTULO =====================
 \usepackage{titlesec}
@@ -182,6 +246,9 @@
 % ==================== REFERENCIAS APA 7 =========================
 \usepackage[backend=biber, style=apa, natbib=true]{biblatex}
 \addbibresource{partes/Bibliografia.bib}
+% Las citas con autor abreviado, como (MIDAGRI, 2024), también cuentan como uso de la sigla
+% en la lista de Siglas (en la bibliografía, solo midagri2024 y siea2026 tienen shortauthor).
+\AtEveryCitekey{\ifnameundef{shortauthor}{}{\tesisregistrar{sigla.MIDAGRI}}}
 % APA 7 en español: "y" en lugar de "&" entre los dos últimos autores, tanto en las
 % citas entre paréntesis como en la lista de referencias.
 \DeclareDelimFormat[parencite,textcite]{finalnamedelim}{\addspace\bibstring{and}\space}

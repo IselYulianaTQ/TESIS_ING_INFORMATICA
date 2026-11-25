@@ -3,7 +3,7 @@
 
 % Tabla en formato APA 7 (número en negrita, título en cursiva, solo líneas horizontales).
 % La tercera columna indica las páginas en las que se usa cada símbolo (como en Siglas y acrónimos);
-% se actualizan al final, cuando el texto ya no cambia.
+% Los símbolos matemáticos no se registran solos: si el texto cambia, revisar estas páginas.
 % Es "longtable" para que pueda continuar en la página siguiente si no entra.
 {\linespread{1}\selectfont\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{@{}p{2.8cm}p{9.6cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
@@ -21,7 +21,7 @@
 \endlastfoot
 $K$ & Número de clases ($K=3$: hoja sana, severidad media y severidad alta). & \paginas{18--20} \\
 $N$ & Número de imágenes del conjunto considerado. & \paginas{18--19} \\
-$i,\;j,\;k$ & Índices de imagen ($i$) y de clase ($j$, $k$). En la validación cruzada, $k$ indica además el número de pliegues ($k=5$). & \paginas{17--20, 24, 31, 34--35} \\
+$i,\;j,\;k$ & Índices de imagen ($i$) y de clase ($j$, $k$). En la validación cruzada, $k$ indica además el número de pliegues ($k=5$). & \paginas{17--20, 24, 32, 36--37} \\
 $\mathbf{x}$ & Imagen de entrada (o entrada de un bloque de la red). & \paginas{17, 20} \\
 $\mathbf{h}$ & Salida de un bloque residual. & \paginas{20} \\
 $\theta$ & Conjunto de parámetros (pesos) de la red. & \paginas{18} \\
@@ -31,16 +31,19 @@ $p_{ik}$ & Probabilidad predicha de que la imagen $i$ pertenezca a la clase $k$.
 $y_{ik}$ & Etiqueta real: vale 1 si la imagen $i$ pertenece a la clase $k$ y 0 en caso contrario. & \paginas{18} \\
 $\mathcal{F}$ & Función residual aprendida por un bloque de la red. & \paginas{20} \\
 $W_i$ & Pesos de las capas de un bloque residual. & \paginas{20} \\
-$\alpha$ & Nivel de significancia de la prueba de hipótesis ($\alpha=0.05$). & \paginas{24, 34} \\
+$\alpha$ & Nivel de significancia de la prueba de hipótesis ($\alpha=0.05$). & \paginas{24, 36, 46} \\
 $n_{ij}$ & Número de imágenes de la clase real $i$ que el modelo asigna a la clase $j$ (matriz de confusión). & \paginas{19} \\
 $\mathrm{Exactitud}$ & Proporción de imágenes clasificadas correctamente. & \paginas{19} \\
 $P_k$ & Precisión de la clase $k$. & \paginas{19} \\
 $R_k$ & Exhaustividad de la clase $k$. & \paginas{19} \\
 $F1_k$ & Puntuación F1 de la clase $k$. & \paginas{19--20} \\
 $F1_{\mathrm{macro}}$ & Promedio de la puntuación F1 de todas las clases. & \paginas{20} \\
-$H_0$ & Hipótesis nula: el desempeño de EfficientNet-B0 y ResNet-50 no difiere significativamente. & \paginas{23--24, 34} \\
-$H_1$ & Hipótesis alternativa: el desempeño de EfficientNet-B0 y ResNet-50 difiere significativamente. & \paginas{23--24, 34} \\
-$p$ & Valor $p$: probabilidad de obtener la diferencia observada si $H_0$ fuera cierta. & \paginas{24} \\
-$t$ & Estadístico de la prueba $t$ de Student pareada. & \paginas{24, 32, 34} \\
+$H_0$ & Hipótesis nula: el desempeño de EfficientNet-B0 y ResNet-50 no difiere significativamente. & \paginas{23--24, 36} \\
+$H_1$ & Hipótesis alternativa: el desempeño de EfficientNet-B0 y ResNet-50 difiere significativamente. & \paginas{23--24, 36} \\
+$p$ & Valor $p$: probabilidad de obtener la diferencia observada si $H_0$ fuera cierta. & \paginas{24, 46, 48} \\
+$t$ & Estadístico de la prueba $t$ de Student pareada. & \paginas{24, 34, 36} \\
+$R^2$ & Coeficiente de determinación de una relación lineal. & \paginas{8} \\
+$\rho$ & Coeficiente de correlación de Spearman. & \paginas{46} \\
+$r$ & Correlación biserial de rangos, usada como tamaño del efecto de la prueba U de Mann-Whitney. & \paginas{47--48} \\
 \end{longtable}}
 \nota{Elaboración propia.}
