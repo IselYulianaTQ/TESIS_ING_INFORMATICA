@@ -50,7 +50,7 @@ El modelo logró una \gl{precision}{precisión} de 95.73~\% al localizar las hoj
 \subsection{Antecedentes nacionales}
 \citet{bobadilla2023}, en su investigación titulada \enquote{Artificial vision system based on neural networks to identify defects in Yungay potato and Huevo de indio caused by \textit{Premnotrypes vorax}}, tuvieron como objetivo desarrollar un algoritmo de visión artificial que detecte las papas con defectos causados por el gusano blanco. Fue una investigación aplicada que siguió una metodología cuantitativa y experimental, de prueba y error, con tubérculos de las variedades Yungay y Huevo de indio. El sistema se construyó con redes neuronales programadas en el lenguaje Python y la plataforma TensorFlow.
 
-El sistema alcanzó una eficiencia de 96.33~\% en la papa Yungay y de 95.12~\% en la papa Huevo de indio, y los autores concluyeron que la visión artificial es una oportunidad de mejora para los agricultores y las agroindustrias, porque permite clasificar la papa con mayor eficiencia. Este antecedente es relevante para la presente tesis porque es un antecedente peruano de visión artificial aplicado a la variedad Yungay, aunque se centra en los tubérculos y en una plaga, no en las hojas ni en la \gl{rancha}{rancha}.
+El sistema alcanzó una eficiencia de 96.33~\% en la papa Yungay y de 95.12~\% en la papa Huevo de indio, y los autores concluyeron que la visión artificial es una oportunidad de mejora para los agricultores y las agroindustrias, porque permite clasificar la papa con mayor eficiencia. Este antecedente es relevante para la presente tesis porque es un antecedente peruano de visión artificial aplicado a la papa, aunque se centra en los tubérculos y en una plaga, no en las hojas ni en la \gl{rancha}{rancha}.
 
 \citet{quispe2025}, en el trabajo titulado \enquote{Deep learning model based on \sig{ResNet}9 for early blight and late blight disease detection in potato}, se propusieron evaluar el desempeño de la red neuronal convolucional \sig{ResNet}-9 para identificar enfermedades en hojas de papa. En esta investigación aplicada, de enfoque cuantitativo y diseño experimental, emplearon 12,009 imágenes del repositorio PlantVillage, disponibles en Kaggle, repartidas en tres clases: \gl{tizontemprano}{tizón temprano}, \gl{rancha}{tizón tardío} y \gl{hojasana}{hoja sana}. Entrenaron la arquitectura \sig{ResNet}-9 en el entorno Google Colab.
 
@@ -66,7 +66,7 @@ VGG16 obtuvo el mejor resultado, con una \gl{exactitud}{exactitud} de 99.87~\%, 
 
 Sus herramientas fueron la arquitectura \sig{ResNet}-50, entrenada con \gl{transferencia}{transferencia de aprendizaje} y \gl{ajustefino}{ajuste fino}, el optimizador Adam y la técnica Grad-CAM, que permite ver en qué zonas de la hoja se fija el modelo. En el conjunto de prueba lograron una \gl{exactitud}{exactitud} de 93~\%, una \gl{precision}{precisión} de 94~\%, una \gl{exhaustividad}{exhaustividad} de 92~\%, una \gl{f1}{puntuación F1} de 93~\% y un área bajo la curva (\sig{AUC}) de 0.9852, y concluyeron que la técnica es una herramienta eficaz para diagnosticar la \gl{rancha}{rancha} de forma automatizada sin necesidad de equipos de captura avanzados.
 
-Su aporte a esta investigación radica en que es el antecedente más cercano a este estudio, ya que aplica \gl{transferencia}{transferencia de aprendizaje} con \sig{ResNet}-50 sobre imágenes de campo peruanas tomadas con celular. La diferencia es que la presente investigación clasifica tres niveles de \gl{severidad}{severidad} y compara dos arquitecturas en la variedad Yungay de Anta.
+Su aporte a esta investigación radica en que es el antecedente más cercano a este estudio, ya que aplica \gl{transferencia}{transferencia de aprendizaje} con \sig{ResNet}-50 sobre imágenes de campo peruanas tomadas con celular. La diferencia es que la presente investigación clasifica tres niveles de \gl{severidad}{severidad} y compara dos arquitecturas, una ligera y otra de mayor tamaño, con imágenes de campo de Anta, Cusco.
 
 \citet{cairampoma2026}, en la investigación titulada \enquote{Detection of late blight in potato leaves using drone images and deep learning techniques}, tuvieron como objetivo proponer una metodología automatizada para identificar las lesiones de \gl{rancha}{rancha} en los foliolos de la papa. Fue una investigación aplicada, de enfoque cuantitativo y diseño experimental, realizada durante la temporada de lluvias en parcelas de Huasahuasi, en los Andes centrales del Perú; de 100 fotografías obtuvieron, tras dividirlas y pasar un control de calidad, 200 imágenes, y destinaron el 75~\% al entrenamiento y el 25~\% a la validación.
 
@@ -88,10 +88,10 @@ En cuanto al ámbito local, en la revisión no se encontraron antecedentes, es d
 % *************************************
 \subsection{Fundamentos agronómicos}
 
-\subsubsection{El cultivo de papa y la variedad Yungay}
+\subsubsection{El cultivo de papa}
 La papa es un cultivo transitorio cuyo periodo vegetativo dura alrededor de seis meses. En el Perú, el 61.8~\% de su superficie se cultiva bajo secano, de modo que la campaña empieza cuando llegan las lluvias: el 83.9~\% de la superficie se siembra entre julio y diciembre, y el 79.1~\% se cosecha entre enero y junio del año siguiente \citep{midagri2024}.
 
-La variedad Yungay surgió de los trabajos de mejoramiento genético que dirigió el ingeniero Carlos Ochoa Nieves en la Universidad Nacional Agraria La Molina. En 1971, uno de los híbridos más destacados, identificado como KB-103, recibió el nombre de Yungay \citep{agraria2021yungay}. Esta variedad se cosecha entre seis y siete meses después de la siembra, produce de 15 a 30 tubérculos por planta y sobresale por su alta productividad y su tolerancia a la sequía. Según un estudio del Centro Internacional de la Papa presentado en el 2018, es la variedad más adoptada por los agricultores peruanos: ocupa el 22~\% de la superficie de papa del país, unas 60 mil hectáreas \citep{agraria2021yungay}.
+En el país se siembran numerosas variedades de papa. Entre las mejoradas, la más difundida es Yungay, obtenida en 1971 en la Universidad Nacional Agraria La Molina: según un estudio del Centro Internacional de la Papa presentado en el 2018, ocupa el 22~\% de la superficie de papa del país, unas 60 mil hectáreas \citep{agraria2021yungay}. Como en las parcelas de Anta pueden encontrarse distintas variedades, este estudio no se restringe a una sola: el \gl{conjunto}{conjunto de datos} se formará con hojas de las plantas de papa presentes en las parcelas muestreadas, tal como se encuentran en campo.
 
 \subsubsection{La rancha (\textit{Phytophthora infestans})}
 La \gl{rancha}{rancha}, también llamada \gl{rancha}{tizón tardío}, es causada por el \gl{oomiceto}{oomiceto} \textit{\gl{phytophthora}{Phytophthora infestans}}. Más de 170 años después de la Gran Hambruna Irlandesa, continúa siendo la enfermedad más destructiva de la producción de papa en el mundo, y sus pérdidas, junto con los costos de control, pueden llegar a 10,000 millones de dólares al año. Para manejarla se usan estrategias integradas que combinan el control químico con variedades resistentes \citep{dongzhou2022}.
@@ -217,7 +217,7 @@ F1_{\mathrm{macro}}=\frac{1}{K}\sum_{k=1}^{K} F1_k
 \section{Arquitecturas seleccionadas}\label{sec:arquitecturas}
 
 \subsection{ResNet-50}
-\sig{ResNet} es una familia de redes residuales cuyo principal aporte son las \gl{conexion}{conexiones de atajo} (\textit{shortcut connections}): permiten que la información pase de una capa a otras más profundas sin atravesar todas las capas intermedias, lo que facilita el entrenamiento de redes con muchas capas \citep{alzubaidi2021}.
+\sig{ResNet} es una familia de redes residuales cuyo principal aporte son las \gl{conexion}{conexiones de atajo} (\textit{shortcut connections}): permiten que la información pase de una capa a otras más profundas sin atravesar todas las capas intermedias, lo que facilita el entrenamiento de redes con muchas capas \citep{he2016,alzubaidi2021}.
 
 En términos generales, cada bloque aprende una función residual $\mathcal{F}$ y la suma a su propia entrada (ecuación~\ref{eq:residual}), como se representa en la Figura~\ref{fig:residual}. La variante \sig{ResNet}-50, que se usará en este estudio, tiene alrededor de 25.5 millones de pesos \citep{alzubaidi2021} y ha sido validada en la clasificación de enfermedades de la papa con imágenes de campo \citep{li2022,sanchez2026}.
 \begin{equation}\eqcaption{Bloque residual}\label{eq:residual}
@@ -259,7 +259,7 @@ En términos generales, cada bloque aprende una función residual $\mathcal{F}$ 
 \end{figure}
 
 \subsection{EfficientNet-B0}
-EfficientNet es una familia de redes convolucionales cuya variante base, B0, es la más pequeña y liviana. En la clasificación de enfermedades foliares, \citet{atila2021} aplicaron esta familia con \gl{transferencia}{transferencia de aprendizaje} sobre el conjunto PlantVillage y compararon su desempeño con el de otros modelos de aprendizaje profundo: las variantes B5 y B4 obtuvieron las \gl{exactitud}{exactitudes} más altas, de 99.91~\% y 99.97~\% en los conjuntos original y aumentado, respectivamente.
+EfficientNet es una familia de redes convolucionales cuya idea principal es el escalado compuesto: en lugar de aumentar por separado la profundidad, el ancho o la resolución de entrada de la red, los aumenta los tres a la vez y en una proporción fija. La variante base, B0, es la más pequeña de la familia, con alrededor de 5.3 millones de parámetros, y las variantes B1 a B7 se obtienen al escalarla \citep{tan2019}. En la clasificación de enfermedades foliares, \citet{atila2021} aplicaron esta familia con \gl{transferencia}{transferencia de aprendizaje} sobre el conjunto PlantVillage y compararon su desempeño con el de otros modelos de aprendizaje profundo: las variantes B5 y B4 obtuvieron las \gl{exactitud}{exactitudes} más altas, de 99.91~\% y 99.97~\% en los conjuntos original y aumentado, respectivamente.
 
 Por su parte, \citet{maylianti2025} compararon EfficientNet-B0 con \sig{ResNet}-50 en la detección de enfermedades del fruto de cacao: \sig{ResNet}-50 obtuvo un mejor desempeño, pero requiere más parámetros que EfficientNet-B0. Por ser más liviana, esta última resulta conveniente cuando los recursos de cómputo son limitados.
 
@@ -274,9 +274,9 @@ En la Tabla~\ref{tab:arquitecturas} se comparan las dos arquitecturas según la 
 		\toprule
 		\multicolumn{1}{c}{Característica} & \multicolumn{1}{c}{\sig{ResNet}-50} & \multicolumn{1}{c}{EfficientNet-B0} \\
 		\midrule
-		Idea principal & \gl{conexion}{Conexiones de atajo} entre capas \citep{alzubaidi2021} & Variante base, la más liviana de su familia \citep{atila2021} \\
+		Idea principal & \gl{conexion}{Conexiones de atajo} entre capas \citep{he2016} & Escalado compuesto de profundidad, ancho y resolución \citep{tan2019} \\
 		\midrule
-		Tamaño & Alrededor de 25.5 millones de pesos \citep{alzubaidi2021} & Menos parámetros que \sig{ResNet}-50 \citep{maylianti2025} \\
+		Tamaño & Alrededor de 25.5 millones de pesos \citep{alzubaidi2021} & Alrededor de 5.3 millones de parámetros \citep{tan2019} \\
 		\midrule
 		Uso en enfermedades de la papa & Clasificación con imágenes de campo \citep{li2022,sanchez2026} & Segmentación de lesiones de \gl{rancha}{rancha} \citep{davila2026} \\
 		\bottomrule
