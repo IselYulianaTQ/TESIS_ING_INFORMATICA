@@ -5,17 +5,31 @@
 % La matriz de consistencia, la operacionalización de variables y la ficha de registro
 % de imágenes en campo ahora están en el Capítulo III (Metodología).
 
-\chapter{Análisis exploratorio de datos: material complementario}
+\chapter{Código y material complementario del análisis exploratorio}
 \label{anx:eda}
 
 \section*{Cuaderno de Google Colab}
 El análisis exploratorio del Capítulo~IV se realizó en el cuaderno \texttt{01\_EDA.ipynb}, que se conserva con su historial de ejecución en la carpeta \texttt{codigo} del repositorio de la tesis:
 
 \begin{center}
-\url{https://github.com/IselYulianaTQ/TESIS_ING_INFORMATICA/tree/main/codigo}
+\url{https://github.com/Celiii779/tesis-sistemas/tree/main/TESIS_ING_INFORMATICA/codigo}
 \end{center}
 
 El cuaderno está organizado en estas secciones: preparación del entorno, inventario de imágenes, medición de cada imagen, calidad (imágenes dañadas y repetidas), limpieza, tamaño y resolución, ejemplos de cada clase, estadística descriptiva, diagramas de caja, prueba de normalidad, correlación de Pearson y de Spearman, prueba U de Mann-Whitney, plantilla para el etiquetado de la \gl{severidad}{severidad} y resumen de resultados. Las imágenes no se incluyen en el repositorio por su tamaño; se descargan de las fuentes citadas en la Tabla~\ref{tab:fuentes}.
+
+\section*{Programas de entrenamiento y evaluación}
+El procedimiento de la sección~\ref{sec:procedimiento} se implementó en dos programas de Python, que se conservan en la carpeta \texttt{proyecto\_ia} del mismo repositorio:
+
+\begin{center}
+\url{https://github.com/Celiii779/tesis-sistemas/tree/main/TESIS_ING_INFORMATICA/proyecto_ia}
+\end{center}
+
+\begin{itemize}
+	\item \texttt{1\_setup\_data.py}: descarga desde Google Drive los conjuntos de datos comprimidos, los descomprime, elimina las imágenes dañadas y repetidas con el mismo criterio del Capítulo~IV, asigna a cada imagen su categoría (hoja sana, \gl{severidad}{severidad} media o alta, con el etiquetado automático provisional mientras no se cuente con el del especialista) y genera el inventario de imágenes.
+	\item \texttt{2\_train.py}: entrena EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{transferencia de aprendizaje}, con y sin \gl{aumento}{aumento de datos}, en los cinco pliegues de la \gl{validacion}{validación cruzada}; calcula las métricas y las \gl{matriz}{matrices de confusión}, y contrasta las hipótesis.
+\end{itemize}
+
+Para ejecutarlos en Google Colab se usa el cuaderno \texttt{02\_entrenamiento\_colab.ipynb}, de la carpeta \texttt{codigo}, que sigue los mismos pasos: prepara los datos con el primer programa y entrena con el segundo. La demostración preliminar de la sección~\ref{sec:demo} está en el cuaderno \texttt{03\_proyecto\_ia\_demo\_ejecutado.ipynb}, de la misma carpeta, que continúa el análisis exploratorio: comprueba que el conjunto limpio coincide con el del Capítulo~IV y lo aplica a ambas arquitecturas.
 
 \section*{Figuras complementarias}
 Las Figuras~\ref{fig:anx-repetidas} a~\ref{fig:anx-pearson} complementan las del Capítulo~IV.

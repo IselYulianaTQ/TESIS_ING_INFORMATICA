@@ -1,7 +1,7 @@
 \chapter{Experimentación}
 \label{cap:desarrollo}
 
-En este capítulo se describe la parte experimental de la investigación, siguiendo las fases del diseño presentadas en la sección~\ref{sec:diseno}. En su estado actual contiene el análisis exploratorio de datos (\sig{EDA}, por sus siglas en inglés), que forma parte de la Fase~1 (construcción del \gl{conjunto}{conjunto de datos}). Las secciones de las fases siguientes se completarán a medida que avance el trabajo.
+En este capítulo se describe la parte experimental de la investigación, siguiendo las fases del diseño presentadas en la sección~\ref{sec:diseno}. En su estado actual contiene el análisis exploratorio de datos (\sig{EDA}, por sus siglas en inglés), que forma parte de la Fase~1 (construcción del \gl{conjunto}{conjunto de datos}), y una demostración preliminar del entrenamiento con ese conjunto. Las secciones de las fases siguientes se completarán a medida que avance el trabajo.
 
 % *************************************
 % **  4.1 ANÁLISIS EXPLORATORIO DE DATOS
@@ -43,10 +43,10 @@ La Figura~\ref{fig:ejemplos} muestra imágenes tomadas al azar de cada clase y c
 	\nota{Elaboración propia con imágenes de \textcite{sanchez2026datos}, \textcite{shabrina2023datos} y \textcite{pandian2019datos}. Seis imágenes al azar por clase y conjunto (semilla 42).}
 \end{figure}
 
-Ninguno de los tres conjuntos indica el nivel de \gl{severidad}{severidad}: solo separan las \gl{hojasana}{hojas sanas} de las hojas con \gl{rancha}{rancha}. Por eso, en este análisis las clases son \textit{Sana} y \textit{\gl{rancha}{Rancha}}. Para el etiquetado en las tres categorías del estudio (\gl{hojasana}{hoja sana}, \gl{severidad}{severidad} media y \gl{severidad}{severidad} alta) se generó una plantilla con las imágenes de \gl{rancha}{rancha}, que se completará con el criterio agronómico descrito en la sección~\ref{sec:procedimiento}.
+Ninguno de los tres conjuntos indica el nivel de \gl{severidad}{severidad}: solo separan las \gl{hojasana}{hojas sanas} de las hojas con \gl{rancha}{rancha}. Por eso, en este análisis las clases son \textit{Sana} y \textit{\gl{rancha}{Rancha}}. Para el etiquetado en las tres categorías del estudio (\gl{hojasana}{hoja sana}, \gl{severidad}{severidad} media y \gl{severidad}{severidad} alta) se generó una plantilla con las imágenes de \gl{rancha}{rancha}, que se completará con el criterio agronómico descrito en la sección~\ref{sec:procedimiento}. Mientras tanto, para la experimentación preliminar, las hojas con \gl{rancha}{rancha} se dividen en \gl{severidad}{severidad} media y alta con el etiquetado automático provisional descrito en la sección de técnicas de recolección de datos: 770 imágenes en cada nivel, junto con las 496 \gl{hojasana}{hojas sanas}.
 
 \subsection{Variables medidas en cada imagen}
-De cada imagen se midieron las variables de la Tabla~\ref{tab:vars-eda}. Las de tamaño se tomaron del archivo original; las de color y textura se calcularon sobre una copia reducida a 512 píxeles en su lado mayor, para que el cálculo fuera rápido y comparable entre conjuntos. Además, se obtuvieron dos huellas para detectar repeticiones: el resumen MD5 del archivo, que identifica copias exactas, y una huella perceptual (dHash) de 64 bits, que identifica la misma foto aunque tenga otro tamaño o compresión.
+De cada imagen se midieron las variables de la Tabla~\ref{tab:vars-eda}. Las de tamaño se tomaron del archivo original; las de color y textura se calcularon sobre una copia reducida a 512 píxeles en su lado mayor, para que el cálculo fuera rápido y comparable entre conjuntos. Además, se obtuvieron dos huellas para detectar repeticiones: el resumen \sig{MD5} (algoritmo de resumen de mensajes 5, por sus siglas en inglés) del archivo, que identifica copias exactas, y una huella perceptual (dHash) de 64 bits, que identifica la misma foto aunque tenga otro tamaño o compresión.
 
 \begin{table}[tbp]
 	\caption{Variables Medidas en Cada Imagen}
@@ -61,7 +61,7 @@ De cada imagen se midieron las variables de la Tabla~\ref{tab:vars-eda}. Las de 
 		Brillo & Promedio de la intensidad en escala de grises (de 0, negro, a 255, blanco). \\
 		Contraste & Desviación estándar de la intensidad en escala de grises. \\
 		Medias R, G y B & Promedio de cada canal de color \sig{RGB}. \\
-		Saturación & Promedio del canal de saturación en el espacio de color HSV. \\
+		Saturación & Promedio del canal de saturación en el espacio de color \sig{HSV} (tono, saturación y valor, por sus siglas en inglés). \\
 		Verdor (\sig{ExG}) & Índice de exceso de verde, $\mathrm{ExG} = 2g - r - b$, con cada canal dividido entre $R + G + B$. Es alto en tejido verde y baja cuando hay lesiones pardas. \\
 		Nitidez & Varianza del laplaciano de la imagen en gris; los valores bajos indican una foto borrosa. \\
 		Entropía & Cantidad de información o textura del histograma de grises, en bits. \\
@@ -71,7 +71,7 @@ De cada imagen se midieron las variables de la Tabla~\ref{tab:vars-eda}. Las de 
 \end{table}
 
 \subsection{Calidad e integración de los conjuntos}
-Ninguna imagen estaba dañada. Sin embargo, se encontraron 80 imágenes repetidas de forma exacta (40 grupos con el mismo resumen MD5) y 163 pares casi iguales, es decir, con huellas perceptuales que difieren en 4 bits o menos. Ninguno de esos pares tenía clases distintas, pero 109 pares unían imágenes de conjuntos diferentes. Al revisarlos a simple vista (Anexo~\ref{anx:eda}), se comprobó que varias imágenes del conjunto de Cajamarca son la misma fotografía que aparece en el de Indonesia, con menor resolución.
+Ninguna imagen estaba dañada. Sin embargo, se encontraron 80 imágenes repetidas de forma exacta (40 grupos con el mismo resumen \sig{MD5}) y 163 pares casi iguales, es decir, con huellas perceptuales que difieren en 4 bits o menos. Ninguno de esos pares tenía clases distintas, pero 109 pares unían imágenes de conjuntos diferentes. Al revisarlos a simple vista (Anexo~\ref{anx:eda}), se comprobó que varias imágenes del conjunto de Cajamarca son la misma fotografía que aparece en el de Indonesia, con menor resolución.
 
 Este hallazgo es importante para la experimentación. Si una misma foto queda en el entrenamiento y también en la prueba, el modelo se evalúa con una imagen que ya conoce y la \gl{exactitud}{exactitud} resulta mayor de lo que realmente es. Por eso, cada grupo de copias se redujo a una sola imagen, la de mayor resolución, por ser la más cercana a la original. La Tabla~\ref{tab:limpieza} muestra el resultado.
 
@@ -104,7 +104,7 @@ El conjunto final tiene \textbf{2,036 imágenes}: 496 sanas y 1,540 con \gl{ranc
 	\nota{Elaboración propia.}
 \end{figure}
 
-En cuanto al tamaño, todas las imágenes de Indonesia miden 1,500\,$\times$\,1,500 píxeles y todas las de PlantVillage, 256\,$\times$\,256. Las de Cajamarca tienen 319 resoluciones distintas, con relaciones de aspecto de 0.68 a 1.66. Como EfficientNet-B0 y \sig{ResNet}-50 reciben imágenes de 224\,$\times$\,224 píxeles, todas deberán reducirse, y las de Cajamarca que no son cuadradas necesitarán además un recorte o un relleno. Ninguna imagen conserva los metadatos EXIF, por lo que no se pudo conocer el dispositivo de captura.
+En cuanto al tamaño, todas las imágenes de Indonesia miden 1,500\,$\times$\,1,500 píxeles y todas las de PlantVillage, 256\,$\times$\,256. Las de Cajamarca tienen 319 resoluciones distintas, con relaciones de aspecto de 0.68 a 1.66. Como EfficientNet-B0 y \sig{ResNet}-50 reciben imágenes de 224\,$\times$\,224 píxeles, todas deberán reducirse, y las de Cajamarca que no son cuadradas necesitarán además un recorte o un relleno. Los metadatos \sig{EXIF} (formato de archivo de imagen intercambiable, por sus siglas en inglés) de las imágenes no indican la marca ni el modelo de la cámara, por lo que no se pudo conocer el dispositivo de captura.
 
 \subsection{Distribución de las variables}
 La Figura~\ref{fig:boxplots} presenta los diagramas de caja de cada variable, separados por clase y por conjunto. En cada caja, la línea central es la mediana y los bordes son el primer y el tercer cuartil; los puntos son valores atípicos, que superan en 1.5 veces el rango intercuartílico a los cuartiles.
@@ -173,19 +173,40 @@ Los resultados del análisis exploratorio llevan a las siguientes decisiones par
 \begin{enumerate}[a)]
 	\item \textbf{Eliminar las repeticiones antes de partir los datos.} La partición en entrenamiento, validación y prueba se hará sobre el conjunto sin repeticiones, para que una misma foto no aparezca en dos particiones.
 	\item \textbf{Compensar el desbalance de clases.} Con una razón de 3.10, se aplicará \gl{aumento}{aumento de datos} dirigido a la clase minoritaria o pesos por clase en la función de pérdida, como se prevé en la sección~\ref{sec:procedimiento}. Las métricas se reportarán por clase y con la \gl{f1}{puntuación F1} macro-promediada, que no se deja llevar por la clase mayoritaria.
-	\item \textbf{Evaluar solo con imágenes de campo.} Las diferencias entre conjuntos confirman lo planteado en la metodología: PlantVillage solo se usará para el entrenamiento, y el conjunto de prueba estará formado por imágenes de campo.
+	\item \textbf{Evaluar solo con imágenes de Anta.} Las diferencias entre conjuntos confirman lo planteado en la metodología: los conjuntos públicos, y en especial PlantVillage, solo se usarán para el entrenamiento, y el conjunto de prueba estará formado por imágenes de campo de Anta. Mientras no se cuente con esas fotografías, la experimentación preliminar se valida y prueba con las imágenes de campo públicas, y PlantVillage queda solo para el entrenamiento.
 	\item \textbf{Unificar el tamaño de entrada.} Todas las imágenes se llevarán a 224\,$\times$\,224 píxeles; en las que no son cuadradas se usará un recorte central o un relleno, para no deformar la hoja.
 	\item \textbf{Prestar atención a las lesiones pequeñas.} El verdor fue la variable que mejor separó las clases, pero en las fotos de campo con la planta completa la diferencia fue pequeña. Esto anticipa que las hojas con \gl{severidad}{severidad} media serán las más difíciles de clasificar, y que convendrá tomar las fotos de Anta enfocadas en la hoja.
 \end{enumerate}
 
 % *************************************
+% **  4.2 DEMOSTRACIÓN PRELIMINAR
+% *************************************
+\section{Demostración preliminar del entrenamiento}\label{sec:demo}
+Para comprobar que el conjunto limpio puede usarse en los modelos, se ejecutó una demostración con el procedimiento de la sección~\ref{sec:procedimiento}. El programa de preparación reprodujo el mismo conjunto limpio del análisis exploratorio (2,036 imágenes) y, como todavía no se cuenta con las fotografías de Anta ni con el etiquetado del especialista, dividió las hojas con \gl{rancha}{rancha} en \gl{severidad}{severidad} media y alta con el etiquetado automático provisional. Así se obtuvieron las tres categorías del estudio: 496 \gl{hojasana}{hojas sanas}, 770 de \gl{severidad}{severidad} media y 770 de \gl{severidad}{severidad} alta.
+
+La validación y la prueba se hicieron con las imágenes de campo de Cajamarca y Java Central, y PlantVillage se usó solo en el entrenamiento. Se entrenaron EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}, con 1,788 imágenes de entrenamiento, pero solo en el primero de los cinco pliegues y con cinco épocas (dos para la capa de clasificación y tres de \gl{ajustefino}{ajuste fino}). La Tabla~\ref{tab:demo} resume el desempeño sobre el conjunto de prueba, formado por 88 imágenes que los modelos no vieron durante el entrenamiento.
+
+\begin{table}[tbp]
+	\caption{Desempeño de la Demostración Preliminar sobre el Conjunto de Prueba}
+	\label{tab:demo}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+		\toprule
+		 & & & \multicolumn{3}{c}{\gl{f1}{Puntuación F1} por clase} \\
+		\cmidrule(l){4-6}
+		\multicolumn{1}{c}{Arquitectura} & \multicolumn{1}{c}{\gl{exactitud}{Exactitud}} & \multicolumn{1}{c}{F1 macro} & \multicolumn{1}{c}{Sana} & \multicolumn{1}{c}{Media} & \multicolumn{1}{c}{Alta} \\
+		\midrule
+		EfficientNet-B0 & 0.818 & 0.797 & 0.986 & 0.652 & 0.754 \\
+		\sig{ResNet}-50 & 0.830 & 0.813 & 0.986 & 0.694 & 0.759 \\
+		\bottomrule
+	\end{tabularx}
+	\nota{Elaboración propia. Un pliegue, cinco épocas, con \gl{aumento}{aumento de datos} y etiquetado automático provisional de la \gl{severidad}{severidad}. Conjunto de prueba: 34 \gl{hojasana}{hojas sanas}, 27 de \gl{severidad}{severidad} media y 27 de \gl{severidad}{severidad} alta.}
+\end{table}
+
+Ambas arquitecturas reconocen casi sin errores las \gl{hojasana}{hojas sanas}; la mayor dificultad está en separar la \gl{severidad}{severidad} media de la alta, que se confunden entre sí, pero casi nunca con una \gl{hojasana}{hoja sana}. Esto concuerda con lo anticipado por el análisis exploratorio sobre las lesiones pequeñas. Estos valores no permiten todavía contrastar las hipótesis: provienen de un solo pliegue, de pocas épocas y de un etiquetado provisional. El cuaderno de la demostración se describe en el Anexo~\ref{anx:eda}.
+
+% *************************************
 % **  FASES SIGUIENTES (pendientes)
 % *************************************
-\section{Preprocesamiento y aumento de datos}
-Pendiente.
-
-\section{Entrenamiento de los modelos}
-Pendiente.
-
-\section{Evaluación comparativa}
-Pendiente.
+\section{Entrenamiento y evaluación comparativa}
+Pendiente: experimento completo (cinco pliegues, con y sin \gl{aumento}{aumento de datos}) con las fotografías de Anta etiquetadas por el especialista, y contraste de las hipótesis.
