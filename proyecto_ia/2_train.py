@@ -1,77 +1,93 @@
 """
 2_train.py - Entrenamiento y comparación de EfficientNet-B0 y ResNet-50
 =======================================================================
-Tesis: Detección y clasificación de severidad de la rancha (Phytophthora infestans)
-en papa Yungay mediante EfficientNet-B0 y ResNet-50.
+Tesis: Clasificación de la severidad de la rancha (Phytophthora infestans) en papa
+mediante EfficientNet-B0 y ResNet-50 en imágenes de campo, Anta - Cusco.
 
-Lee los datos SOLO desde ./data/ (generada por 1_setup_data.py) y guarda todo en ./outputs/.
+Lee los datos desde ./data/ (generada por 1_setup_data.py). Los resultados se guardan en
+./outputs/ (o en la carpeta indicada por la variable de entorno opcional SALIDAS_DIR,
+por ejemplo, una carpeta de Google Drive en Colab).
 
 Procedimiento (capítulo III de la tesis):
-  - Imágenes de campo: 10 % para la prueba (aislada) y el resto en validación cruzada
-    estratificada k-fold (k = 5). Las imágenes de PlantVillage (laboratorio) solo se
-    suman al entrenamiento de cada pliegue; validación y prueba son solo de campo.
+  - Partición: las imágenes de Anta se dividen en prueba (10 %, aislada) y validación
+    cruzada estratificada k-fold (k = 5) con el resto. Las imágenes de los conjuntos
+    públicos (Cajamarca, Java Central y PlantVillage) solo se suman al entrenamiento.
+    Mientras no haya imágenes de Anta, las de campo públicas ocupan su lugar y
+    PlantVillage queda solo para entrenamiento (resultado preliminar).
+  - Preprocesamiento: corrección de iluminación (CLAHE en el canal de luminosidad),
+    recorte central a 224 x 224 px y normalización con la media y la desviación de ImageNet.
+  - Aumento de datos, solo en entrenamiento: recorte aleatorio, volteo horizontal,
+    rotación y cambios de brillo y contraste. Ambas arquitecturas usan el mismo aumento.
+    Cada arquitectura se entrena con y sin aumento de datos; las hipótesis se contrastan
+    con los modelos con aumento, y la hipótesis específica 2 compara con frente a sin aumento.
   - Transferencia de aprendizaje desde ImageNet: 1) se congela la red base y se entrena
     la capa de clasificación; 2) ajuste fino de las últimas capas.
-  - Adam, entropía cruzada (ponderada por clase por el desbalance), parada temprana
-    según la pérdida de validación y semilla fija.
-  - Cada arquitectura se entrena con y sin aumento de datos (hipótesis específica 2).
+  - Adam, entropía cruzada ponderada por clase (desbalance), parada temprana según la
+    pérdida de validación y semilla fija.
   - Métricas: exactitud, precisión, exhaustividad y F1 (global y por clase) y matriz de
-    confusión. Comparación de modelos: prueba t pareada sobre los cinco pliegues
-    (o Wilcoxon si las diferencias no son normales), alfa = 0.05.
+    confusión.
+  - Hipótesis (umbral 85 %):
+      general: con al menos una arquitectura, exactitud y F1 macro > 85 %;
+      específica 2: con aumento > sin aumento (exactitud y F1 macro, prueba t pareada);
+      específica 3 (H0/H1): prueba t pareada sobre los cinco pliegues (o Wilcoxon si las
+      diferencias no son normales), alfa = 0.05.
 
-Límite de recursos (equipo del profesor: Quadro P2000 de 5 GB, 62 GB de RAM):
-  - VRAM: el proceso no puede usar más de VRAM_MAX_GB (set_per_process_memory_fraction).
-    Si aun así falta memoria, el tamaño de lote se reduce a la mitad automáticamente.
-  - RAM: las imágenes se leen del disco por lotes (no se cargan todas en memoria) y un
-    control detiene el programa si el proceso supera RAM_MAX_GB.
-  - CPU: como máximo 4 hilos de cálculo y 4 procesos de lectura de datos.
+Si la ejecución se interrumpe, al volver a ejecutar el script se retoma desde el último pliegue
+terminado (los resultados se guardan después de cada pliegue).
 
 Uso:  python3 2_train.py            (experimento completo)
       python3 2_train.py --rapido   (prueba corta para comprobar que todo funciona)
+      python3 2_train.py --demo     (demostración: 1 pliegue, pocas épocas, solo con aumento)
 """
 import argparse
 import json
 import os
 import platform
 import random
+import shutil
 import sys
 import time
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / 'data'
-OUT = BASE / 'outputs'
+OUT = Path(os.environ.get('SALIDAS_DIR', BASE / 'outputs'))
 # los pesos preentrenados de ImageNet se guardan dentro del proyecto, no en el sistema
 os.environ.setdefault('TORCH_HOME', str(DATA / 'pesos_preentrenados'))
 
+import cv2
 import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
+import torchvision
 from PIL import Image
 from scipy import stats
 from torch.utils.data import DataLoader, Dataset
 from torchvision import models, transforms
 
+cv2.setNumThreads(0)      # OpenCV sin hilos propios: el paralelismo lo dan los lectores
+
 # ---------------------------------------------------------------------------
-# CONFIGURACIÓN
+# CONFIGURACIÓN - LÍMITE DE RECURSOS (especificaciones del profesor: Quadro P2000 de 5 GB,
+# 62 GB de RAM, 8 hilos). Los mismos valores funcionan en Google Colab (GPU T4).
 # ---------------------------------------------------------------------------
 SEMILLA = 42
 K_PLIEGUES = 5
 PROPORCION_PRUEBA = 0.10
 TAM_ENTRADA = 224
-LOTE = 16                 # tamaño de lote inicial (cabe en 5 GB con ResNet-50 en fp32)
-VRAM_MAX_GB = 4.0         # tope de memoria de GPU (la Quadro P2000 tiene 5 GB)
-RAM_MAX_GB = 16.0         # tope de RAM del proceso y sus lectores de datos
-HILOS_CPU = 4
-LECTORES = 4              # procesos que leen imágenes en paralelo
+LOTE = 16                 # lote inicial (cabe en 4 GB con ResNet-50); si falta memoria se reduce solo
+VRAM_MAX_GB = 4.0         # tope de memoria de GPU para este proceso (la P2000 tiene 5 GB)
+RAM_MAX_GB = 11.0         # tope de RAM del proceso y sus lectores (las imágenes se leen por lotes)
+HILOS_CPU = 4             # hilos de cálculo en CPU (el profesor tiene 8)
+LECTORES = min(4, os.cpu_count() or 1)   # procesos que leen imágenes en paralelo
 ETAPA1 = {'epocas': 8, 'lr': 1e-3}    # solo la capa de clasificación
 ETAPA2 = {'epocas': 20, 'lr': 1e-4}   # ajuste fino de las últimas capas
 PACIENCIA = 4             # parada temprana: épocas sin mejorar la pérdida de validación
-EQUILIBRAR_PLANTVILLAGE = True   # mismo número de imágenes de PlantVillage por clase
-COMPARAR_SIN_AUMENTO = True      # entrena también sin aumento de datos (hipótesis 2)
+COMPARAR_SIN_AUMENTO = True   # cada arquitectura se entrena con y sin aumento de datos
 ARQUITECTURAS = ['efficientnet_b0', 'resnet50']
 ALFA = 0.05
+UMBRAL = 0.85             # criterio de éxito de la tesis
 MEDIA_IMAGENET, DE_IMAGENET = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
 
 
@@ -116,13 +132,17 @@ def configurar_dispositivo():
     if torch.cuda.is_available():
         disp = torch.device('cuda')
         total = torch.cuda.get_device_properties(0).total_memory / 1024 ** 3
-        fraccion = min(0.95, VRAM_MAX_GB / total)
-        torch.cuda.set_per_process_memory_fraction(fraccion, 0)
-        print(f'GPU: {torch.cuda.get_device_name(0)} ({total:.1f} GB); '
-              f'límite para este proceso: {fraccion * total:.1f} GB')
+        if VRAM_MAX_GB:
+            fraccion = min(0.95, VRAM_MAX_GB / total)
+            torch.cuda.set_per_process_memory_fraction(fraccion, 0)
+            print(f'GPU: {torch.cuda.get_device_name(0)} ({total:.1f} GB); '
+                  f'límite para este proceso: {fraccion * total:.1f} GB')
+        else:
+            print(f'GPU: {torch.cuda.get_device_name(0)} ({total:.1f} GB)')
     else:
         disp = torch.device('cpu')
-        print('No hay GPU disponible: se entrena en CPU (mucho más lento).')
+        print('No hay GPU disponible: se entrena en CPU (mucho más lento). '
+              'En Colab: Entorno de ejecución > Cambiar tipo de entorno de ejecución > GPU.')
     return disp
 
 
@@ -143,43 +163,66 @@ class Imagenes(Dataset):
             return self.t(im.convert('RGB')), self.y[i]
 
 
+class CorreccionIluminacion:
+    """Corrige las diferencias de luz natural: ecualización adaptativa del histograma
+    (CLAHE) aplicada solo al canal de luminosidad del espacio de color Lab, de modo que
+    el color de las lesiones no se altera."""
+
+    def __init__(self, limite=2.0, celdas=8):
+        self.limite, self.celdas = limite, celdas
+
+    def __call__(self, im):
+        lab = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2LAB)
+        clahe = cv2.createCLAHE(clipLimit=self.limite, tileGridSize=(self.celdas, self.celdas))
+        lab[..., 0] = clahe.apply(lab[..., 0])
+        return Image.fromarray(cv2.cvtColor(lab, cv2.COLOR_LAB2RGB))
+
+
 def transformaciones(aumento):
+    """Transformaciones de entrenamiento (con o sin aumento de datos) y de evaluación."""
     normalizar = [transforms.ToTensor(), transforms.Normalize(MEDIA_IMAGENET, DE_IMAGENET)]
-    fija = transforms.Compose([transforms.Resize((TAM_ENTRADA, TAM_ENTRADA))] + normalizar)
+    evaluacion = transforms.Compose([
+        CorreccionIluminacion(),
+        transforms.Resize(TAM_ENTRADA),          # lado menor a 224 px, sin deformar la hoja
+        transforms.CenterCrop(TAM_ENTRADA),      # recorte central a 224 x 224 px
+    ] + normalizar)
     if not aumento:
-        return fija, fija
-    con_aumento = transforms.Compose([
+        return evaluacion, evaluacion
+    entrenamiento = transforms.Compose([
+        CorreccionIluminacion(),
         transforms.RandomResizedCrop(TAM_ENTRADA, scale=(0.7, 1.0)),   # recorte aleatorio
         transforms.RandomHorizontalFlip(),                              # volteo horizontal
         transforms.RandomRotation(20),                                  # rotación
         transforms.ColorJitter(brightness=0.3, contrast=0.3),           # brillo y contraste
     ] + normalizar)
-    return con_aumento, fija
+    return entrenamiento, evaluacion
 
 
 def particionar(inv, rapido):
-    """Prueba (10 % de campo) + k pliegues estratificados con el resto de campo."""
+    """Prueba (10 %) + k pliegues estratificados con las imágenes de evaluación.
+    Imágenes de evaluación: las de Anta; si aún no hay, las de campo públicas."""
     rng = np.random.default_rng(SEMILLA)
-    campo = inv[inv['tipo'] == 'campo'].copy()
-    lab = inv[inv['tipo'] == 'laboratorio'].copy()
+    hay_anta = bool((inv['tipo'] == 'anta').any())
+    if hay_anta:
+        evaluacion = inv[inv['tipo'] == 'anta'].copy()
+        solo_ent = inv[inv['tipo'] != 'anta'].copy()
+    else:
+        evaluacion = inv[inv['tipo'] == 'campo'].copy()
+        solo_ent = inv[inv['tipo'] == 'laboratorio'].copy()
 
-    if EQUILIBRAR_PLANTVILLAGE and len(lab):
-        n = lab['etiqueta'].value_counts().min()
-        lab = lab.groupby('etiqueta').sample(n=n, random_state=SEMILLA)
-
-    campo['particion'] = ''
-    for _, idx in campo.groupby('etiqueta').indices.items():
+    evaluacion['particion'] = ''
+    for _, idx in evaluacion.groupby('etiqueta').indices.items():
         idx = rng.permutation(idx)
         n_prueba = round(len(idx) * PROPORCION_PRUEBA)
-        campo.iloc[idx[:n_prueba], campo.columns.get_loc('particion')] = 'prueba'
+        evaluacion.iloc[idx[:n_prueba], evaluacion.columns.get_loc('particion')] = 'prueba'
         for k, j in enumerate(idx[n_prueba:]):
-            campo.iloc[j, campo.columns.get_loc('particion')] = f'pliegue_{k % K_PLIEGUES + 1}'
-    lab['particion'] = 'solo_entrenamiento'
-    tabla = pd.concat([campo, lab], ignore_index=True)
+            evaluacion.iloc[j, evaluacion.columns.get_loc('particion')] = f'pliegue_{k % K_PLIEGUES + 1}'
+    solo_ent['particion'] = 'solo_entrenamiento'
+    tabla = pd.concat([evaluacion, solo_ent], ignore_index=True)
 
     if rapido:   # muestra pequeña para comprobar el funcionamiento
         tabla = tabla.groupby(['particion', 'etiqueta']).head(4)
-    return tabla
+    return tabla, hay_anta
 
 
 def semilla_lector(w):
@@ -188,9 +231,8 @@ def semilla_lector(w):
 
 def cargador(tabla, clases, t, lote, barajar, disp):
     g = torch.Generator().manual_seed(SEMILLA)
-    lectores = LECTORES if disp.type == 'cuda' else min(LECTORES, 2)
     return DataLoader(Imagenes(tabla, clases, t), batch_size=lote, shuffle=barajar,
-                      num_workers=lectores, pin_memory=disp.type == 'cuda', generator=g,
+                      num_workers=LECTORES, pin_memory=disp.type == 'cuda', generator=g,
                       worker_init_fn=semilla_lector)
 
 
@@ -310,6 +352,37 @@ def comparar(a, b, nombre_a, nombre_b, metrica):
             'decision': 'se rechaza H0' if res.pvalue < ALFA else 'no se rechaza H0'}
 
 
+def verificar_hipotesis(res, clases, pruebas, pruebas_aumento):
+    """Hipótesis general: con al menos una arquitectura (con aumento), exactitud y F1 macro
+    > 85 % (media de los pliegues en validación y en prueba).
+    Hipótesis específica 2: con aumento > sin aumento (prueba t pareada o Wilcoxon).
+    Hipótesis específica 3: H0/H1, EfficientNet-B0 frente a ResNet-50."""
+    filas = []
+    con = res[res['aumento']]
+    for arq in ARQUITECTURAS:
+        r = con[con['arquitectura'] == arq]
+        if r.empty:
+            continue
+        glob = {f'{m}_{p}': r[f'{m}_{p}'].mean()
+                for m in ('exactitud', 'f1_macro') for p in ('val', 'prueba')}
+        por_clase = {f'f1_{c}_{p}': r[f'f1_{c}_{p}'].mean() for c in clases for p in ('val', 'prueba')}
+        filas.append({'arquitectura': arq, **glob, **por_clase,
+                      'cumple_hipotesis_general': min(glob.values()) > UMBRAL})
+    tabla = pd.DataFrame(filas)
+
+    def he2(p):   # se confirma si con aumento es significativamente MAYOR que sin aumento
+        if 'p_valor' not in p:
+            return p['prueba']
+        return 'se confirma' if p['p_valor'] < ALFA and p['diferencia_media'] > 0 else 'no se confirma'
+
+    decision = {
+        'hipotesis_general': 'se confirma' if tabla['cumple_hipotesis_general'].any() else 'no se confirma',
+        'hipotesis_especifica_2': {f"{p['comparacion']} ({p['metrica']})": he2(p) for p in pruebas_aumento},
+        'hipotesis_especifica_3': {p['metrica']: p.get('decision', p['prueba']) for p in pruebas},
+    }
+    return tabla, decision
+
+
 # ---------------------------------------------------------------------------
 # Programa principal
 # ---------------------------------------------------------------------------
@@ -347,34 +420,69 @@ def un_entrenamiento(arq, aumento, pliegue, tabla, clases, disp, lote, rapido):
 
 
 def main():
+    global OUT, ETAPA1, ETAPA2
     ap = argparse.ArgumentParser()
     ap.add_argument('--rapido', action='store_true', help='prueba corta (1 pliegue, 1 época)')
+    ap.add_argument('--demo', action='store_true',
+                    help='demostración con todos los datos: 1 pliegue, 2 + 3 épocas, solo con aumento')
     args = ap.parse_args()
+    if args.rapido:   # la prueba rápida siempre empieza de cero, en su propia carpeta
+        OUT = OUT / 'prueba_rapida'
+        shutil.rmtree(OUT, ignore_errors=True)
+    elif args.demo:   # demostración: todos los datos limpios, pero 1 pliegue y pocas épocas
+        OUT = OUT / 'demo'
+        shutil.rmtree(OUT, ignore_errors=True)
+        ETAPA1 = {**ETAPA1, 'epocas': 2}
+        ETAPA2 = {**ETAPA2, 'epocas': 3}
 
     inventario = DATA / 'inventario.csv'
     if not inventario.exists():
         sys.exit('ERROR: falta ./data/inventario.csv. Ejecute primero: python3 1_setup_data.py')
-    for sub in ('modelos', 'historial', 'matrices_confusion'):
+    for sub in ('modelos', 'historial', 'matrices_confusion', 'predicciones'):
         (OUT / sub).mkdir(parents=True, exist_ok=True)
 
     fijar_semilla(SEMILLA)
     disp = configurar_dispositivo()
     inv = pd.read_csv(inventario)
-    clases = sorted(inv['etiqueta'].unique(), key=lambda c: (c != 'sana', c))
-    tabla = particionar(inv, args.rapido)
-    tabla.to_csv(OUT / 'particion.csv', index=False)
+    orden = ['sana', 'severidad_media', 'severidad_alta', 'rancha']
+    clases = sorted(inv['etiqueta'].unique(), key=lambda c: orden.index(c) if c in orden else 9)
+    tabla, hay_anta = particionar(inv, args.rapido)
+
+    # Si ya hay resultados de una ejecución anterior con la MISMA partición, se retoma.
+    archivo_part, archivo_res = OUT / 'particion.csv', OUT / 'resultados_por_pliegue.csv'
+    filas = []
+    if archivo_part.exists() and archivo_res.exists():
+        previa = pd.read_csv(archivo_part)
+        misma = (len(previa) == len(tabla)
+                 and (previa[['ruta', 'particion']].to_numpy() == tabla[['ruta', 'particion']].to_numpy()).all())
+        if not misma:
+            sys.exit(f'ERROR: {OUT} tiene resultados de otro conjunto de datos. '
+                     'Use otra carpeta de resultados (SALIDAS_DIR) o borre la anterior.')
+        filas = pd.read_csv(archivo_res).to_dict('records')
+        print(f'Se retoma la ejecución anterior: {len(filas)} entrenamientos ya terminados.')
+    tabla.to_csv(archivo_part, index=False)
+
     print('Clases:', clases)
+    print('Imágenes de evaluación:', 'Anta' if hay_anta else
+          'campo públicas (aún no hay imágenes de Anta; resultado preliminar)')
     print(pd.crosstab(tabla['particion'], tabla['etiqueta'], margins=True, margins_name='Total'))
 
-    pliegues = [1] if args.rapido else list(range(1, K_PLIEGUES + 1))
-    aumentos = [True, False] if COMPARAR_SIN_AUMENTO and not args.rapido else [True]
-    filas, preds, mejores = [], [], {}
+    pliegues = [1] if (args.rapido or args.demo) else list(range(1, K_PLIEGUES + 1))
+    aumentos = [True, False] if COMPARAR_SIN_AUMENTO and not args.demo else [True]
+    hechos = {(f['arquitectura'], bool(f['aumento']), int(f['pliegue'])) for f in filas}
+    mejores = {}
+    for f in filas:
+        if bool(f['aumento']):
+            mejores[f['arquitectura']] = max(mejores.get(f['arquitectura'], -1), f['f1_macro_val'])
     lote, inicio = LOTE, time.time()
 
     for arq in ARQUITECTURAS:
         for aumento in aumentos:
             for pliegue in pliegues:
                 etiqueta = f"{arq}_{'con' if aumento else 'sin'}_aumento_pliegue{pliegue}"
+                if (arq, aumento, pliegue) in hechos:
+                    print(f'\n=== {etiqueta}: ya terminado, se omite ===')
+                    continue
                 print(f'\n=== {etiqueta} (lote {lote}) ===')
                 t0 = time.time()
                 while True:
@@ -394,19 +502,18 @@ def main():
                 fila.update({f'{k}_val': v for k, v in m_val.items()})
                 fila.update({f'{k}_prueba': v for k, v in m_pru.items()})
                 filas.append(fila)
-                pd.DataFrame(filas).to_csv(OUT / 'resultados_por_pliegue.csv', index=False)
+                pd.DataFrame(filas).to_csv(archivo_res, index=False)
                 pd.DataFrame(hist).to_csv(OUT / 'historial' / f'{etiqueta}.csv', index=False)
                 pd.DataFrame(mc, index=[f'real_{c}' for c in clases],
                              columns=[f'pred_{c}' for c in clases]).to_csv(
                     OUT / 'matrices_confusion' / f'{etiqueta}.csv')
-                preds.append(pred.assign(modelo=etiqueta))
+                pred.assign(modelo=etiqueta).to_csv(OUT / 'predicciones' / f'{etiqueta}.csv', index=False)
                 print(f'   val: exactitud {m_val["exactitud"]:.3f}, F1 {m_val["f1_macro"]:.3f} | '
                       f'prueba: exactitud {m_pru["exactitud"]:.3f}, F1 {m_pru["f1_macro"]:.3f} '
                       f'({minutos:.1f} min)')
-                # se guarda el mejor pliegue (F1 de validación) de cada arquitectura con aumento
-                clave = arq if aumento else None
-                if clave and m_val['f1_macro'] >= mejores.get(clave, -1):
-                    mejores[clave] = m_val['f1_macro']
+                # se guarda el mejor pliegue (F1 macro de validación) de cada arquitectura con aumento
+                if aumento and m_val['f1_macro'] >= mejores.get(arq, -1):
+                    mejores[arq] = m_val['f1_macro']
                     torch.save({'arquitectura': arq, 'clases': clases, 'pliegue': pliegue,
                                 'estado': modelo.state_dict()},
                                OUT / 'modelos' / f'{arq}.pt')
@@ -415,42 +522,55 @@ def main():
                     torch.cuda.empty_cache()
 
     res = pd.DataFrame(filas)
-    pd.concat(preds).to_csv(OUT / 'predicciones_prueba.csv', index=False)
+    res['aumento'] = res['aumento'].astype(bool)
+    pd.concat([pd.read_csv(p) for p in sorted((OUT / 'predicciones').glob('*.csv'))]).to_csv(
+        OUT / 'predicciones_prueba.csv', index=False)
     cols = ['exactitud_val', 'f1_macro_val', 'exactitud_prueba', 'precision_macro_prueba',
             'exhaustividad_macro_prueba', 'f1_macro_prueba']
     resumen = res.groupby(['arquitectura', 'aumento'])[cols].agg(['mean', 'std'])
     resumen.to_csv(OUT / 'resumen_metricas.csv')
 
-    # Pruebas de hipótesis sobre los pliegues
-    pruebas = []
-
     def serie(arq, aum, m):
         return res[(res['arquitectura'] == arq) & (res['aumento'] == aum)].sort_values('pliegue')[m].to_numpy()
 
-    for m in ('f1_macro_val', 'exactitud_val'):
-        for aum in aumentos:   # hipótesis general: EfficientNet-B0 frente a ResNet-50
-            pruebas.append(comparar(serie(ARQUITECTURAS[0], aum, m), serie(ARQUITECTURAS[1], aum, m),
-                                    f"{ARQUITECTURAS[0]} ({'con' if aum else 'sin'} aumento)",
-                                    f"{ARQUITECTURAS[1]} ({'con' if aum else 'sin'} aumento)", m))
-        if len(aumentos) == 2:   # hipótesis específica 2: con frente a sin aumento
-            for arq in ARQUITECTURAS:
-                pruebas.append(comparar(serie(arq, True, m), serie(arq, False, m),
-                                        f'{arq} con aumento', f'{arq} sin aumento', m))
-    pd.DataFrame(pruebas).to_csv(OUT / 'pruebas_estadisticas.csv', index=False)
+    # Hipótesis específica 3 (H0/H1): EfficientNet-B0 frente a ResNet-50, ambas con aumento
+    pruebas = [comparar(serie(ARQUITECTURAS[0], True, m), serie(ARQUITECTURAS[1], True, m),
+                        f'{ARQUITECTURAS[0]} (con aumento)', f'{ARQUITECTURAS[1]} (con aumento)', m)
+               for m in ('exactitud_val', 'f1_macro_val')]
+    # Hipótesis específica 2: cada arquitectura con frente a sin aumento de datos
+    pruebas_aumento = []
+    if len(aumentos) == 2:
+        pruebas_aumento = [comparar(serie(arq, True, m), serie(arq, False, m),
+                                    f'{arq} con aumento', f'{arq} sin aumento', m)
+                           for arq in ARQUITECTURAS for m in ('exactitud_val', 'f1_macro_val')]
+    pd.DataFrame(pruebas_aumento + pruebas).to_csv(OUT / 'pruebas_estadisticas.csv', index=False)
+
+    # Decisión sobre la hipótesis general (umbral del 85 %) y las específicas 2 y 3
+    verificacion, decision = verificar_hipotesis(res, clases, pruebas, pruebas_aumento)
+    verificacion.to_csv(OUT / 'verificacion_hipotesis.csv', index=False)
 
     total_min = (time.time() - inicio) / 60
-    json.dump({'clases': clases, 'dispositivo': torch.cuda.get_device_name(0) if disp.type == 'cuda' else 'CPU',
+    json.dump({'clases': clases, 'imagenes_de_evaluacion': 'Anta' if hay_anta else 'campo publicas',
+               'dispositivo': torch.cuda.get_device_name(0) if disp.type == 'cuda' else 'CPU',
                'python': platform.python_version(), 'torch': torch.__version__,
+               'torchvision': torchvision.__version__, 'opencv': cv2.__version__,
                'lote_final': lote, 'semilla': SEMILLA, 'pliegues': len(pliegues),
-               'minutos_totales': round(total_min, 1), 'modo_rapido': args.rapido},
+               'minutos_esta_sesion': round(total_min, 1), 'modo_rapido': args.rapido,
+               'decision_hipotesis': decision},
               open(OUT / 'entorno.json', 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
 
     pd.set_option('display.width', 160)
     print('\nRESUMEN (media y desviación estándar de los pliegues)')
     print(resumen.round(3))
-    print('\nPRUEBAS ESTADÍSTICAS')
+    print('\nPRUEBAS ESTADÍSTICAS (hipótesis específica 3)')
     print(pd.DataFrame(pruebas).round(4).to_string(index=False))
-    print(f'\nTiempo total: {total_min:.1f} min. Resultados en ./outputs/')
+    if pruebas_aumento:
+        print('\nPRUEBAS ESTADÍSTICAS (hipótesis específica 2: con frente a sin aumento de datos)')
+        print(pd.DataFrame(pruebas_aumento).round(4).to_string(index=False))
+    print('\nHIPÓTESIS GENERAL (umbral 85 %, modelos con aumento) Y DECISIÓN FINAL')
+    print(verificacion.round(3).to_string(index=False))
+    print(json.dumps(decision, indent=2, ensure_ascii=False))
+    print(f'\nTiempo de esta sesión: {total_min:.1f} min. Resultados en {OUT}')
 
 
 if __name__ == '__main__':

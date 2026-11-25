@@ -1,25 +1,36 @@
 """
-1_setup_data.py - Descarga y preparación del conjunto de datos
-==============================================================
-Tesis: Detección y clasificación de severidad de la rancha (Phytophthora infestans)
-en papa Yungay mediante EfficientNet-B0 y ResNet-50.
+1_setup_data.py - Preparación del conjunto de datos
+===================================================
+Tesis: Clasificación de la severidad de la rancha (Phytophthora infestans) en papa
+mediante EfficientNet-B0 y ResNet-50 en imágenes de campo, Anta - Cusco.
 
 Qué hace este script:
-  1. Descarga los .zip del conjunto de datos desde Google Drive (con gdown).
+  1. Descarga los .zip del conjunto de datos desde Google Drive con gdown (IDs en
+     DRIVE_ARCHIVOS; archivos compartidos como "Cualquier persona con el enlace", Lector)
+     y los guarda en ./data/zips/. Todas las rutas son relativas a la carpeta del proyecto.
+     (Opcional: si se define la variable de entorno ZIPS_DIR, los copia desde esa carpeta
+     en lugar de descargarlos.)
   2. Los descomprime en ./data/
-  3. Hace la limpieza del análisis exploratorio:
+  3. Hace la limpieza del análisis exploratorio (capítulo IV):
        - retira imágenes dañadas (que no se pueden abrir),
-       - retira imágenes repetidas (exactas: MD5; casi iguales: huella perceptual dHash),
-         y de cada grupo conserva la de mayor resolución.
+       - retira imágenes repetidas (exactas: MD5; casi iguales: huella perceptual dHash).
+         De cada grupo conserva primero la de Anta, luego la de campo y, al final,
+         la de mayor resolución.
   4. Guarda una copia reducida de cada imagen (lado menor de 256 px) en ./data/preparadas/
      para que el entrenamiento sea rápido y use poca memoria.
   5. Escribe ./data/inventario.csv con la ruta, el origen y la etiqueta de cada imagen.
 
-Todas las rutas son relativas a la carpeta del proyecto.
+Imágenes propias de Anta (cuando existan): un zip con esta estructura
+    Anta/sana/...              Anta/severidad_media/...        Anta/severidad_alta/...
+Ya vienen etiquetadas en las tres categorías del estudio. Si no hay imágenes de Anta,
+el script sigue funcionando solo con los conjuntos públicos.
+
 Uso:  python3 1_setup_data.py
 """
 import hashlib
+import os
 import re
+import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -29,28 +40,32 @@ import pandas as pd
 from PIL import Image, ImageOps
 
 # ---------------------------------------------------------------------------
-# CONFIGURACIÓN: enlaces (o ID) de los .zip en Google Drive.
-# Cada archivo debe estar compartido como "Cualquier persona con el enlace" (Lector).
-# Se puede pegar el enlace completo o solo el ID.
+# CONFIGURACIÓN: enlaces (o ID) de los .zip en Google Drive,
+# compartidos como "Cualquier persona con el enlace" (Lector).
 # ---------------------------------------------------------------------------
 DRIVE_ARCHIVOS = {
-    'dataset.zip': 'PEGAR_AQUI_ENLACE_O_ID_DE_dataset_(1).zip',                      # Cajamarca (Perú)
-    'PlantVillage_papa.zip': 'PEGAR_AQUI_ENLACE_O_ID_DE_PlantVillage_papa.zip',     # PlantVillage
-    'Potato_Uncontrolled.zip': 'PEGAR_AQUI_ENLACE_O_ID_DE_Potato_Leaf_Disease.zip',  # Java Central (Indonesia)
+    'dataset.zip': '1Xm3Kl8IwEWImEioCWeu6oJPiononYnPp',                     # Cajamarca (Perú)
+    'PlantVillage_papa.zip': '1NDGQPemN8pZktzw9fSaS0vz3pNIB4vo4',    # PlantVillage
+    'Potato_Uncontrolled.zip': '16DBZG1jyBmCE9hlyrHmFS4VitFOFs1vg', # Java Central (Indonesia)
 }
 
 BASE = Path(__file__).resolve().parent      # carpeta del proyecto
 DATA = BASE / 'data'
 ZIPS = DATA / 'zips'
 PREP = DATA / 'preparadas'
-LADO_MENOR = 256          # tamaño de las copias reducidas (luego se recorta a 224)
+LADO_MENOR = 256          # tamaño de las copias reducidas (luego se lleva a 224)
 UMBRAL_CASI_IGUAL = 4     # bits de diferencia de dHash para considerar dos fotos casi iguales
 EXT = {'.jpg', '.jpeg', '.png'}
 
 # Carpeta original -> (conjunto, tipo de imagen, clase)
-# tipo: 'campo' (fotos de campo) o 'laboratorio' (PlantVillage; solo se usa en entrenamiento)
-CAJ, IND, PV = 'Cajamarca (Peru)', 'Java Central (Indonesia)', 'PlantVillage'
+# tipo: 'anta'        imágenes propias; son las únicas que se usan en validación y prueba
+#       'campo'       conjuntos públicos de campo (solo entrenamiento si hay imágenes de Anta)
+#       'laboratorio' PlantVillage (siempre solo entrenamiento)
+ANTA, CAJ, IND, PV = 'Anta (Cusco)', 'Cajamarca (Peru)', 'Java Central (Indonesia)', 'PlantVillage'
 CARPETAS = [
+    (ANTA, 'anta', 'Anta/sana', 'sana'),
+    (ANTA, 'anta', 'Anta/severidad_media', 'severidad_media'),
+    (ANTA, 'anta', 'Anta/severidad_alta', 'severidad_alta'),
     (CAJ, 'campo', 'dataset/Health', 'sana'),
     (CAJ, 'campo', 'dataset/Phytophthora', 'rancha'),
     (IND, 'campo', 'Potato Leaf Disease Dataset in Uncontrolled Environment/Healthy', 'sana'),
@@ -58,6 +73,10 @@ CARPETAS = [
     (PV, 'laboratorio', 'PlantVillage_papa/Potato___healthy', 'sana'),
     (PV, 'laboratorio', 'PlantVillage_papa/Potato___Late_blight', 'rancha'),
 ]
+PRIORIDAD = {'anta': 2, 'campo': 1, 'laboratorio': 0}   # qué copia se conserva en un grupo repetido
+# Mientras no haya fotos de Anta ni etiquetado del especialista, las hojas con rancha de los
+# conjuntos públicos se dividen en severidad media / alta de forma automática y provisional.
+ETIQUETADO_AUTOMATICO = True
 
 
 def id_de_drive(texto):
@@ -69,16 +88,31 @@ def id_de_drive(texto):
     return texto.strip()
 
 
-def descargar():
-    import gdown
+def reunir_zips():
     ZIPS.mkdir(parents=True, exist_ok=True)
+    origen = os.environ.get('ZIPS_DIR')
+    if origen:                                   # Colab: los zips están en una carpeta de Drive
+        zips = sorted(Path(origen).glob('*.zip'))
+        if not zips:
+            sys.exit(f'ERROR: no hay archivos .zip en {origen}')
+        for z in zips:
+            destino = ZIPS / z.name
+            if destino.exists() and destino.stat().st_size == z.stat().st_size:
+                print(f'[ok] {z.name} ya estaba copiado')
+                continue
+            print(f'Copiando {z.name} desde Drive ...')
+            shutil.copy2(z, destino)
+        return
+
+    import gdown                                 # sin ZIPS_DIR: descarga con gdown
     for nombre, enlace in DRIVE_ARCHIVOS.items():
         destino = ZIPS / nombre
         if destino.exists() and zipfile.is_zipfile(destino):
             print(f'[ok] {nombre} ya estaba descargado')
             continue
         if enlace.startswith('PEGAR_AQUI'):
-            sys.exit(f'ERROR: falta el enlace de Drive de {nombre} en DRIVE_ARCHIVOS.')
+            sys.exit(f'ERROR: falta el enlace de Drive de {nombre} en DRIVE_ARCHIVOS '
+                     '(o defina ZIPS_DIR con la carpeta que contiene los zips).')
         print(f'Descargando {nombre} ...')
         gdown.download(id=id_de_drive(enlace), output=str(destino), quiet=False)
         if not destino.exists() or not zipfile.is_zipfile(destino):
@@ -103,7 +137,8 @@ def inventario():
         hallada = [p for p in DATA.rglob(Path(rel).name)
                    if p.is_dir() and p.as_posix().endswith(rel) and PREP not in p.parents]
         if not hallada:
-            print(f'[aviso] no se encontró la carpeta {rel}')
+            if tipo != 'anta':                    # Anta es opcional mientras no haya fotos
+                print(f'[aviso] no se encontró la carpeta {rel}')
             continue
         for f in sorted(hallada[0].iterdir()):
             if f.suffix.lower() in EXT:
@@ -164,45 +199,91 @@ def quitar_repetidas(df):
     df['grupo'] = [raiz(i) for i in range(len(df))]
 
     # un grupo con clases distintas es ambiguo: se descarta entero
-    ambiguos = df.groupby('grupo')['clase'].nunique()
+    # ('rancha' sin nivel y un nivel de severidad no se consideran clases distintas)
+    sana = df['clase'].eq('sana')
+    ambiguos = df.assign(es_sana=sana).groupby('grupo')['es_sana'].nunique()
     ambiguos = ambiguos[ambiguos > 1].index
-    # se prefiere conservar la foto de campo y, después, la de mayor resolución
-    df['prioridad'] = (df['tipo'] == 'campo').astype(int)
+    # se conserva primero la foto de Anta, luego la de campo y, después, la de mayor resolución
+    df['prioridad'] = df['tipo'].map(PRIORIDAD)
     limpio = (df[~df['grupo'].isin(ambiguos)]
               .sort_values(['prioridad', 'pixeles'], ascending=False)
               .drop_duplicates('grupo').sort_index())
     return limpio.drop(columns=['grupo', 'prioridad']), len(ambiguos)
 
 
+def porcentaje_lesion(ruta):
+    """Estima el porcentaje del tejido de la hoja con lesiones, por color (espacio HSV):
+    tejido verde = tono 33-90; lesión = tonos pardos, amarillentos o muy oscuros, dentro de
+    la región de la hoja (lo verde, cerrado morfológicamente para incluir las manchas)."""
+    import cv2
+    hsv = cv2.cvtColor(cv2.imread(str(ruta)), cv2.COLOR_BGR2HSV)
+    h, s, v = cv2.split(hsv)
+    verde = (h >= 33) & (h <= 90) & (s >= 40) & (v >= 40)
+    lesion = (((h < 33) | (h > 160)) & (s >= 45) & (v >= 25)) | ((v < 60) & (s >= 35))
+    hoja = cv2.morphologyEx(verde.astype(np.uint8), cv2.MORPH_CLOSE,
+                            cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21)))
+    hoja = cv2.dilate(hoja, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))).astype(bool)
+    les = lesion & hoja
+    tejido = (verde | les).sum()
+    return 100.0 * les.sum() / tejido if tejido else 0.0
+
+
+def severidad_automatica(df):
+    """Etiquetado PROVISIONAL de severidad para las hojas con rancha de los conjuntos públicos,
+    que solo distinguen sana / rancha. Se estima el porcentaje de área con lesiones de cada hoja
+    y, dentro de cada conjunto, la mitad con más área afectada se etiqueta como severidad alta
+    y la otra mitad como severidad media. Se reemplaza por el etiquetado del especialista
+    (etiquetado_severidad.csv) o por las fotos de Anta ya etiquetadas."""
+    rancha = df[df['clase'] == 'rancha'].copy()
+    print(f'Etiquetado automático provisional de severidad: {len(rancha)} hojas con rancha ...')
+    rancha['porcentaje_lesion'] = [porcentaje_lesion(DATA / r) for r in rancha['ruta']]
+    mediana = rancha.groupby('conjunto')['porcentaje_lesion'].transform('median')
+    rancha['severidad'] = np.where(rancha['porcentaje_lesion'] > mediana, 'alta', 'media')
+    rancha[['conjunto', 'archivo', 'porcentaje_lesion', 'severidad']].to_csv(
+        DATA / 'etiquetado_severidad_automatico.csv', index=False)
+    return {a: f'severidad_{s}' for a, s in zip(rancha['archivo'], rancha['severidad'])}
+
+
 def etiquetas_de_severidad(df):
-    """Si existe ./data/**/etiquetado_severidad.csv con la columna 'severidad' llena
-    (media / alta), las hojas con rancha pasan a esas dos clases. Si no, se usa
-    la clasificación binaria sana / rancha."""
-    csv = next(DATA.rglob('etiquetado_severidad.csv'), None)
+    """Asigna la etiqueta final de cada imagen en las tres categorías del estudio.
+
+    - Las imágenes de Anta ya vienen en las tres categorías (sana, severidad_media, severidad_alta).
+    - Las hojas con rancha de los conjuntos públicos no indican su nivel. Si existe
+      ./data/**/etiquetado_severidad.csv (columnas 'archivo' y 'severidad' = media / alta,
+      llenado por el especialista), se usa ese etiquetado.
+    - Si no existe y aún no hay fotos de Anta, se usa el etiquetado automático provisional
+      (severidad_automatica). Con ETIQUETADO_AUTOMATICO = False se trabaja en dos clases.
+    - Las hojas con rancha que quedan sin nivel se descartan."""
     df['etiqueta'] = df['clase']
-    if csv is None:
-        print('No hay etiquetado de severidad: clasificación binaria (sana / rancha).')
-        return df
-    sev = pd.read_csv(csv, dtype=str).fillna('')
-    sev['severidad'] = sev['severidad'].str.strip().str.lower()
-    sev = sev[sev['severidad'].isin(['media', 'alta'])]
-    if sev.empty:
-        print(f'{csv.name} no tiene severidades llenas: clasificación binaria (sana / rancha).')
-        return df
-    mapa = dict(zip(sev['archivo'], sev['severidad']))
-    es_rancha = df['clase'] == 'rancha'
-    df.loc[es_rancha, 'etiqueta'] = df.loc[es_rancha, 'archivo'].map(mapa)
-    sin = df['etiqueta'].isna().sum()
-    df = df.dropna(subset=['etiqueta'])
-    df['etiqueta'] = df['etiqueta'].replace({'media': 'severidad_media', 'alta': 'severidad_alta'})
-    print(f'Etiquetado de severidad aplicado ({sin} imágenes con rancha sin etiqueta se descartan).')
+    csv = next(DATA.rglob('etiquetado_severidad.csv'), None)
+    hay_anta = (df['tipo'] == 'anta').any()
+    if csv is None and not hay_anta and ETIQUETADO_AUTOMATICO:
+        mapa = severidad_automatica(df)
+        es_rancha = df['clase'] == 'rancha'
+        df.loc[es_rancha, 'etiqueta'] = df.loc[es_rancha, 'archivo'].map(mapa).fillna('rancha')
+    if csv is not None:
+        sev = pd.read_csv(csv, dtype=str).fillna('')
+        sev['severidad'] = sev['severidad'].str.strip().str.lower()
+        sev = sev[sev['severidad'].isin(['media', 'alta'])]
+        mapa = {a: f'severidad_{s}' for a, s in zip(sev['archivo'], sev['severidad'])}
+        es_rancha = df['clase'] == 'rancha'
+        df.loc[es_rancha, 'etiqueta'] = df.loc[es_rancha, 'archivo'].map(mapa).fillna('rancha')
+        print(f'Etiquetado de {csv.name}: {len(mapa)} imágenes con nivel de severidad.')
+
+    if df['etiqueta'].isin(['severidad_media', 'severidad_alta']).any():
+        sin_nivel = (df['etiqueta'] == 'rancha').sum()
+        df = df[df['etiqueta'] != 'rancha'].copy()
+        print(f'Clasificación en tres categorías ({sin_nivel} hojas con rancha sin nivel se descartan).')
+    else:
+        print('Aún no hay imágenes con nivel de severidad: clasificación binaria (sana / rancha), '
+              'solo para el análisis preliminar.')
     return df
 
 
 def main():
     DATA.mkdir(exist_ok=True)
     PREP.mkdir(parents=True, exist_ok=True)
-    descargar()
+    reunir_zips()
     descomprimir()
 
     inv = inventario()
@@ -215,16 +296,24 @@ def main():
 
     antes = len(df)
     df, ambiguos = quitar_repetidas(df)
+    repetidas = antes - len(df)
     df = etiquetas_de_severidad(df)
     df = df.drop(columns=['origen', 'huella'])
     df.to_csv(DATA / 'inventario.csv', index=False)
 
     print('\nRESUMEN DE LA PREPARACIÓN')
     print(f'  Imágenes dañadas retiradas:        {danadas}')
-    print(f'  Repetidas o casi iguales retiradas: {antes - len(df)} '
+    print(f'  Repetidas o casi iguales retiradas: {repetidas} '
           f'(grupos con clases distintas descartados: {ambiguos})')
     print(f'  Conjunto final: {len(df)} imágenes')
-    print(pd.crosstab([df['tipo'], df['conjunto']], df['etiqueta'], margins=True, margins_name='Total'))
+    print(pd.crosstab([df['tipo'], df['conjunto']], df['etiqueta'],
+                      margins=True, margins_name='Total').to_string())
+    if (df['etiqueta'] == 'severidad_media').any() and not (df['tipo'] == 'anta').any():
+        print('\n[aviso] Severidad media / alta de los conjuntos públicos: etiquetado automático '
+              'PROVISIONAL (ver data/etiquetado_severidad_automatico.csv).')
+    if not (df['tipo'] == 'anta').any():
+        print('\n[aviso] Todavía no hay imágenes de Anta: la validación y la prueba se harán con las '
+              'imágenes de campo públicas (resultado preliminar).')
     print('\nListo: ./data/inventario.csv y ./data/preparadas/')
 
 
