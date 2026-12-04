@@ -27,7 +27,7 @@ TESIS\par
 \node[draw, rounded corners=10pt, line width=0.6pt, text width=0.86\textwidth,
       align=center, inner xsep=10pt, inner ysep=12pt]
   {\linespread{1.3}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000
-   % Colores: café = problema (\PP), verde = contexto (\CC), rojo = técnica (\TT)
+   % Colores: azul = proceso (\PP), verde = contexto (\CC), rojo = técnica (\TT)
    \PP{``CLASIFICACIÓN DE LA SEVERIDAD DE LA RANCHA (\textit{PHYTOPHTHORA INFESTANS})}
    \CC{EN PAPA}
    \TT{MEDIANTE EFFICIENTNET-B0 Y RESNET-50}
@@ -38,13 +38,18 @@ TESIS\par
 \vspace{0.5cm}
 % ---- Datos (bloque a la derecha; rótulos en negrita, nombres en letra normal) ----
 \noindent\hfill
-\begin{minipage}{0.6\textwidth}
+\begin{minipage}{0.72\textwidth}
 \linespread{1.3}\selectfont
-\textbf{PRESENTADO POR:}\par
-Br. \MakeUppercase{\tesistaUNO}\par
-Br. \MakeUppercase{\tesistaDOS}\par
+% Tesistas con su código de estudiante (modelo de portada UNSAAC)
+{\renewcommand{\arraystretch}{1.3}%
+\begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+\textbf{PRESENTADO POR:} & \textbf{CÓDIGO:} \\
+Br. \MakeUppercase{\tesistaUNO} & \codigoUNO \\
+Br. \MakeUppercase{\tesistaDOS} & \codigoDOS \\
+\end{tabular}}\par
 \vspace{0.5cm}
-\textbf{PARA OPTAR AL TÍTULO PROFESIONAL DE \MakeUppercase{\gradoTitulo}}\par
+\textbf{PARA OPTAR AL TÍTULO PROFESIONAL DE:}\par
+\MakeUppercase{\gradoTitulo}\par
 \vspace{0.5cm}
 \textbf{ASESOR:}\par
 \gradoAsesor\ \MakeUppercase{\asesor}\par

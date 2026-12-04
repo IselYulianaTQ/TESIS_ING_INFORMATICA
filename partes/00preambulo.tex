@@ -58,15 +58,30 @@
 % ===================== MACROS DEL PROYECTO ======================
 % Formato [P] proceso/acción, [T] tecnología/método, [C] contexto/aplicación.
 % Colores ESTÁNDAR indicados por el asesor para todos los estudiantes (26/10/2026):
-%   proceso/acción = café, tecnología/método = rojo, contexto/aplicación = verde.
+%   proceso/acción = azul, tecnología/método = rojo, contexto/aplicación = verde.
 % Se usan en el título (portada), el problema y el objetivo general, los problemas
 % y objetivos específicos y las hipótesis.
-\definecolor{colP}{HTML}{8B4513} % café
+\definecolor{colP}{HTML}{1F5FAD} % azul (proceso; indicación de las tesistas, 04/12/2026)
 \definecolor{colT}{HTML}{C62828} % rojo
 \definecolor{colC}{HTML}{2E7D32} % verde
 \newcommand{\PP}[1]{{\bfseries\color{colP}#1}}
 \newcommand{\TT}[1]{{\bfseries\color{colT}#1}}
 \newcommand{\CC}[1]{{\bfseries\color{colC}#1}}
+
+% Colores de las partes de la INTRODUCCIÓN, indicados por el asesor (03/12/2026):
+%   contextualización y problema general = rojo, tecnología = azul,
+%   vacío (brecha) = verde, problema específico = amarillo,
+%   propuesta y objetivo = rojo, organización de los capítulos = negro.
+% Para imprimir todo en negro (versión final), cambiar \introcolorestrue por \introcoloresfalse.
+\newif\ifintrocolores
+\introcolorestrue
+\definecolor{introRojo}{HTML}{C62828}
+\definecolor{introAzul}{HTML}{1F5FAD}
+\definecolor{introVerde}{HTML}{2E7D32}
+\definecolor{introAmarillo}{HTML}{C79100} % amarillo oscuro, legible sobre blanco
+\definecolor{introNegro}{HTML}{000000}
+% Las citas y enlaces dentro de cada parte toman el mismo color que el texto.
+\newenvironment{parteintro}[1]{\ifintrocolores\color{#1}\hypersetup{allcolors=.}\fi}{}
 
 % Caja para el problema general, el objetivo general y la hipótesis general
 \newcommand{\cajaPTC}[1]{%
@@ -150,8 +165,9 @@
   \hypertarget{sigla.#1}{}\makebox[2.8cm][l]{\textbf{#1}}#2\nobreak\dotfill\nobreak\,\tesispaginas{sigla.#1}{#3}\par}
 % En el texto: \sig{CNN} o \sig[OE1]{OE} lleva a la sigla; \gl{rancha}{la rancha} lleva al término
 % del glosario. El enlace no cambia el color del texto (en negro o en el color de \TT, \CC, \PP).
-\NewDocumentCommand{\sig}{o m}{\tesisregistrar{sigla.#2}{\hypersetup{linkcolor=.}\hyperlink{sigla.#2}{\mbox{\IfValueTF{#1}{#1}{#2}}}}}
-\NewDocumentCommand{\gl}{m m}{\tesisregistrar{glos.#1}{\hypersetup{linkcolor=.}\hyperlink{glos.#1}{#2}}}
+% \leavevmode: al inicio de una celda de tabla, el término queda en la misma línea que el resto de la fila.
+\NewDocumentCommand{\sig}{o m}{\leavevmode\tesisregistrar{sigla.#2}{\hypersetup{linkcolor=.}\hyperlink{sigla.#2}{\mbox{\IfValueTF{#1}{#1}{#2}}}}}
+\NewDocumentCommand{\gl}{m m}{\leavevmode\tesisregistrar{glos.#1}{\hypersetup{linkcolor=.}\hyperlink{glos.#1}{#2}}}
 
 % ====================== TÍTULOS DE CAPÍTULO =====================
 \usepackage{titlesec}
