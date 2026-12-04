@@ -1,7 +1,7 @@
 \chapter{Experimentación}
 \label{cap:desarrollo}
 
-En este capítulo se describe la parte experimental de la investigación, siguiendo las fases del diseño presentadas en la sección~\ref{sec:diseno}. En su estado actual contiene el análisis exploratorio de datos (\sig{EDA}, por sus siglas en inglés), que forma parte de la Fase~1 (construcción del \gl{conjunto}{conjunto de datos}), y una demostración preliminar del entrenamiento con ese conjunto. Las secciones de las fases siguientes se completarán a medida que avance el trabajo.
+En este capítulo se describe la parte experimental de la investigación, siguiendo las fases del diseño presentadas en la sección~\ref{sec:diseno}. Como todavía no se cuenta con las fotografías de Anta ni con el etiquetado del especialista, la experimentación se realizó con conjuntos públicos de imágenes. Primero se presenta el análisis exploratorio de datos (\sig{EDA}, por sus siglas en inglés), que forma parte de la Fase~1 (construcción del \gl{conjunto}{conjunto de datos}); luego, una demostración corta del entrenamiento; y, por último, el experimento preliminar de las Fases~3 y~4. Cuando se disponga de las imágenes de Anta, el mismo procedimiento se aplicará sobre ellas.
 
 % *************************************
 % **  4.1 ANÁLISIS EXPLORATORIO DE DATOS
@@ -26,7 +26,7 @@ La Tabla~\ref{tab:fuentes} resume los tres conjuntos empleados. Dos de ellos tie
 		\midrule
 		Java Central, Indonesia \parencite{shabrina2023datos} & Campo, entorno no controlado; 1,500\,$\times$\,1,500 píxeles & \texttt{Healthy}, \texttt{Phytopthora} & 201 & 347 \\
 		\midrule
-		PlantVillage \parencite{pandian2019datos} & Laboratorio, hoja sobre fondo uniforme; 256\,$\times$\,256 píxeles & \texttt{Potato\_\_\_healthy}, \texttt{Potato\_\_\_Late\_blight} & 152 & 1,000 \\
+		PlantVillage \parencite{pandian2019datos} & Laboratorio, hoja sobre fondo uniforme; 256\,$\times$\,256 píxeles & \texttt{Potato\_\_\_\allowbreak healthy}, \texttt{Potato\_\_\_\allowbreak Late\_\allowbreak blight} & 152 & 1,000 \\
 		\midrule
 		\textbf{Total} & & & \textbf{569} & \textbf{1,615} \\
 		\bottomrule
@@ -43,7 +43,7 @@ La Figura~\ref{fig:ejemplos} muestra imágenes tomadas al azar de cada clase y c
 	\nota{Elaboración propia con imágenes de \textcite{sanchez2026datos}, \textcite{shabrina2023datos} y \textcite{pandian2019datos}. Seis imágenes al azar por clase y conjunto (semilla 42).}
 \end{figure}
 
-Ninguno de los tres conjuntos indica el nivel de \gl{severidad}{severidad}: solo separan las \gl{hojasana}{hojas sanas} de las hojas con \gl{rancha}{rancha}. Por eso, en este análisis las clases son \textit{Sana} y \textit{\gl{rancha}{Rancha}}. Para el etiquetado en las tres categorías del estudio (\gl{hojasana}{hoja sana}, \gl{severidad}{severidad} media y \gl{severidad}{severidad} alta) se generó una plantilla con las imágenes de \gl{rancha}{rancha}, que se completará con el criterio agronómico descrito en la sección~\ref{sec:procedimiento}. Mientras tanto, para la experimentación preliminar, las hojas con \gl{rancha}{rancha} se dividen en \gl{severidad}{severidad} media y alta con el etiquetado automático provisional descrito en la sección de técnicas de recolección de datos: 770 imágenes en cada nivel, junto con las 496 \gl{hojasana}{hojas sanas}.
+Ninguno de los tres conjuntos indica el nivel de \gl{severidad}{severidad}: solo separan las \gl{hojasana}{hojas sanas} de las hojas con \gl{rancha}{rancha}. Por eso, en este análisis las clases son \textit{Sana} y \textit{\gl{rancha}{Rancha}}. Para el etiquetado en las tres categorías del estudio (\gl{hojasana}{hoja sana}, \gl{severidad}{severidad} media y \gl{severidad}{severidad} alta) se generó una plantilla con las imágenes de \gl{rancha}{rancha}, que se completará con el criterio agronómico descrito en la sección~\ref{sec:eval-severidad}. Mientras tanto, para la experimentación preliminar, las hojas con \gl{rancha}{rancha} se dividen en \gl{severidad}{severidad} media y alta con el etiquetado automático provisional descrito en la sección de técnicas de recolección de datos: 770 imágenes en cada nivel, junto con las 496 \gl{hojasana}{hojas sanas}.
 
 \subsection{Variables medidas en cada imagen}
 De cada imagen se midieron las variables de la Tabla~\ref{tab:vars-eda}. Las de tamaño se tomaron del archivo original; las de color y textura se calcularon sobre una copia reducida a 512 píxeles en su lado mayor, para que el cálculo fuera rápido y comparable entre conjuntos. Además, se obtuvieron dos huellas para detectar repeticiones: el resumen \sig{MD5} (algoritmo de resumen de mensajes 5, por sus siglas en inglés) del archivo, que identifica copias exactas, y una huella perceptual (dHash) de 64 bits, que identifica la misma foto aunque tenga otro tamaño o compresión.
@@ -203,10 +203,132 @@ La validación y la prueba se hicieron con las imágenes de campo de Cajamarca y
 	\nota{Elaboración propia. Un pliegue, cinco épocas, con \gl{aumento}{aumento de datos} y etiquetado automático provisional de la \gl{severidad}{severidad}. Conjunto de prueba: 34 \gl{hojasana}{hojas sanas}, 27 de \gl{severidad}{severidad} media y 27 de \gl{severidad}{severidad} alta.}
 \end{table}
 
-Ambas arquitecturas reconocen casi sin errores las \gl{hojasana}{hojas sanas}; la mayor dificultad está en separar la \gl{severidad}{severidad} media de la alta, que se confunden entre sí, pero casi nunca con una \gl{hojasana}{hoja sana}. Esto concuerda con lo anticipado por el análisis exploratorio sobre las lesiones pequeñas. Estos valores no permiten todavía contrastar las hipótesis: provienen de un solo pliegue, de pocas épocas y de un etiquetado provisional. El cuaderno de la demostración se describe en el Anexo~\ref{anx:eda}.
+Ambas arquitecturas reconocen casi sin errores las \gl{hojasana}{hojas sanas}; la mayor dificultad está en separar la \gl{severidad}{severidad} media de la alta, que se confunden entre sí, pero casi nunca con una \gl{hojasana}{hoja sana}. Esto concuerda con lo anticipado por el análisis exploratorio sobre las lesiones pequeñas. Estos valores no permiten contrastar las hipótesis, porque provienen de un solo pliegue y de pocas épocas; el contraste se hace con el experimento completo de la sección~\ref{sec:experimento}. El cuaderno de la demostración se describe en el Anexo~\ref{anx:eda}.
 
 % *************************************
-% **  FASES SIGUIENTES (pendientes)
+% **  4.3 ENTRENAMIENTO Y EVALUACIÓN COMPARATIVA
 % *************************************
-\section{Entrenamiento y evaluación comparativa}
-Pendiente: experimento completo (cinco pliegues, con y sin \gl{aumento}{aumento de datos}) con las fotografías de Anta etiquetadas por el especialista, y contraste de las hipótesis.
+% Fuente de todos los valores: codigo/02_entrenamiento_COMPLETO.ipynb (ejecutado en Colab el 03/12/2026).
+\section{Entrenamiento y evaluación comparativa preliminar}\label{sec:experimento}
+Para comprobar el procedimiento completo de las Fases~3 y~4 antes de contar con las imágenes de Anta, se ejecutó el experimento tal como se planteó en la sección~\ref{sec:procedimiento}, con el mismo conjunto de 2,036 imágenes y el mismo etiquetado automático provisional de la demostración. Por ello, sus resultados son preliminares: muestran que el diseño, los programas y las pruebas estadísticas funcionan de principio a fin, y deberán confirmarse con las imágenes de campo de Anta.
+
+\subsection{Condiciones del experimento}
+Las 884 imágenes de campo de Cajamarca y de Java Central se dividieron de forma estratificada por clase. Las 88 que forman el conjunto de prueba (el 10~\%: 34 \gl{hojasana}{hojas sanas}, 27 de \gl{severidad}{severidad} media y 27 de \gl{severidad}{severidad} alta) quedaron aisladas, y las 796 restantes se repartieron en los cinco pliegues de la \gl{validacion}{validación cruzada}, de 158 a 160 imágenes cada uno. Las 1,152 imágenes de PlantVillage se sumaron siempre al entrenamiento. Así, en cada pliegue los modelos se entrenaron con 1,788 a 1,790 imágenes y se validaron con unas 160.
+
+Cada arquitectura se entrenó con y sin \gl{aumento}{aumento de datos} en los cinco pliegues, lo que suma 20 entrenamientos, todos con las mismas variables de control (Tabla~\ref{tab:variables}). Primero se entrenó solo la nueva capa de clasificación, durante un máximo de 8 épocas y con una tasa de aprendizaje de 0.001; después se hizo el \gl{ajustefino}{ajuste fino} de las últimas capas, durante un máximo de 20 épocas y con una tasa de 0.0001. Se usaron el optimizador Adam, la \gl{entropia}{entropía cruzada} ponderada por clase, lotes de 16 imágenes y una semilla fija (42), y el entrenamiento se detenía si la pérdida de validación no mejoraba durante cuatro épocas seguidas. Los 20 entrenamientos se ejecutaron en una \sig{GPU} Tesla T4 de Google Colab, con el límite de 4~GB de memoria, y tardaron 69 minutos en total.
+
+\subsection{Desempeño de los modelos}
+La Tabla~\ref{tab:sim-desempeno} resume el desempeño de las cuatro configuraciones. En la validación, el mejor resultado fue el de \sig{ResNet}-50 con \gl{aumento}{aumento de datos}, con una \gl{exactitud}{exactitud} media de 0.873 y una \gl{f1}{puntuación F1} macro de 0.862; además, fue la configuración más estable entre pliegues, con una desviación estándar de 0.013 en la \gl{exactitud}{exactitud}. En el conjunto de prueba, la \gl{exactitud}{exactitud} de las cuatro configuraciones quedó entre 0.820 y 0.850, y \sig{ResNet}-50 superó a EfficientNet-B0 tanto con \gl{aumento}{aumento de datos} como sin él.
+
+\begin{table}[tbp]
+	\caption{Desempeño de las Cuatro Configuraciones del Experimento}
+	\label{tab:sim-desempeno}
+	\renewcommand{\arraystretch}{1.25}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.5cm}rrrrrr@{}}
+		\toprule
+		 & & \multicolumn{2}{c}{Validación} & \multicolumn{4}{c}{Prueba} \\
+		\cmidrule(lr){3-4}\cmidrule(l){5-8}
+		\multicolumn{1}{c}{Arquitectura} & \multicolumn{1}{c}{Aumento} & \multicolumn{1}{c}{Exact.} & \multicolumn{1}{c}{F1} & \multicolumn{1}{c}{Exact.} & \multicolumn{1}{c}{Prec.} & \multicolumn{1}{c}{Exh.} & \multicolumn{1}{c}{F1} \\
+		\midrule
+		EfficientNet-B0 & Sin & 0.852 & 0.839 & 0.820 & 0.811 & 0.805 & 0.801 \\
+		EfficientNet-B0 & Con & 0.848 & 0.834 & 0.830 & 0.820 & 0.815 & 0.812 \\
+		\sig{ResNet}-50 & Sin & 0.844 & 0.830 & 0.850 & 0.849 & 0.838 & 0.835 \\
+		\sig{ResNet}-50 & Con & 0.873 & 0.862 & 0.843 & 0.836 & 0.832 & 0.829 \\
+		\bottomrule
+	\end{tabularx}
+	\nota{Elaboración propia. Media de los cinco pliegues. Exact. = \gl{exactitud}{exactitud}; Prec. = \gl{precision}{precisión}; Exh. = \gl{exhaustividad}{exhaustividad}; F1 = \gl{f1}{puntuación F1} macro. En la prueba, los cinco modelos de cada configuración se evaluaron sobre las mismas 88 imágenes. Las desviaciones estándar entre pliegues van de 0.013 a 0.044.}
+\end{table}
+
+La Tabla~\ref{tab:sim-clase} muestra la \gl{f1}{puntuación F1} de cada clase en los modelos con \gl{aumento}{aumento de datos}, que son los que se usan para contrastar la hipótesis general. Las \gl{hojasana}{hojas sanas} se reconocen casi sin errores, con valores de 0.962 o más. La clase más difícil es la de \gl{severidad}{severidad} media, cuya \gl{f1}{puntuación F1} en la prueba fue de 0.691 con EfficientNet-B0 y de 0.716 con \sig{ResNet}-50.
+
+\begin{table}[tbp]
+	\caption{Puntuación F1 por Clase de los Modelos con Aumento de Datos}
+	\label{tab:sim-clase}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+		\toprule
+		 & \multicolumn{3}{c}{Validación} & \multicolumn{3}{c}{Prueba} \\
+		\cmidrule(lr){2-4}\cmidrule(l){5-7}
+		\multicolumn{1}{c}{Arquitectura} & \multicolumn{1}{c}{Sana} & \multicolumn{1}{c}{Media} & \multicolumn{1}{c}{Alta} & \multicolumn{1}{c}{Sana} & \multicolumn{1}{c}{Media} & \multicolumn{1}{c}{Alta} \\
+		\midrule
+		EfficientNet-B0 & 0.975 & 0.759 & 0.769 & 0.980 & 0.691 & 0.765 \\
+		\sig{ResNet}-50 & 0.982 & 0.794 & 0.809 & 0.962 & 0.716 & 0.807 \\
+		\bottomrule
+	\end{tabularx}
+	\nota{Elaboración propia. Media de los cinco pliegues. Sana = \gl{hojasana}{hoja sana}; Media y Alta = \gl{severidad}{severidad} media y alta.}
+\end{table}
+
+La Tabla~\ref{tab:sim-confusion} presenta las \gl{matriz}{matrices de confusión} de esos modelos en el conjunto de prueba, sumadas en los cinco pliegues. La mayoría de los errores se producen entre la \gl{severidad}{severidad} media y la alta: de las 135 predicciones sobre hojas de \gl{severidad}{severidad} media, EfficientNet-B0 asignó 44 a la \gl{severidad}{severidad} alta, y \sig{ResNet}-50, 38. En cambio, ninguna hoja de \gl{severidad}{severidad} alta se clasificó como sana, y solo 7 y 9 hojas de \gl{severidad}{severidad} media, respectivamente, se confundieron con hojas sanas.
+
+\begin{table}[tbp]
+	\caption{Matrices de Confusión de los Modelos con Aumento de Datos en el Conjunto de Prueba}
+	\label{tab:sim-confusion}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+		\toprule
+		 & \multicolumn{3}{c}{EfficientNet-B0} & \multicolumn{3}{c}{\sig{ResNet}-50} \\
+		\cmidrule(lr){2-4}\cmidrule(l){5-7}
+		\multicolumn{1}{c}{Clase real} & \multicolumn{1}{c}{Sana} & \multicolumn{1}{c}{Media} & \multicolumn{1}{c}{Alta} & \multicolumn{1}{c}{Sana} & \multicolumn{1}{c}{Media} & \multicolumn{1}{c}{Alta} \\
+		\midrule
+		\gl{hojasana}{Hoja sana} & \textbf{170} & 0 & 0 & \textbf{166} & 4 & 0 \\
+		\gl{severidad}{Severidad} media & 7 & \textbf{84} & 44 & 9 & \textbf{88} & 38 \\
+		\gl{severidad}{Severidad} alta & 0 & 24 & \textbf{111} & 0 & 18 & \textbf{117} \\
+		\bottomrule
+	\end{tabularx}
+	\nota{Elaboración propia. Las columnas indican la clase predicha. Suma de los cinco pliegues sobre las 88 imágenes de prueba (440 predicciones por arquitectura); en negrita, las clasificaciones correctas.}
+\end{table}
+
+\subsection{Contraste de las hipótesis}
+Las hipótesis específicas 2 y 3 se contrastaron, como se planteó en la sección~\ref{sec:hipotesis}, con la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro de validación de los cinco pliegues. En todas las comparaciones, la prueba de Shapiro-Wilk no rechazó la normalidad de las diferencias ($p \geq 0.39$), por lo que se aplicó la prueba $t$ de Student pareada. La Tabla~\ref{tab:sim-pruebas} muestra los resultados: ninguna diferencia fue significativa con $\alpha = 0.05$.
+
+\begin{table}[tbp]
+	\caption{Pruebas \textit{t} Pareadas sobre los Cinco Pliegues de Validación}
+	\label{tab:sim-pruebas}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.0cm}rrrl@{}}
+		\toprule
+		\multicolumn{1}{c}{Comparación} & \multicolumn{1}{c}{Métrica} & \multicolumn{1}{c}{Diferencia} & \multicolumn{1}{c}{$t$} & \multicolumn{1}{c}{$p$} & \multicolumn{1}{c}{Decisión} \\
+		\midrule
+		\multicolumn{6}{@{}l}{\textit{Hipótesis específica 2: con frente a sin \gl{aumento}{aumento de datos}}} \\
+		EfficientNet-B0 & Exactitud & $-0.004$ & $-0.46$ & 0.670 & No significativa \\
+		EfficientNet-B0 & F1 macro & $-0.005$ & $-0.51$ & 0.639 & No significativa \\
+		\sig{ResNet}-50 & Exactitud & $0.029$ & $1.84$ & 0.140 & No significativa \\
+		\sig{ResNet}-50 & F1 macro & $0.032$ & $1.81$ & 0.145 & No significativa \\
+		\midrule
+		\multicolumn{6}{@{}l}{\textit{Hipótesis específica 3: EfficientNet-B0 frente a \sig{ResNet}-50, con \gl{aumento}{aumento de datos}}} \\
+		EfficientNet-B0 $-$ \sig{ResNet}-50 & Exactitud & $-0.025$ & $-2.70$ & 0.054 & No se rechaza $H_0$ \\
+		EfficientNet-B0 $-$ \sig{ResNet}-50 & F1 macro & $-0.028$ & $-2.63$ & 0.058 & No se rechaza $H_0$ \\
+		\bottomrule
+	\end{tabularx}
+	\nota{Elaboración propia. La diferencia es la media de los cinco pliegues; en la hipótesis específica 2 se calcula como \enquote{con aumento} menos \enquote{sin aumento}. Prueba $t$ de Student pareada con cuatro grados de libertad.}
+\end{table}
+
+La Tabla~\ref{tab:sim-hipotesis} reúne la decisión sobre cada hipótesis.
+
+\begin{table}[tbp]
+	\caption{Decisión sobre las Hipótesis}
+	\label{tab:sim-hipotesis}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\multicolumn{1}{c}{Hipótesis} & \multicolumn{1}{c}{Decisión} & \multicolumn{1}{c}{Evidencia} \\
+		\midrule
+		General & No se confirma & \sig{ResNet}-50 con \gl{aumento}{aumento de datos} supera el 85~\% en la validación (0.873 y 0.862), pero no en la prueba (0.843 y 0.829). EfficientNet-B0 no lo supera en ninguno de los dos casos. \\
+		\midrule
+		Específica 1 & Se cumple en parte & Las \gl{hojasana}{hojas sanas} y con \gl{rancha}{rancha} difieren de forma significativa, sobre todo en el verdor ($r = -0.53$; Tabla~\ref{tab:mannwhitney}). Las diferencias entre la \gl{severidad}{severidad} media y la alta no se caracterizaron, porque su etiquetado es provisional. \\
+		\midrule
+		Específica 2 & No se confirma & El \gl{aumento}{aumento de datos} no mejoró de forma significativa a ninguna de las dos arquitecturas ($p \geq 0.14$). \\
+		\midrule
+		Específica 3 & No se rechaza $H_0$ & En la validación, \sig{ResNet}-50 obtuvo entre 2.5 y 2.8 puntos porcentuales más que EfficientNet-B0, pero la diferencia no fue significativa ($p = 0.054$ y $p = 0.058$). \\
+		\bottomrule
+	\end{tabularx}
+	\nota{Elaboración propia. En la hipótesis general, el umbral del 85~\% se aplicó a los modelos con \gl{aumento}{aumento de datos}, sobre la media de los cinco pliegues de la \gl{exactitud}{exactitud} y de la \gl{f1}{puntuación F1} macro, tanto en la validación como en la prueba (sección~\ref{sec:hipotesis}).}
+\end{table}
+
+\subsection{Discusión preliminar}
+En el experimento, los modelos alcanzaron en la prueba una \gl{exactitud}{exactitud} de 82~\% a 85~\%. Este valor se ubica entre los de los antecedentes nacionales con imágenes de campo, que van desde 73.5~\% \citep{cairampoma2026} hasta 93~\% \citep{sanchez2026}. Sin embargo, la comparación debe tomarse con cuidado, porque esos estudios detectan la presencia de la \gl{rancha}{rancha}, mientras que aquí se distinguen tres niveles de \gl{severidad}{severidad}.
+
+Los errores se concentran en la frontera entre la \gl{severidad}{severidad} media y la alta, como se anticipó en el análisis exploratorio (sección~\ref{sec:eda}). En parte, esto se explica por el etiquetado provisional: las dos clases se separaron por la mediana del porcentaje de lesión estimado por color, y no con un criterio agronómico, de modo que las hojas cercanas a esa frontera se parecen mucho entre sí. Por ello, se espera que la confusión disminuya cuando las imágenes se etiqueten con el apoyo del especialista y con los rangos de área infectada de la sección~\ref{sec:eval-severidad}.
+
+En cuanto a las hipótesis específicas, el \gl{aumento}{aumento de datos} no produjo una mejora significativa, y la ventaja de \sig{ResNet}-50 sobre EfficientNet-B0 quedó cerca del nivel de significancia ($p = 0.054$). Con solo cinco pliegues, la prueba $t$ pareada tiene poca capacidad para detectar diferencias pequeñas, de modo que estos resultados deberán confirmarse con las imágenes de Anta. En conjunto, el experimento muestra que el procedimiento funciona de principio a fin y genera todas las métricas y pruebas que se necesitan para contrastar las hipótesis.
