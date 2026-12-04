@@ -25,7 +25,7 @@ El procedimiento de la sección~\ref{sec:procedimiento} se implementó en dos pr
 \end{center}
 
 \begin{itemize}
-	\item \texttt{1\_setup\_data.py}: descarga desde Google Drive los conjuntos de datos comprimidos, los descomprime, elimina las imágenes dañadas y repetidas con el mismo criterio del Capítulo~IV, asigna a cada imagen su categoría (hoja sana, \gl{severidad}{severidad} media o alta, con el etiquetado automático provisional mientras no se cuente con el del especialista) y genera el inventario de imágenes.
+	\item \texttt{1\_setup\_data.py}: descarga desde Google Drive los conjuntos de datos comprimidos, los descomprime, elimina las imágenes dañadas y repetidas con el mismo criterio del Capítulo~IV, asigna a cada imagen su categoría (hoja sana, \gl{severidad}{severidad} media o alta, con el etiquetado automático mientras no se cuente con el del especialista) y genera el inventario de imágenes.
 	\item \texttt{2\_train.py}: entrena EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{transferencia de aprendizaje}, con y sin \gl{aumento}{aumento de datos}, en los cinco pliegues de la \gl{validacion}{validación cruzada}; calcula las métricas y las \gl{matriz}{matrices de confusión}, y contrasta las hipótesis.
 \end{itemize}
 
