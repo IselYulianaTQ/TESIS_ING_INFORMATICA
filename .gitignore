@@ -1,4 +1,5 @@
-# Archivos temporales de LaTeX
+# ===================== LaTeX =====================
+# Archivos temporales de la compilación
 *.aux
 *.bbl
 *.bcf
@@ -14,33 +15,31 @@
 *.synctex.gz
 *.toc
 *.xdv
-
-# PDF generado
+# PDF generado (se crea al compilar)
 main.pdf
 
+# ===================== Datos =====================
+# Imágenes de los conjuntos de datos (varios GB; se descargan de Mendeley Data)
+datos/
 # Datos sensibles (no subir nunca)
 datos_privados/
-
-# Imágenes de los datasets (varios GB; se descargan de Mendeley/Zenodo, no se suben)
-datos/
 *.env
-
-# Archivos de Windows
-Thumbs.db
-desktop.ini
-# Archivos comprimidos (no subir)
+# Archivos comprimidos (respaldos y descargas)
 *.zip
 
-# Diapositivas del asesor: material de clase de consulta local (no subir)
+# ===================== Material del asesor (consulta local) =====================
+# Diapositivas de clase
 indicaciones/
-
-# PDF con las observaciones del asesor (consulta local, no subir)
+# PDF con las observaciones del asesor
 observaciones/
 
-# Archivos temporales de Office (se crean mientras el archivo esta abierto)
+# ===================== Sistema y editor =====================
+# Windows
+Thumbs.db
+desktop.ini
+# Archivos temporales de Office (se crean mientras el archivo está abierto)
 ~$*
-
-# Configuracion local del editor y de Claude (no subir)
+# Configuración local del editor y de Claude
 .vscode/
 .claude/
 *-SAVE-ERROR
