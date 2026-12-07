@@ -280,7 +280,7 @@ La Tabla~\ref{tab:sim-confusion} presenta las \gl{matriz}{matrices de confusión
 \end{table}
 
 \subsection{Contraste de las hipótesis}
-Las hipótesis específicas 2 y 3 se contrastaron, como se planteó en la sección~\ref{sec:hipotesis}, con la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro de validación de los cinco pliegues. En todas las comparaciones, la prueba de Shapiro-Wilk no rechazó la normalidad de las diferencias ($p \geq 0.39$), por lo que se aplicó la prueba $t$ de Student pareada. La Tabla~\ref{tab:sim-pruebas} muestra los resultados: ninguna diferencia fue significativa con $\alpha = 0.05$.
+Las hipótesis específicas 2 y 3 se contrastaron, como se planteó en la sección~\ref{sec:hipotesis}, con la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro de validación de los cinco pliegues. En todas las comparaciones, la prueba de Shapiro-Wilk no rechazó la normalidad de las diferencias ($p \geq 0.39$), por lo que se aplicó la prueba $t$ de Student pareada. La Tabla~\ref{tab:sim-pruebas} muestra los resultados: ninguna diferencia fue significativa con $\alpha = 0.05$. En este experimento, el programa registró por pliegue solo la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro de validación, por lo que la prueba de la hipótesis específica~3 no incluye todavía la \gl{precision}{precisión} ni la \gl{exhaustividad}{exhaustividad}; sus valores medios en la prueba se presentan en la Tabla~\ref{tab:sim-desempeno}.
 
 \begin{table}[tbp]
 	\caption{Pruebas \textit{t} Pareadas sobre los Cinco Pliegues de Validación}
@@ -297,8 +297,8 @@ Las hipótesis específicas 2 y 3 se contrastaron, como se planteó en la secci�
 		\sig{ResNet}-50 & F1 macro & $0.032$ & $1.81$ & 0.145 & No significativa \\
 		\midrule
 		\multicolumn{6}{@{}l}{\textit{Hipótesis específica 3: EfficientNet-B0 frente a \sig{ResNet}-50, con \gl{aumento}{aumento de datos}}} \\
-		EfficientNet-B0 $-$ \sig{ResNet}-50 & Exactitud & $-0.025$ & $-2.70$ & 0.054 & No se rechaza $H_0$ \\
-		EfficientNet-B0 $-$ \sig{ResNet}-50 & F1 macro & $-0.028$ & $-2.63$ & 0.058 & No se rechaza $H_0$ \\
+		EfficientNet-B0 $-$ \sig{ResNet}-50 & Exactitud & $-0.025$ & $-2.70$ & 0.054 & No se rechaza $H_{03}$ \\
+		EfficientNet-B0 $-$ \sig{ResNet}-50 & F1 macro & $-0.028$ & $-2.63$ & 0.058 & No se rechaza $H_{03}$ \\
 		\bottomrule
 	\end{tabularx}
 	\nota{Elaboración propia. La diferencia es la media de los cinco pliegues; en la hipótesis específica 2 se calcula como \enquote{con aumento} menos \enquote{sin aumento}. Prueba $t$ de Student pareada con cuatro grados de libertad.}
@@ -314,16 +314,16 @@ La Tabla~\ref{tab:sim-hipotesis} reúne la decisión sobre cada hipótesis.
 		\toprule
 		\multicolumn{1}{c}{Hipótesis} & \multicolumn{1}{c}{Decisión} & \multicolumn{1}{c}{Evidencia} \\
 		\midrule
-		General & No se confirma & \sig{ResNet}-50 con \gl{aumento}{aumento de datos} supera el 85~\% en la validación (0.873 y 0.862), pero no en la prueba (0.843 y 0.829). EfficientNet-B0 no lo supera en ninguno de los dos casos. \\
+		General & No se rechaza $H_0$ & Ninguna arquitectura supera el 85~\% a la vez en la validación y en la prueba: \sig{ResNet}-50 con \gl{aumento}{aumento de datos} lo supera en la validación (0.873 y 0.862), pero no en la prueba (0.843 y 0.829), y EfficientNet-B0 no lo supera en ninguno de los dos casos. Además, la diferencia entre ambos modelos no fue significativa (hipótesis específica~3). \\
 		\midrule
-		Específica 1 & Se cumple en parte & Las \gl{hojasana}{hojas sanas} y con \gl{rancha}{rancha} difieren de forma significativa, sobre todo en el verdor ($r = -0.53$; Tabla~\ref{tab:mannwhitney}). Las diferencias entre la \gl{severidad}{severidad} media y la alta no se caracterizaron, porque su etiquetado es automático. \\
+		Específica 1 & Se cumple en parte & Las \gl{hojasana}{hojas sanas} y con \gl{rancha}{rancha} presentan patrones visuales diferenciables, sobre todo en el verdor ($r = -0.53$; Tabla~\ref{tab:mannwhitney}), y se estructuró un \gl{conjunto}{conjunto de datos} sin repeticiones de 2,036 imágenes. Las diferencias entre la \gl{severidad}{severidad} media y la alta no se caracterizaron, porque su etiquetado es automático. \\
 		\midrule
-		Específica 2 & No se confirma & El \gl{aumento}{aumento de datos} no mejoró de forma significativa a ninguna de las dos arquitecturas ($p \geq 0.14$). \\
+		Específica 2 & No se rechaza $H_{02}$ & El \gl{aumento}{aumento de datos} no mejoró de forma significativa a ninguna de las dos arquitecturas ($p \geq 0.14$). \\
 		\midrule
-		Específica 3 & No se rechaza $H_0$ & En la validación, \sig{ResNet}-50 obtuvo entre 2.5 y 2.8 puntos porcentuales más que EfficientNet-B0, pero la diferencia no fue significativa ($p = 0.054$ y $p = 0.058$). \\
+		Específica 3 & No se rechaza $H_{03}$ & En la validación, \sig{ResNet}-50 obtuvo entre 2.5 y 2.8 puntos porcentuales más que EfficientNet-B0 en la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro, pero la diferencia no fue significativa ($p = 0.054$ y $p = 0.058$). \\
 		\bottomrule
 	\end{tabularx}
-	\nota{Elaboración propia. En la hipótesis general, el umbral del 85~\% se aplicó a los modelos con \gl{aumento}{aumento de datos}, sobre la media de los cinco pliegues de la \gl{exactitud}{exactitud} y de la \gl{f1}{puntuación F1} macro, tanto en la validación como en la prueba (sección~\ref{sec:hipotesis}).}
+	\nota{Elaboración propia. En la hipótesis general, el umbral del 85~\% se aplicó a los modelos con \gl{aumento}{aumento de datos}, sobre la media de los cinco pliegues de la \gl{exactitud}{exactitud} y de la \gl{f1}{puntuación F1} macro, tanto en la validación como en la prueba; la diferencia entre modelos corresponde a la hipótesis específica~3 (sección~\ref{sec:hipotesis}).}
 \end{table}
 
 \subsection{Discusión preliminar}

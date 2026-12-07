@@ -1,10 +1,16 @@
 \chapter*{Conclusiones}
 \addcontentsline{toc}{chapter}{Conclusiones}
-% Una conclusión por cada objetivo específico, en el mismo orden
+% Una conclusión por objetivo (general y específicos), en el mismo orden (observación del docente, 06/12/2026).
+% Se basan en los resultados preliminares del Capítulo IV, obtenidos con conjuntos públicos de imágenes de campo.
+
+Las siguientes conclusiones se basan en el experimento preliminar del Capítulo~IV, realizado con conjuntos públicos de imágenes de campo y con un etiquetado automático de la \gl{severidad}{severidad}; por ello, deberán confirmarse con las imágenes de Anta.
 
 \begin{enumerate}
-	\item Conclusión respecto al objetivo general.
-	\item Conclusión respecto al objetivo específico 1.
-	\item Conclusión respecto al objetivo específico 2.
-	\item Conclusión respecto al objetivo específico 3.
+	\item \textbf{Respecto al objetivo general.} Ambas arquitecturas lograron clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} en tres niveles con un desempeño moderado: en el conjunto de prueba, la \gl{exactitud}{exactitud} media estuvo entre 82~\% y 85~\% y la \gl{f1}{puntuación F1} macro, entre 80~\% y 84~\%. Ninguna superó el 85~\% a la vez en la validación y en la prueba, y la diferencia entre ellas no fue significativa, por lo que no se rechazó la hipótesis nula general.
+
+	\item \textbf{Respecto al objetivo específico 1.} El análisis exploratorio mostró que las \gl{hojasana}{hojas sanas} y las afectadas por la \gl{rancha}{rancha} se diferencian sobre todo por el verdor, con un efecto grande ($r = -0.53$), y en menor medida por la saturación y el canal verde. También mostró que las condiciones de captura cambian mucho entre conjuntos, que había 148 imágenes repetidas, incluso entre conjuntos distintos, y que las clases están desbalanceadas (3.10 imágenes con \gl{rancha}{rancha} por cada imagen sana). Tras eliminar las repeticiones, se obtuvo un \gl{conjunto}{conjunto de datos} de 2,036 imágenes; la diferencia entre la \gl{severidad}{severidad} media y la alta queda pendiente del etiquetado del especialista.
+
+	\item \textbf{Respecto al objetivo específico 2.} Se diseñaron e implementaron los modelos EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{transferencia de aprendizaje} en dos etapas y \gl{ajustefino}{ajuste fino} de las últimas capas, y se entrenaron con y sin \gl{aumento}{aumento de datos} en cinco pliegues. El \gl{aumento}{aumento de datos} no mejoró de forma significativa a ninguna de las dos arquitecturas ($p \geq 0.14$), por lo que no se rechazó la hipótesis nula de la hipótesis específica~2.
+
+	\item \textbf{Respecto al objetivo específico 3.} \sig{ResNet}-50 obtuvo, en la validación, entre 2.5 y 2.8 puntos porcentuales más que EfficientNet-B0 en la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro, pero la diferencia no fue significativa ($p = 0.054$ y $p = 0.058$), por lo que no se rechazó la hipótesis nula de la hipótesis específica~3. En ambas arquitecturas, las \gl{hojasana}{hojas sanas} se reconocieron casi sin errores (\gl{f1}{puntuación F1} de 0.962 o más), y la mayoría de los errores se produjo entre la \gl{severidad}{severidad} media y la alta.
 \end{enumerate}

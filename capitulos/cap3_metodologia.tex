@@ -26,37 +26,43 @@ En este capítulo se describe la ruta metodológica que se seguirá para respond
 % **  3.1 HIPÓTESIS
 % *************************************
 \section{Hipótesis}\label{sec:hipotesis}
-Como el diseño del estudio es experimental, es decir, se manipula la variable independiente y se analiza su efecto sobre las dependientes (sección~\ref{sec:diseno}), la investigación plantea hipótesis que pueden contrastarse. La hipótesis general responde de manera directa a la pregunta de investigación y establece el resultado que se espera alcanzar.
+% Redacción del docente (observación del 06/12/2026): hipótesis alterna y nula para cada hipótesis.
+% En la hipótesis alterna, las tres piezas en color: proceso (azul), tecnología (rojo) y contexto (verde).
+Dado el diseño experimental comparativo de la investigación (sección~\ref{sec:diseno}), se formulan la hipótesis general y las hipótesis específicas en correspondencia directa con los problemas y objetivos del Capítulo~I.
 
 \subsection{Hipótesis general}
 \cajaPTC{%
-% Mismos componentes del título (Test del espejo), con colores estándar del asesor.
-\PP{La clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{en papa} \TT{mediante EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo, Anta - Cusco} alcanza, con al menos una de las dos arquitecturas, una \gl{exactitud}{exactitud} y una \gl{f1}{puntuación F1} macro superiores al 85~\%.}
+\textbf{Hipótesis alterna ($H_a$):} \PP{La clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{en papa} \TT{mediante EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo de Anta, Cusco} \PP{alcanza, con al menos una de las dos arquitecturas, una \gl{exactitud}{exactitud} y una \gl{f1}{puntuación F1} macro superiores al 85~\%, existiendo diferencias significativas en el desempeño entre ambos modelos}.\par\medskip
+\textbf{Hipótesis nula ($H_0$):} Ninguna de las dos arquitecturas (EfficientNet-B0 ni \sig{ResNet}-50) alcanza simultáneamente una \gl{exactitud}{exactitud} y una \gl{f1}{puntuación F1} macro superiores al 85~\% en imágenes de campo de Anta, Cusco, ni existen diferencias significativas entre ambas.}
 
-La hipótesis general se contrastará con el criterio de éxito del estudio: una \gl{exactitud}{exactitud} y una \gl{f1}{puntuación F1} macro superiores al 85~\%. Basta con que una de las dos arquitecturas lo cumpla, porque el estudio busca seleccionar el modelo de mejor desempeño; la diferencia entre ambas se contrasta aparte, con las hipótesis estadísticas. El criterio se aplica al modelo propuesto en el segundo objetivo específico, es decir, entrenado con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}, y a la media de los cinco pliegues, tanto en la validación como en el conjunto de prueba. Este umbral se fijó tomando como referencia los antecedentes que trabajaron con imágenes de campo, cuyas \gl{exactitud}{exactitudes} van desde 73.5~\% \citep{cairampoma2026} hasta 93~\% \citep{sanchez2026}; en este último estudio la \gl{f1}{puntuación F1} también llegó a 93~\%. Se exige que ambas métricas superen el umbral porque, con clases desbalanceadas, la \gl{exactitud}{exactitud} por sí sola puede ser engañosa, mientras que la \gl{f1}{puntuación F1} macro (ecuación~\ref{eq:f1macro}) da el mismo peso a cada nivel de \gl{severidad}{severidad}.
+La hipótesis general reúne dos condiciones. La primera es el criterio de éxito del estudio: una \gl{exactitud}{exactitud} y una \gl{f1}{puntuación F1} macro superiores al 85~\%, alcanzadas por al menos una de las dos arquitecturas. Este criterio se aplica al modelo propuesto en el segundo objetivo específico, es decir, entrenado con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}, y a la media de los cinco pliegues, tanto en la validación como en el conjunto de prueba. El umbral se fijó tomando como referencia los antecedentes que trabajaron con imágenes de campo, cuyas \gl{exactitud}{exactitudes} van desde 73.5~\% \citep{cairampoma2026} hasta 93~\% \citep{sanchez2026}; en este último estudio la \gl{f1}{puntuación F1} también llegó a 93~\%. Se exige que ambas métricas superen el umbral porque, con clases desbalanceadas, la \gl{exactitud}{exactitud} por sí sola puede ser engañosa, mientras que la \gl{f1}{puntuación F1} macro (ecuación~\ref{eq:f1macro}) da el mismo peso a cada nivel de \gl{severidad}{severidad}. La segunda condición, la diferencia significativa entre ambos modelos, se contrasta con la prueba estadística de la hipótesis específica~3.
 
 \subsection{Hipótesis específicas}
-Cada hipótesis específica responde a uno de los problemas específicos planteados en el Capítulo~I.
-% Una hipótesis por problema específico (correspondencia 1 a 1), con sus tres piezas en color.
-\begin{enumerate}
-	\item Las \PP{hojas de papa sanas y afectadas por la \gl{rancha}{rancha} presentan características visuales diferenciables según su nivel de \gl{severidad}{severidad} (coloración, extensión y distribución de las lesiones)} \TT{en las imágenes digitales tomadas con un dispositivo móvil} \CC{en las parcelas de Anta, Cusco}.
-	\item El \PP{modelo de clasificación de \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{basado en redes neuronales convolucionales (EfficientNet-B0 y \sig{ResNet}-50) con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}} \CC{para hojas de papa de Anta, Cusco} clasifica la \gl{severidad}{severidad} con mayor \gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro que el mismo modelo entrenado sin \gl{aumento}{aumento de datos}.
-	\item \PP{El desempeño en la clasificación de \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{de EfficientNet-B0 difiere significativamente del de \sig{ResNet}-50, según \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} por clase,} \CC{en hojas de papa de Anta, Cusco}.
-\end{enumerate}
-
-\subsection{Hipótesis estadísticas}
-Para comparar las dos arquitecturas se plantean las siguientes hipótesis estadísticas:
-
+\paragraph{HE1 (Caracterización, proposición descriptivo-diagnóstica).}
 \begin{description}
-	\item[Hipótesis nula ($H_0$).] El desempeño de clasificación, medido por la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro-promediada, \textbf{no difiere} de forma estadísticamente significativa entre EfficientNet-B0 y \sig{ResNet}-50 en la clasificación del nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} en hojas de papa de Anta, Cusco.
-	\item[Hipótesis alternativa ($H_1$).] El desempeño de clasificación, medido por la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro-promediada, \textbf{difiere} de forma estadísticamente significativa entre EfficientNet-B0 y \sig{ResNet}-50 en esa misma tarea y contexto.
+	\item[Hipótesis alterna ($H_{a1}$):] La caracterización de \TT{las imágenes digitales} adquiridas \CC{en las parcelas de Anta, Cusco} permite identificar \PP{patrones visuales diferenciables según el nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} (coloración, extensión y distribución de las lesiones)} y estructurar un \gl{conjunto}{conjunto de datos} etiquetado consistente para el entrenamiento supervisado.
+	\item[Hipótesis nula ($H_{01}$):] La caracterización de las imágenes digitales adquiridas en campo no permite diferenciar patrones visuales consistentes por nivel de \gl{severidad}{severidad} ni estructurar un \gl{conjunto}{conjunto de datos} adecuado para el entrenamiento supervisado.
 \end{description}
 
-\paragraph{Carácter no direccional de $H_1$.} Hay razones para esperar un buen desempeño de EfficientNet-B0, cuya familia ha logrado \gl{exactitud}{exactitudes} superiores al 99~\% en la clasificación de enfermedades foliares \citep{atila2021}. Sin embargo, los antecedentes no permiten afirmar cuál de las dos arquitecturas es superior: en los estudios de \citet{davila2026} y \citet{maylianti2025}, por ejemplo, \sig{ResNet}-50 obtuvo mejores resultados que EfficientNet-B0. Por ello, se opta por una hipótesis alternativa no direccional, y la arquitectura con mejor desempeño se determinará de forma empírica.
+\paragraph{HE2 (Diseño, hipótesis técnico-metodológica).}
+\begin{description}
+	\item[Hipótesis alterna ($H_{a2}$):] El diseño e implementación de \TT{los modelos EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{aprendizaje por transferencia} y \gl{aumento}{aumento de datos}} alcanza una mayor \gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro en \PP{la clasificación de \gl{severidad}{severidad}} que los mismos modelos entrenados sin \gl{aumento}{aumento de datos} \CC{sobre las imágenes de campo caracterizadas}.
+	\item[Hipótesis nula ($H_{02}$):] La incorporación de \gl{aumento}{aumento de datos} en los modelos EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{aprendizaje por transferencia} no incrementa la \gl{exactitud}{exactitud} ni la \gl{f1}{puntuación F1} macro respecto al entrenamiento sin \gl{aumento}{aumento de datos}.
+\end{description}
 
-\paragraph{Nivel de significancia y prueba.} Se fija un nivel de significancia $\alpha = 0.05$. Se usará una prueba $t$ de Student pareada sobre la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro de validación de ambos modelos en cada uno de los $k = 5$ pliegues de la \gl{validacion}{validación cruzada}, ya que se trata de mediciones apareadas sobre las mismas particiones. Si $p < 0.05$, se rechaza $H_0$ en favor de $H_1$. Si las diferencias no cumplen el supuesto de normalidad, se aplicará la prueba no paramétrica de Wilcoxon de rangos con signo.
+\paragraph{HE3 (Validación, hipótesis estadística contrastable).}
+\begin{description}
+	\item[Hipótesis alterna ($H_{a3}$):] \PP{El desempeño de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}}, medido por la \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} (macro y por clase), \TT{difiere de forma estadísticamente significativa entre EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo de Anta, Cusco}.
+	\item[Hipótesis nula ($H_{03}$):] El desempeño de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}, medido por la \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} (macro y por clase), no difiere de forma estadísticamente significativa entre EfficientNet-B0 y \sig{ResNet}-50 en imágenes de campo de Anta, Cusco.
+\end{description}
 
-\paragraph{Contraste de las hipótesis específicas.} La hipótesis específica 1 se verificará de forma descriptiva, mediante el análisis exploratorio de las características visuales (coloración, extensión y distribución de las lesiones) de las imágenes de cada categoría. La hipótesis específica 2 verifica el aporte de uno de los componentes del modelo que se implementa en el segundo objetivo específico, el \gl{aumento}{aumento de datos}: para cada arquitectura se comparará la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro obtenidas con y sin \gl{aumento}{aumento de datos} en los cinco pliegues de validación, mediante la prueba $t$ de Student pareada (o la de Wilcoxon) con $\alpha = 0.05$. Las demás condiciones del entrenamiento se mantendrán iguales, de modo que la diferencia pueda atribuirse al \gl{aumento}{aumento de datos}. La hipótesis específica 3 corresponde a las hipótesis estadísticas $H_0$ y $H_1$ planteadas arriba.
+\subsection{Contraste de las hipótesis}
+
+\paragraph{Carácter no direccional de $H_{a3}$.} Hay razones para esperar un buen desempeño de EfficientNet-B0, cuya familia ha logrado \gl{exactitud}{exactitudes} superiores al 99~\% en la clasificación de enfermedades foliares \citep{atila2021}. Sin embargo, los antecedentes no permiten afirmar cuál de las dos arquitecturas es superior: en los estudios de \citet{davila2026} y \citet{maylianti2025}, por ejemplo, \sig{ResNet}-50 obtuvo mejores resultados que EfficientNet-B0. Por ello, se opta por una hipótesis alterna no direccional, y la arquitectura con mejor desempeño se determinará de forma empírica.
+
+\paragraph{Nivel de significancia y prueba.} Se fija un nivel de significancia $\alpha = 0.05$. Se usará una prueba $t$ de Student pareada sobre las métricas de validación de ambos modelos en cada uno de los $k = 5$ pliegues de la \gl{validacion}{validación cruzada}, ya que se trata de mediciones apareadas sobre las mismas particiones. Si $p < 0.05$, se rechaza la hipótesis nula en favor de la alterna. Si las diferencias no cumplen el supuesto de normalidad, se aplicará la prueba no paramétrica de Wilcoxon de rangos con signo.
+
+\paragraph{Contraste de cada hipótesis.} La hipótesis específica~1 se verificará de forma descriptiva, mediante el análisis exploratorio de las características visuales, las condiciones de captura y la distribución por niveles de \gl{severidad}{severidad} de las imágenes de cada categoría, complementado con pruebas de diferencias entre categorías. La hipótesis específica~2 verifica el aporte de uno de los componentes del modelo que se implementa en el segundo objetivo específico, el \gl{aumento}{aumento de datos}: para cada arquitectura se comparará la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro obtenidas con y sin \gl{aumento}{aumento de datos} en los cinco pliegues de validación, mediante la prueba $t$ de Student pareada (o la de Wilcoxon). Las demás condiciones del entrenamiento se mantendrán iguales, de modo que la diferencia pueda atribuirse al \gl{aumento}{aumento de datos}. En la hipótesis específica~3, la prueba se aplicará a la \gl{exactitud}{exactitud}, la \gl{precision}{precisión}, la \gl{exhaustividad}{exhaustividad} y la \gl{f1}{puntuación F1} macro de ambos modelos con \gl{aumento}{aumento de datos}; las métricas por clase se compararán con sus medias y con las \gl{matriz}{matrices de confusión}. La hipótesis general se contrastará con el criterio del 85~\% y con el resultado de la hipótesis específica~3.
 
 % *************************************
 % **  3.2 TIPO Y NIVEL
@@ -106,7 +112,7 @@ La Tabla~\ref{tab:matriz-decision} resume las alternativas que se consideraron y
 	\bottomrule
 	\endlastfoot
 	Pregunta de investigación &
-	¿Cómo clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) en papa mediante EfficientNet-B0 y \sig{ResNet}-50 en imágenes de campo, Anta - Cusco? &
+	¿De qué manera la clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) en papa mediante las arquitecturas EfficientNet-B0 y \sig{ResNet}-50 alcanza un alto desempeño predictivo y evidencia diferencias significativas entre modelos en imágenes de campo de Anta, Cusco? &
 	Pregunta orientada a construir y validar una solución tecnológica cuyo resultado se mide con métricas numéricas (\gl{exactitud}{exactitud}, \gl{f1}{puntuación F1}); su tercer problema específico (\enquote{¿en qué medida?}) exige además una comparación cuantitativa entre arquitecturas, y no busca comprender percepciones o experiencias. \\
 	\midrule
 	Opción 1: enfoque cualitativo &
@@ -336,9 +342,9 @@ Para desarrollar el modelo se seguirá un ciclo iterativo basado en prototipos. 
 \begin{enumerate}[a)]
 	\item Predicción sobre el conjunto de prueba, formado solo por imágenes de campo de Anta y no usado durante el entrenamiento.
 	\item Cálculo de \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1}, de forma global y por clase, con \gl{matriz}{matrices de confusión}.
-	\item Prueba estadística de comparación entre ambos modelos para contrastar $H_0$ frente a $H_1$ (prueba $t$ pareada sobre la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro de los cinco pliegues, o Wilcoxon si no hay normalidad), con $\alpha = 0.05$.
+	\item Prueba estadística de comparación entre ambos modelos para contrastar la hipótesis específica~3 (prueba $t$ pareada sobre la \gl{exactitud}{exactitud}, la \gl{precision}{precisión}, la \gl{exhaustividad}{exhaustividad} y la \gl{f1}{puntuación F1} macro de los cinco pliegues, o Wilcoxon si no hay normalidad), con $\alpha = 0.05$.
 	\item Prueba estadística de comparación de cada arquitectura con y sin \gl{aumento}{aumento de datos}, para contrastar la hipótesis específica 2.
-	\item Selección del modelo de mejor desempeño según el criterio de éxito: \gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro superiores al 85~\%.
+	\item Contraste de la hipótesis general, con el criterio de éxito (\gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro superiores al 85~\%) y el resultado de la hipótesis específica~3, y selección del modelo de mejor desempeño.
 \end{enumerate}
 
 \subsection{Validación y control de calidad}
@@ -371,26 +377,26 @@ La Tabla~\ref{tab:matriz} presenta la matriz de consistencia de la investigació
 \bottomrule
 \endlastfoot
 \multicolumn{4}{@{}l}{\textbf{General}} \\*
-¿Cómo \PP{clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{P.~infestans}})} \CC{en papa} \TT{mediante EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo, Anta - Cusco}?
-& \PP{Clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{P.~infestans}})} \CC{en papa} \TT{mediante EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo, Anta - Cusco}.
-& \PP{La clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \CC{en papa} \TT{mediante EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo, Anta - Cusco} alcanza, con al menos una de las dos arquitecturas, una \gl{exactitud}{exactitud} y una \gl{f1}{puntuación F1} macro superiores al 85~\%.
+¿De qué manera \PP{la clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{P.~infestans}})} \CC{en papa} \TT{mediante EfficientNet-B0 y \sig{ResNet}-50} \PP{alcanza un alto desempeño predictivo y evidencia diferencias significativas entre modelos} \CC{en imágenes de campo de Anta, Cusco}?
+& \PP{Clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{P.~infestans}})} \CC{en papa} \TT{mediante EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo de Anta, Cusco}, \PP{evaluando comparativamente su desempeño predictivo}.
+& $H_a$: \PP{La clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \CC{en papa} \TT{mediante EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo de Anta, Cusco} \PP{alcanza, con al menos una arquitectura, una \gl{exactitud}{exactitud} y una \gl{f1}{puntuación F1} macro superiores al 85~\%, con diferencias significativas entre ambos modelos}.
 & \textbf{Independiente:} arquitectura del modelo basado en \sig{CNN} con \gl{transferencia}{transferencia de aprendizaje}.\newline \textbf{Dependiente:} desempeño en la clasificación del nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha}. \\
 \midrule
 \multicolumn{4}{@{}l}{\textbf{Específicos}} \\*
-1. ¿Cuáles son las \PP{características de las \gl{hojasana}{hojas sanas} y afectadas, según su nivel de \gl{severidad}{severidad},} \TT{a partir de imágenes digitales tomadas con dispositivo móvil} \CC{en las parcelas de Anta}?
-& 1. Caracterizar las \PP{\gl{hojasana}{hojas sanas} y afectadas, según su nivel de \gl{severidad}{severidad},} \TT{a partir de imágenes digitales tomadas con dispositivo móvil} \CC{en las parcelas de Anta}.
-& 1. Las \PP{\gl{hojasana}{hojas sanas} y afectadas presentan características visuales diferenciables según su \gl{severidad}{severidad}} \TT{en las imágenes digitales} \CC{de las parcelas de Anta}.
-& Características visuales por categoría; número de imágenes por categoría. \\
+PE1 (Caracterización). ¿Qué \PP{características visuales, condiciones de captura en campo y distribución por niveles de \gl{severidad}{severidad}} presenta \TT{el conjunto de imágenes digitales} de \PP{hojas de papa sanas y afectadas por \gl{rancha}{rancha}} \CC{recolectadas en parcelas de Anta, Cusco}?
+& OE1 (Caracterización). Caracterizar \PP{los atributos visuales, las condiciones de captura en campo y la distribución por niveles de \gl{severidad}{severidad}} \TT{del conjunto de imágenes digitales} de \PP{hojas de papa sanas y afectadas por \gl{rancha}{rancha}} \CC{recolectadas en parcelas de Anta, Cusco}.
+& $H_{a1}$: La caracterización de \TT{las imágenes digitales} \CC{de las parcelas de Anta, Cusco} permite identificar \PP{patrones visuales diferenciables según el nivel de \gl{severidad}{severidad}} y estructurar un \gl{conjunto}{conjunto de datos} etiquetado consistente.
+& Características visuales y condiciones de captura por categoría; número de imágenes por categoría. \\
 \midrule
-2. ¿Cómo implementar un \PP{modelo de clasificación de \gl{severidad}{severidad}} \TT{basado en \sig{CNN} (EfficientNet-B0 y \sig{ResNet}-50) con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}} \CC{para hojas de papa de Anta}?
-& 2. Implementar un \PP{modelo de clasificación de \gl{severidad}{severidad}} \TT{basado en \sig{CNN} (EfficientNet-B0 y \sig{ResNet}-50) con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}} \CC{para hojas de papa de Anta}.
-& 2. El \PP{modelo} \TT{con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}} \CC{para hojas de papa de Anta} clasifica con mayor \gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro que sin \gl{aumento}{aumento de datos}.
+PE2 (Diseño). ¿Cómo diseñar e implementar \PP{modelos de clasificación de la \gl{severidad}{severidad}} \TT{basados en EfficientNet-B0 y \sig{ResNet}-50, con \gl{transferencia}{aprendizaje por transferencia} y \gl{aumento}{aumento de datos},} \CC{a partir del conjunto de imágenes de campo caracterizado}?
+& OE2 (Diseño). Diseñar e implementar \PP{modelos de clasificación de la \gl{severidad}{severidad}} \TT{basados en EfficientNet-B0 y \sig{ResNet}-50, con \gl{transferencia}{aprendizaje por transferencia} y \gl{aumento}{aumento de datos},} \CC{a partir del conjunto de imágenes de campo caracterizado}.
+& $H_{a2}$: \TT{Los modelos con \gl{transferencia}{aprendizaje por transferencia} y \gl{aumento}{aumento de datos}} alcanzan mayor \gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro en \PP{la clasificación de \gl{severidad}{severidad}} que sin \gl{aumento}{aumento de datos} \CC{sobre las imágenes de campo caracterizadas}.
 & Arquitectura; \gl{aumento}{aumento de datos} (con y sin); \gl{exactitud}{exactitud}; \gl{f1}{puntuación F1} macro; prueba \textit{t} pareada. \\
 \midrule
-3. ¿En qué medida \PP{el desempeño en la clasificación de \gl{severidad}{severidad}} \TT{de EfficientNet-B0 difiere del de \sig{ResNet}-50} \CC{en hojas de papa de Anta}?
-& 3. Evaluar en qué medida \PP{el desempeño en la clasificación de \gl{severidad}{severidad}} \TT{de EfficientNet-B0 difiere del de \sig{ResNet}-50} \CC{en hojas de papa de Anta}.
-& 3. \PP{El desempeño en la clasificación de \gl{severidad}{severidad}} \TT{de EfficientNet-B0 difiere significativamente del de \sig{ResNet}-50} \CC{en hojas de papa de Anta}.
-& \gl{exactitud}{Exactitud}; \gl{precision}{precisión}; \gl{exhaustividad}{exhaustividad}; \gl{f1}{puntuación F1} por clase; prueba \textit{t} pareada. \\
+PE3 (Validación). ¿En qué medida difiere \PP{el desempeño de clasificación de la \gl{severidad}{severidad}} \TT{entre EfficientNet-B0 y \sig{ResNet}-50, según \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} macro y por clase,} \CC{en imágenes de campo de Anta, Cusco}?
+& OE3 (Validación). Evaluar comparativamente \PP{el desempeño de clasificación de la \gl{severidad}{severidad}} \TT{entre EfficientNet-B0 y \sig{ResNet}-50, mediante \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} macro y por clase,} \CC{en imágenes de campo de Anta, Cusco}.
+& $H_{a3}$: \PP{El desempeño de clasificación de la \gl{severidad}{severidad}} \TT{difiere de forma estadísticamente significativa entre EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo de Anta, Cusco}.
+& \gl{exactitud}{Exactitud}; \gl{precision}{precisión}; \gl{exhaustividad}{exhaustividad}; \gl{f1}{puntuación F1} macro y por clase; prueba \textit{t} pareada. \\
 \end{longtable}
 }
 \nota{Elaboración propia.}

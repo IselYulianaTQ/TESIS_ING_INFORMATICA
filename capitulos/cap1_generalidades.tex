@@ -42,19 +42,18 @@ En la provincia de Anta, Cusco, el nivel de \gl{severidad}{severidad} de la \gl{
 En este contexto se formula la siguiente pregunta de investigación:
 
 \cajaPTC{%
-% Fórmula del asesor (Tipo 1): ¿Cómo + [proceso] + mediante + [tecnología] + en + [contexto]?
-% Es el título de la tesis, sin agregar ni quitar elementos. Colores iguales a los de la portada.
-¿Cómo \PP{clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{en papa} \TT{mediante EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo, Anta - Cusco}?}
+% Propuesta corregida del docente (observación del 06/12/2026), alineada al título.
+% Colores: proceso (azul), tecnología/método (rojo) y contexto (verde).
+¿De qué manera \PP{la clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{en papa} \TT{mediante las arquitecturas EfficientNet-B0 y \sig{ResNet}-50} \PP{alcanza un alto desempeño predictivo y evidencia diferencias significativas entre modelos} \CC{en imágenes de campo de Anta, Cusco}?}
 
 \subsection{Problemas específicos}
-% Estructura del asesor (3 fases): PE1 diagnóstico (descriptivo), PE2 construcción (aplicativo),
-% PE3 validación (predictivo/explicativo). Cada uno con sus tres piezas en color (Test de la Tríada):
-% proceso/objeto (azul), tecnología/método (rojo) y contexto/aplicación (verde).
-\begin{enumerate}
-	\item ¿Cuáles son las \PP{características de las hojas de papa sanas y afectadas por la \gl{rancha}{rancha}, según su nivel de \gl{severidad}{severidad},} \TT{a partir de imágenes digitales tomadas con un dispositivo móvil} \CC{en las parcelas de Anta, Cusco}?
-	\item ¿Cómo implementar un \PP{modelo de clasificación de \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{basado en redes neuronales convolucionales (EfficientNet-B0 y \sig{ResNet}-50) con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}} \CC{para hojas de papa de Anta, Cusco}?
-	\item ¿En qué medida \PP{el desempeño en la clasificación de \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{de EfficientNet-B0 difiere del de \sig{ResNet}-50, según \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} por clase,} \CC{en hojas de papa de Anta, Cusco}?
-\end{enumerate}
+% Propuesta corregida del docente (06/12/2026): Caracterización -> Diseño -> Validación.
+% Cada uno con sus tres piezas en color: proceso (azul), tecnología/método (rojo) y contexto (verde).
+\begin{description}
+	\item[PE1 (Caracterización).] ¿Qué \PP{características visuales, condiciones de captura en campo y distribución por niveles de \gl{severidad}{severidad}} presenta \TT{el conjunto de imágenes digitales} de \PP{hojas de papa sanas y afectadas por \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{recolectadas en parcelas de Anta, Cusco}?
+	\item[PE2 (Diseño).] ¿Cómo diseñar e implementar \PP{modelos de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{basados en las arquitecturas EfficientNet-B0 y \sig{ResNet}-50 ---incorporando \gl{transferencia}{aprendizaje por transferencia} y \gl{aumento}{aumento de datos}---} \CC{a partir del conjunto de imágenes de campo caracterizado}?
+	\item[PE3 (Validación).] ¿En qué medida difiere \PP{el desempeño de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{entre EfficientNet-B0 y \sig{ResNet}-50 ---según \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} macro y por clase---} \CC{en imágenes de campo de Anta, Cusco}?
+\end{description}
 
 % *************************************
 % **     1.3 JUSTIFICACIÓN           **
@@ -90,17 +89,17 @@ Por su parte, EfficientNet-B0 es una red más liviana, que requiere menos parám
 
 \subsection{Objetivo general}
 \cajaPTC{%
-% Misma frase del problema general con el verbo en infinitivo (Test del espejo).
-\PP{Clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{en papa} \TT{mediante EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo, Anta - Cusco}.}
+% Propuesta corregida del docente (observación del 06/12/2026).
+\PP{Clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{en papa} \TT{mediante las arquitecturas EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo de Anta, Cusco}, \PP{evaluando comparativamente su desempeño predictivo}.}
 
 \subsection{Objetivos específicos}
-% Algoritmo de traducción del asesor: cada OE es el mismo PE con el verbo en infinitivo
-% (Caracterizar / Implementar / Evaluar). Correspondencia 1 a 1.
-\begin{enumerate}
-	\item Caracterizar las \PP{hojas de papa sanas y afectadas por la \gl{rancha}{rancha}, según su nivel de \gl{severidad}{severidad},} \TT{a partir de imágenes digitales tomadas con un dispositivo móvil} \CC{en las parcelas de Anta, Cusco}.
-	\item Implementar un \PP{modelo de clasificación de \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{basado en redes neuronales convolucionales (EfficientNet-B0 y \sig{ResNet}-50) con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}} \CC{para hojas de papa de Anta, Cusco}.
-	\item Evaluar en qué medida \PP{el desempeño en la clasificación de \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{de EfficientNet-B0 difiere del de \sig{ResNet}-50, según \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} por clase,} \CC{en hojas de papa de Anta, Cusco}.
-\end{enumerate}
+% Propuesta corregida del docente (06/12/2026): cada OE corresponde 1 a 1 con su PE
+% (Caracterizar / Diseñar e implementar / Evaluar comparativamente).
+\begin{description}
+	\item[OE1 (Caracterización).] Caracterizar \PP{los atributos visuales, las condiciones de captura en campo y la distribución por niveles de \gl{severidad}{severidad}} \TT{del conjunto de imágenes digitales} de \PP{hojas de papa sanas y afectadas por \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{recolectadas en parcelas de Anta, Cusco}.
+	\item[OE2 (Diseño).] Diseñar e implementar \PP{modelos de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{basados en las arquitecturas EfficientNet-B0 y \sig{ResNet}-50 ---integrando \gl{transferencia}{aprendizaje por transferencia} y \gl{aumento}{aumento de datos}---} \CC{a partir del conjunto de imágenes de campo caracterizado}.
+	\item[OE3 (Validación).] Evaluar comparativamente \PP{el desempeño de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{entre EfficientNet-B0 y \sig{ResNet}-50 ---mediante \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} macro y por clase---} \CC{en imágenes de campo de Anta, Cusco}.
+\end{description}
 
 % *************************************
 % **  1.5 ALCANCES Y DELIMITACIÓN    **
