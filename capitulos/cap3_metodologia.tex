@@ -46,8 +46,8 @@ La hipótesis general reúne dos condiciones. La primera es el criterio de éxit
 
 \paragraph{HE2 (Diseño, hipótesis técnico-metodológica).}
 \begin{description}
-	\item[Hipótesis alterna ($H_{a2}$):] El diseño e implementación de \TT{los modelos EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{aprendizaje por transferencia} y \gl{aumento}{aumento de datos}} alcanza una mayor \gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro en \PP{la clasificación de \gl{severidad}{severidad}} que los mismos modelos entrenados sin \gl{aumento}{aumento de datos} \CC{sobre las imágenes de campo caracterizadas}.
-	\item[Hipótesis nula ($H_{02}$):] La incorporación de \gl{aumento}{aumento de datos} en los modelos EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{aprendizaje por transferencia} no incrementa la \gl{exactitud}{exactitud} ni la \gl{f1}{puntuación F1} macro respecto al entrenamiento sin \gl{aumento}{aumento de datos}.
+	\item[Hipótesis alterna ($H_{a2}$):] El diseño e implementación de \TT{los modelos EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}} alcanza una mayor \gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro en \PP{la clasificación de \gl{severidad}{severidad}} que los mismos modelos entrenados sin \gl{aumento}{aumento de datos} \CC{sobre las imágenes de campo caracterizadas}.
+	\item[Hipótesis nula ($H_{02}$):] La incorporación de \gl{aumento}{aumento de datos} en los modelos EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{transferencia de aprendizaje} no incrementa la \gl{exactitud}{exactitud} ni la \gl{f1}{puntuación F1} macro respecto al entrenamiento sin \gl{aumento}{aumento de datos}.
 \end{description}
 
 \paragraph{HE3 (Validación, hipótesis estadística contrastable).}
@@ -187,7 +187,7 @@ La Tabla~\ref{tab:variables} presenta la operacionalización de las variables de
 		\midrule
 		\textbf{Independiente secundaria:} \gl{aumento}{aumento de datos} & Técnica aplicada al entrenamiento & Con \gl{aumento}{aumento de datos}; sin \gl{aumento}{aumento de datos} \\
 		\midrule
-		\textbf{Dependiente:} desempeño en la clasificación del nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} & Desempeño global & \gl{exactitud}{Exactitud}; \gl{f1}{puntuación F1} macro-promediada \\
+		\textbf{Dependiente:} desempeño en la clasificación del nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} & Desempeño global & \gl{exactitud}{Exactitud}; \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} macro-promediadas \\
 		\cmidrule(l){2-3}
 		 & Desempeño por clase & \gl{precision}{Precisión}; \gl{exhaustividad}{exhaustividad}; \gl{f1}{puntuación F1} (\gl{hojasana}{hoja sana}, \gl{severidad}{severidad} media, \gl{severidad}{severidad} alta); \gl{matriz}{matriz de confusión} \\
 		\midrule
@@ -388,9 +388,9 @@ PE1 (Caracterización). ¿Qué \PP{características visuales, condiciones de cap
 & $H_{a1}$: La caracterización de \TT{las imágenes digitales} \CC{de las parcelas de Anta, Cusco} permite identificar \PP{patrones visuales diferenciables según el nivel de \gl{severidad}{severidad}} y estructurar un \gl{conjunto}{conjunto de datos} etiquetado consistente.
 & Características visuales y condiciones de captura por categoría; número de imágenes por categoría. \\
 \midrule
-PE2 (Diseño). ¿Cómo diseñar e implementar \PP{modelos de clasificación de la \gl{severidad}{severidad}} \TT{basados en EfficientNet-B0 y \sig{ResNet}-50, con \gl{transferencia}{aprendizaje por transferencia} y \gl{aumento}{aumento de datos},} \CC{a partir del conjunto de imágenes de campo caracterizado}?
-& OE2 (Diseño). Diseñar e implementar \PP{modelos de clasificación de la \gl{severidad}{severidad}} \TT{basados en EfficientNet-B0 y \sig{ResNet}-50, con \gl{transferencia}{aprendizaje por transferencia} y \gl{aumento}{aumento de datos},} \CC{a partir del conjunto de imágenes de campo caracterizado}.
-& $H_{a2}$: \TT{Los modelos con \gl{transferencia}{aprendizaje por transferencia} y \gl{aumento}{aumento de datos}} alcanzan mayor \gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro en \PP{la clasificación de \gl{severidad}{severidad}} que sin \gl{aumento}{aumento de datos} \CC{sobre las imágenes de campo caracterizadas}.
+PE2 (Diseño). ¿Cómo diseñar e implementar \PP{modelos de clasificación de la \gl{severidad}{severidad}} \TT{basados en EfficientNet-B0 y \sig{ResNet}-50, con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos},} \CC{a partir del conjunto de imágenes de campo caracterizado}?
+& OE2 (Diseño). Diseñar e implementar \PP{modelos de clasificación de la \gl{severidad}{severidad}} \TT{basados en EfficientNet-B0 y \sig{ResNet}-50, con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos},} \CC{a partir del conjunto de imágenes de campo caracterizado}.
+& $H_{a2}$: \TT{Los modelos con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}} alcanzan mayor \gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro en \PP{la clasificación de \gl{severidad}{severidad}} que sin \gl{aumento}{aumento de datos} \CC{sobre las imágenes de campo caracterizadas}.
 & Arquitectura; \gl{aumento}{aumento de datos} (con y sin); \gl{exactitud}{exactitud}; \gl{f1}{puntuación F1} macro; prueba \textit{t} pareada. \\
 \midrule
 PE3 (Validación). ¿En qué medida difiere \PP{el desempeño de clasificación de la \gl{severidad}{severidad}} \TT{entre EfficientNet-B0 y \sig{ResNet}-50, según \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} macro y por clase,} \CC{en imágenes de campo de Anta, Cusco}?
