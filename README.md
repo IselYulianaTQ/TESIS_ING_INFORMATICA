@@ -24,6 +24,7 @@ La rancha es la enfermedad más destructiva del cultivo de papa, y en el campo s
 | [`imagenes/`](imagenes/) | Logo de la universidad y figuras del análisis exploratorio (`imagenes/eda/`) |
 | [`codigo/`](codigo/) | Cuadernos de Google Colab (ver abajo) |
 | [`proyecto_ia/`](proyecto_ia/) | Programas de preparación de datos y entrenamiento ([instrucciones](proyecto_ia/README.md)) |
+| [`experimentacion/`](experimentacion/) | El mismo experimento con un solo comando (`bash ejecutar.sh`) y la configuración por defecto en `configuracion.txt` ([instrucciones](experimentacion/LEEME.md)) |
 | [`fuentes/`](fuentes/) | Documentos de consulta citados en la tesis (MIDAGRI, SIEA) |
 
 ## Cómo generar el PDF
