@@ -1,18 +1,18 @@
 """
 2_train.py - Entrenamiento y comparación de EfficientNet-B0 y ResNet-50
 =======================================================================
-Tesis: Clasificación de la severidad de la rancha (Phytophthora infestans) en papa
-mediante EfficientNet-B0 y ResNet-50 en imágenes de campo, Anta - Cusco.
+Tesis: Evaluación comparativa de EfficientNet-B0 y ResNet-50 en la clasificación de la severidad
+de la rancha (Phytophthora infestans) en hojas de papa, Paucartambo - Cusco.
 
 Lee los datos desde ./data/ (generada por 1_setup_data.py). Los resultados se guardan en
 ./outputs/ (o en la carpeta indicada por la variable de entorno opcional SALIDAS_DIR,
 por ejemplo, una carpeta de Google Drive en Colab).
 
 Procedimiento (capítulo III de la tesis):
-  - Partición: las imágenes de Anta se dividen en prueba (10 %, aislada) y validación
+  - Partición: las imágenes de Paucartambo se dividen en prueba (10 %, aislada) y validación
     cruzada estratificada k-fold (k = 5) con el resto. Las imágenes de los conjuntos
     públicos (Cajamarca, Java Central y PlantVillage) solo se suman al entrenamiento.
-    Mientras no haya imágenes de Anta, las de campo públicas ocupan su lugar y
+    Mientras no haya imágenes de Paucartambo, las de campo públicas ocupan su lugar y
     PlantVillage queda solo para entrenamiento (resultado preliminar).
   - Preprocesamiento: corrección de iluminación (CLAHE en el canal de luminosidad),
     recorte central a 224 x 224 px y normalización con la media y la desviación de ImageNet.
@@ -200,12 +200,12 @@ def transformaciones(aumento):
 
 def particionar(inv, rapido):
     """Prueba (10 %) + k pliegues estratificados con las imágenes de evaluación.
-    Imágenes de evaluación: las de Anta; si aún no hay, las de campo públicas."""
+    Imágenes de evaluación: las de Paucartambo; si aún no hay, las de campo públicas."""
     rng = np.random.default_rng(SEMILLA)
-    hay_anta = bool((inv['tipo'] == 'anta').any())
-    if hay_anta:
-        evaluacion = inv[inv['tipo'] == 'anta'].copy()
-        solo_ent = inv[inv['tipo'] != 'anta'].copy()
+    hay_paucartambo = bool((inv['tipo'] == 'paucartambo').any())
+    if hay_paucartambo:
+        evaluacion = inv[inv['tipo'] == 'paucartambo'].copy()
+        solo_ent = inv[inv['tipo'] != 'paucartambo'].copy()
     else:
         evaluacion = inv[inv['tipo'] == 'campo'].copy()
         solo_ent = inv[inv['tipo'] == 'laboratorio'].copy()
@@ -222,7 +222,7 @@ def particionar(inv, rapido):
 
     if rapido:   # muestra pequeña para comprobar el funcionamiento
         tabla = tabla.groupby(['particion', 'etiqueta']).head(4)
-    return tabla, hay_anta
+    return tabla, hay_paucartambo
 
 
 def semilla_lector(w):
@@ -446,7 +446,7 @@ def main():
     inv = pd.read_csv(inventario)
     orden = ['sana', 'severidad_media', 'severidad_alta', 'rancha']
     clases = sorted(inv['etiqueta'].unique(), key=lambda c: orden.index(c) if c in orden else 9)
-    tabla, hay_anta = particionar(inv, args.rapido)
+    tabla, hay_paucartambo = particionar(inv, args.rapido)
 
     # Si ya hay resultados de una ejecución anterior con la MISMA partición, se retoma.
     archivo_part, archivo_res = OUT / 'particion.csv', OUT / 'resultados_por_pliegue.csv'
@@ -463,8 +463,8 @@ def main():
     tabla.to_csv(archivo_part, index=False)
 
     print('Clases:', clases)
-    print('Imágenes de evaluación:', 'Anta' if hay_anta else
-          'campo públicas (aún no hay imágenes de Anta; resultado preliminar)')
+    print('Imágenes de evaluación:', 'Paucartambo' if hay_paucartambo else
+          'campo públicas (aún no hay imágenes de Paucartambo; resultado preliminar)')
     print(pd.crosstab(tabla['particion'], tabla['etiqueta'], margins=True, margins_name='Total'))
 
     pliegues = [1] if (args.rapido or args.demo) else list(range(1, K_PLIEGUES + 1))
@@ -550,7 +550,7 @@ def main():
     verificacion.to_csv(OUT / 'verificacion_hipotesis.csv', index=False)
 
     total_min = (time.time() - inicio) / 60
-    json.dump({'clases': clases, 'imagenes_de_evaluacion': 'Anta' if hay_anta else 'campo publicas',
+    json.dump({'clases': clases, 'imagenes_de_evaluacion': 'Paucartambo' if hay_paucartambo else 'campo publicas',
                'dispositivo': torch.cuda.get_device_name(0) if disp.type == 'cuda' else 'CPU',
                'python': platform.python_version(), 'torch': torch.__version__,
                'torchvision': torchvision.__version__, 'opencv': cv2.__version__,

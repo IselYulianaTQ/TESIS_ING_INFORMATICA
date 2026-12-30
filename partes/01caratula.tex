@@ -1,6 +1,7 @@
 % =====================================================================
-%  PORTADA (modelo UNSAAC). Los datos (grado, tesistas, asesor, lugar y
-%  año) se cambian en main.tex. El título se escribe aquí.
+%  PORTADA del trabajo de investigación (grado de bachiller), según el
+%  modelo de la escuela. Los datos (grado, tesista, asesor, lugar y año)
+%  se cambian en main.tex. El título se escribe aquí.
 % =====================================================================
 \thispagestyle{empty}
 \begin{center}
@@ -9,17 +10,17 @@
 
 % ---- Universidad, facultad y escuela ----
 UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\par
-\vspace{0.45cm}
+\vspace{0.4cm}
 FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA,\\ INFORMÁTICA Y MECÁNICA\par
-\vspace{0.45cm}
+\vspace{0.4cm}
 ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par
 
-\vspace{0.6cm}
+\vspace{0.5cm}
 % ---- Escudo ----
-\includegraphics[width=4.6cm]{imagenes/logo.png}\par
+\includegraphics[width=4.2cm]{imagenes/logo.png}\par
 
-\vspace{0.6cm}
-TESIS\par
+\vspace{0.5cm}
+TRABAJO DE INVESTIGACIÓN\par
 \vspace{0.4cm}
 
 % ---- Título en un recuadro de esquinas redondeadas ----
@@ -27,37 +28,25 @@ TESIS\par
 \node[draw, rounded corners=10pt, line width=0.6pt, text width=0.86\textwidth,
       align=center, inner xsep=10pt, inner ysep=12pt]
   {\linespread{1.3}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000
-   % Colores: azul = proceso (\PP), verde = contexto (\CC), rojo = técnica (\TT)
-   \PP{``CLASIFICACIÓN DE LA SEVERIDAD DE LA RANCHA (\textit{PHYTOPHTHORA INFESTANS})}
-   \CC{EN PAPA}
-   \TT{MEDIANTE EFFICIENTNET-B0 Y RESNET-50}
-   \CC{EN IMÁGENES DE CAMPO, ANTA - CUSCO}\PP{''}\par};
+   ``EVALUACIÓN COMPARATIVA DE EFFICIENTNET-B0 Y RESNET-50 EN LA CLASIFICACIÓN DE LA SEVERIDAD DE LA RANCHA (\textit{PHYTOPHTHORA INFESTANS}) EN HOJAS DE PAPA, PAUCARTAMBO - CUSCO''\par};
 \end{tikzpicture}\par
-\end{center}
 
-\vspace{0.5cm}
-% ---- Datos (bloque a la derecha; rótulos en negrita, nombres en letra normal) ----
-\noindent\hfill
-\begin{minipage}{0.72\textwidth}
-\linespread{1.3}\selectfont
-% Tesistas con su código de estudiante (modelo de portada UNSAAC)
-{\renewcommand{\arraystretch}{1.3}%
-\begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
-\textbf{PRESENTADO POR:} & \textbf{CÓDIGO:} \\
-Br. \MakeUppercase{\tesistaUNO} & \codigoUNO \\
-Br. \MakeUppercase{\tesistaDOS} & \codigoDOS \\
-\end{tabular}}\par
-\vspace{0.5cm}
-\textbf{PARA OPTAR AL TÍTULO PROFESIONAL DE:}\par
-\MakeUppercase{\gradoTitulo}\par
-\vspace{0.5cm}
-\textbf{ASESOR:}\par
-\gradoAsesor\ \MakeUppercase{\asesor}\par
-\end{minipage}
+\vspace{0.6cm}
+ELABORADO POR\par
+\vspace{0.15cm}
+{\mdseries Br. \MakeUppercase{\tesistaUNO}}\par
+
+\vspace{0.6cm}
+PARA OPTAR AL GRADO ACADÉMICO DE BACHILLER EN\\ INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par
+
+\vspace{1.5cm}
+\rule{6.5cm}{0.4pt}\par
+\vspace{0.1cm}
+{\mdseries Dra. YESHICA ISELA ORMEÑO AYALA}\par
+DIRECTOR DE ESCUELA PROFESIONAL\par
 
 \vfill
 % ---- Lugar y año ----
-\begin{center}
-{\bfseries\lugarFecha\par}
+\lugarFecha\par
 \end{center}
 \clearpage

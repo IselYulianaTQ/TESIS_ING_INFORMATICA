@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sustentación: severidad de la rancha en hojas de papa</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- ================================================================
+     DIAPOSITIVA 1 · PORTADA
+     ================================================================ -->
+<section class="slide portada">
+  <div class="izq">
+    <div class="univ">
+      <img src="imagenes/logo_unsaac.png" alt="Escudo de la UNSAAC">
+      <div>
+        <div class="n1">Universidad Nacional de San Antonio Abad del Cusco</div>
+        <div class="n2">Escuela Profesional de Ingeniería Informática y de Sistemas</div>
+      </div>
+    </div>
+    <div class="kicker">Trabajo de investigación para optar al grado de bachiller</div>
+    <h1>Evaluación comparativa de EfficientNet-B0 y ResNet-50 en la clasificación de la severidad de la rancha (<em>Phytophthora infestans</em>) en hojas de papa,<br>Paucartambo - Cusco</h1>
+    <div class="autores">
+      <div><div class="r">Elaborado por</div><div class="n">Br. Celia Quispe Quispe</div></div>
+      <div><div class="r">Asesor</div><div class="n">Msc. Raul Huillca Huallparimachi</div></div>
+    </div>
+    <div class="lugar">Cusco, Perú · 2026</div>
+  </div>
+  <div class="fotos">
+    <img src="imagenes/hoja_sana_1.jpg" alt="">
+    <img src="imagenes/hoja_rancha_4.jpg" alt="">
+    <img src="imagenes/hoja_rancha_5.jpg" alt="">
+    <img src="imagenes/hoja_sana_2.jpg" alt="">
+    <img src="imagenes/hoja_sana_3.jpg" alt="">
+    <img src="imagenes/hoja_rancha_3.jpg" alt="">
+  </div>
+</section>
+
+<!-- ================================================================
+     DIAPOSITIVA 2 · PROBLEMA
+     ================================================================ -->
+<section class="slide s2">
+  <h1 class="titulo">Problema: la severidad se estima a simple vista</h1>
+
+  <div class="fila">
+    <img class="foto" src="imagenes/hoja_rancha_2.jpg" alt="Hoja de papa con rancha">
+    <div class="dato">
+      <div class="num">53.0 %</div>
+      <p>del valor de la producción agrícola de Paucartambo es papa</p>
+      <p class="fuente">(MIDAGRI, 2026)</p>
+    </div>
+    <div class="pasos">
+      <div class="paso tarjeta"><h3>Se mira la hoja</h3><p>La rancha se evalúa a simple vista.</p></div>
+      <div class="flecha"></div>
+      <div class="paso tarjeta"><h3>El resultado varía</h3><p>Depende de la experiencia de quien evalúa (Bock et al., 2022).</p></div>
+      <div class="flecha"></div>
+      <div class="paso tarjeta"><h3>El control llega tarde</h3><p>Se pierde cosecha e ingreso.</p></div>
+    </div>
+  </div>
+
+  <div class="oscuro">
+    <div class="etiqueta">Problema general</div>
+    <p>¿Cuál de las arquitecturas EfficientNet-B0 y ResNet-50 presenta mejor desempeño en la clasificación de la severidad de la rancha (<em>Phytophthora infestans</em>) en hojas de papa de Paucartambo, Cusco?</p>
+  </div>
+
+  <div class="pe">
+    <div><h3><span class="cafe">PE1</span> Caracterización</h3><p>¿Qué características visuales y qué niveles de severidad presentan las imágenes?</p></div>
+    <div><h3><span class="cafe">PE2</span> Diseño</h3><p>¿Cómo implementar ambas redes bajo las mismas condiciones de entrenamiento?</p></div>
+    <div><h3><span class="cafe">PE3</span> Validación</h3><p>¿En qué medida alcanzan un desempeño superior al 85 %?</p></div>
+  </div>
+
+  <div class="pie"><span>Celia Quispe Quispe · UNSAAC</span><span>2 / 8</span></div>
+</section>
+
+<!-- ================================================================
+     DIAPOSITIVA 3 · OBJETIVOS E HIPÓTESIS
+     ================================================================ -->
+<section class="slide s3">
+  <h1 class="titulo">Objetivos: comparar las dos redes en tres pasos</h1>
+
+  <div class="oscuro">
+    <div class="etiqueta">Objetivo general</div>
+    <p>Evaluar comparativamente el desempeño de EfficientNet-B0 y ResNet-50 en la clasificación de la severidad de la rancha (<em>Phytophthora infestans</em>) en hojas de papa de Paucartambo, Cusco.</p>
+  </div>
+
+  <div class="abajo">
+    <div class="oes">
+      <div class="oe"><div class="k"><span>OE1</span>Caracterizar</div><p>los atributos visuales y los niveles de severidad de las imágenes de hojas sanas y con rancha, como base común para la comparación.</p></div>
+      <div class="oe"><div class="k"><span>OE2</span>Implementar</div><p>ambas redes con transferencia de aprendizaje y aumento de datos, bajo las mismas condiciones de entrenamiento.</p></div>
+      <div class="oe"><div class="k"><span>OE3</span>Evaluar</div><p>en qué medida superan el 85 % en exactitud, precisión, exhaustividad y puntuación F1, en imágenes de campo de Paucartambo.</p></div>
+    </div>
+    <div class="hip crema">
+      <h3>Hipótesis</h3>
+      <p><b class="cafe">General.</b> Hay diferencias significativas entre el desempeño de las dos redes.</p>
+      <p><b>HE1.</b> Las imágenes muestran patrones visuales distintos según la severidad.</p>
+      <p><b>HE2.</b> El aumento de datos mejora el desempeño.</p>
+      <p><b>HE3.</b> Al menos una red supera el<br>85 %.</p>
+    </div>
+  </div>
+
+  <div class="pie"><span>Celia Quispe Quispe · UNSAAC</span><span>3 / 8</span></div>
+</section>
+
+<!-- ================================================================
+     DIAPOSITIVA 4 · ANTECEDENTES
+     ================================================================ -->
+<section class="slide s4">
+  <h1 class="titulo">Antecedentes: en el Perú se detecta, no se mide el nivel</h1>
+
+  <table>
+    <colgroup>
+      <col style="width:339px"><col style="width:203px"><col style="width:525px"><col style="width:356px"><col style="width:273px">
+    </colgroup>
+    <thead>
+      <tr><th>Estudio</th><th>Lugar</th><th>Qué hizo</th><th>Resultado</th><th>¿Mide la severidad?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Gao et al. (2021)</td><td>Internacional</td><td>Segmentó lesiones de rancha en unas 500 fotos de campo</td><td>R² = 0.655 frente a la evaluación visual</td><td class="si">Sí, la cuantifica</td></tr>
+      <tr><td>Yuan et al. (2025)</td><td>Internacional</td><td>Ubicó la hoja y midió el área infectada</td><td>IoU media de 82.65 % en el área infectada</td><td class="si">Sí, en 6 niveles</td></tr>
+      <tr><td>Sanchez-Sanchez et al. (2026a)</td><td>Cajamarca</td><td>Detectó la rancha con ResNet-50 en 2,059 fotos de celular</td><td>93 % de exactitud</td><td class="no">No, solo detecta</td></tr>
+      <tr><td>Cairampoma et al. (2026)</td><td>Junín</td><td>Identificó lesiones en 200 imágenes de dron</td><td>73.5 % de exactitud</td><td class="no">No, solo detecta</td></tr>
+      <tr><td>Dávila et al. (2026)</td><td>Perú (CIP)</td><td>Segmentó hoja y lesión con ResNet-50, EfficientNet-B0 y MobileNetV2</td><td>ResNet-50: IoU de 0.89 en lesiones</td><td class="no">No, solo segmenta</td></tr>
+    </tbody>
+  </table>
+
+  <div class="oscuro">
+    <div class="etiqueta">Vacío de investigación</div>
+    <p>En la revisión no se encontraron estudios que clasifiquen la severidad de la rancha con imágenes tomadas en parcelas de la región Cusco.</p>
+  </div>
+
+  <div class="pie"><span>Celia Quispe Quispe · UNSAAC</span><span>4 / 8</span></div>
+</section>
+
+<!-- ================================================================
+     DIAPOSITIVA 5 · PROPUESTA
+     ================================================================ -->
+<section class="slide s5">
+  <h1 class="titulo">Propuesta: de una foto de celular al nivel de severidad</h1>
+
+  <div class="flujo">
+    <div class="col c1 tarjeta">
+      <div class="n">Paso 1</div>
+      <h3>Tomar la foto</h3>
+      <img src="imagenes/hoja_rancha_5.jpg" alt="Foto de una hoja con rancha">
+      <p>Hojas en parcelas de Paucartambo, en época de lluvias.</p>
+    </div>
+    <div class="flecha"></div>
+    <div class="col c2 tarjeta">
+      <div class="n">Paso 2</div>
+      <h3>Prepararla</h3>
+      <p>Recorte a 224 × 224 píxeles.</p>
+      <p>Corrección de la luz, sin alterar el color de la lesión.</p>
+      <p><b>Solo al entrenar:</b> aumento de datos con giros, volteos, brillo, contraste y recortes.</p>
+    </div>
+    <div class="flecha"></div>
+    <div class="col c3 tarjeta">
+      <div class="n">Paso 3</div>
+      <h3>Pasarla por dos redes</h3>
+      <div class="red">
+        <h4>EfficientNet-B0</h4>
+        <div class="d">Red liviana</div>
+        <!-- Ancho proporcional a los parámetros: 5.3 / 25.5 × 328 px -->
+        <div class="barra" style="width:68px;background:var(--verde)"></div>
+        <div class="p"><b>5.3 millones</b> de parámetros</div>
+      </div>
+      <div class="red">
+        <h4>ResNet-50</h4>
+        <div class="d">Red de mayor tamaño</div>
+        <div class="barra" style="width:328px;background:var(--cafe)"></div>
+        <div class="p"><b>25.5 millones</b> de parámetros</div>
+      </div>
+    </div>
+    <div class="flecha"></div>
+    <div class="col c4 tarjeta">
+      <div class="n">Paso 4</div>
+      <h3>Obtener el nivel</h3>
+      <div class="nivel">
+        <svg viewBox="0 0 64 108" aria-hidden="true">
+          <path d="M32 2 C74 26 74 72 32 104 C-10 72 -10 26 32 2 Z" fill="#4c8f5e"/>
+          <line x1="32" y1="4" x2="32" y2="108" stroke="#17352a" stroke-width="3"/>
+        </svg>
+        <div><h4>Hoja sana</h4><p>Hasta 0.1 % del área</p></div>
+      </div>
+      <div class="nivel">
+        <svg viewBox="0 0 64 108" aria-hidden="true">
+          <defs><clipPath id="hm"><path d="M32 2 C74 26 74 72 32 104 C-10 72 -10 26 32 2 Z"/></clipPath></defs>
+          <path d="M32 2 C74 26 74 72 32 104 C-10 72 -10 26 32 2 Z" fill="#4c8f5e"/>
+          <path clip-path="url(#hm)" d="M20 0 L80 0 L80 44 C66 46 52 40 44 34 C36 26 28 14 20 0 Z" fill="#8a4b22"/>
+          <line x1="32" y1="4" x2="32" y2="108" stroke="#17352a" stroke-width="3"/>
+        </svg>
+        <div><h4>Severidad media</h4><p>Más de 0.1 % y<br>hasta 50 %</p></div>
+      </div>
+      <div class="nivel">
+        <svg viewBox="0 0 64 108" aria-hidden="true">
+          <defs><clipPath id="ha"><path d="M32 2 C74 26 74 72 32 104 C-10 72 -10 26 32 2 Z"/></clipPath></defs>
+          <path d="M32 2 C74 26 74 72 32 104 C-10 72 -10 26 32 2 Z" fill="#8a4b22"/>
+          <path clip-path="url(#ha)" d="M0 50 C14 56 24 66 28 80 C30 90 30 100 26 108 L0 108 Z" fill="#4c8f5e"/>
+          <line x1="32" y1="4" x2="32" y2="108" stroke="#17352a" stroke-width="3"/>
+        </svg>
+        <div><h4>Severidad alta</h4><p>Más de 50 % del área</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nota crema">
+    <p><b class="cafe">Transferencia de aprendizaje.</b> Las dos redes ya fueron entrenadas con ImageNet. Se les ajustan las últimas capas para que reconozcan la rancha en hojas de papa.</p>
+  </div>
+
+  <div class="pie"><span>Celia Quispe Quispe · UNSAAC · Rangos de área basados en Yuan et al. (2025)</span><span>5 / 8</span></div>
+</section>
+
+<!-- ================================================================
+     DIAPOSITIVA 6 · METODOLOGÍA
+     ================================================================ -->
+<section class="slide s6">
+  <h1 class="titulo">Metodología: un experimento con las mismas condiciones</h1>
+
+  <div class="tipo">
+    <div><span>Tipo</span><b>Aplicada</b></div>
+    <div><span>Enfoque</span><b>Cuantitativo</b></div>
+    <div><span>Alcance</span><b>Explicativo</b></div>
+    <div><span>Diseño</span><b>Experimental comparativo</b></div>
+  </div>
+
+  <div class="cajas">
+    <div class="tarjeta">
+      <h3>Variables</h3>
+      <p><b>Lo que cambio:</b> la red y, en segundo lugar, el aumento de datos (con o sin).</p>
+      <p><b>Lo que mido:</b> exactitud, precisión, exhaustividad y F1.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Muestra</h3>
+      <p><b>Al menos 1,000 fotos propias</b> de Paucartambo, de 334 a 350 por nivel.</p>
+      <p>Muestreo intencional. Etiquetado con un especialista.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Contraste</h3>
+      <p><b><em>t</em> de Student pareada</b> sobre los 5 pliegues, con α = 0.05.</p>
+      <p>Wilcoxon, si las diferencias no son normales.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Cómo se reparten las fotos de Paucartambo</h3>
+  <div class="pliegues">
+    <div><b>Pliegue 1</b>18 %</div>
+    <div><b>Pliegue 2</b>18 %</div>
+    <div><b>Pliegue 3</b>18 %</div>
+    <div><b>Pliegue 4</b>18 %</div>
+    <div><b>Pliegue 5</b>18 %</div>
+    <div class="prueba"><b>Prueba</b>10 %</div>
+  </div>
+  <p class="rondas"><b>5 rondas:</b> 4 pliegues entrenan y 1 valida. La prueba queda aparte hasta el final. Las imágenes públicas solo se suman al entrenamiento.</p>
+
+  <div class="pie"><span>Celia Quispe Quispe · UNSAAC</span><span>6 / 8</span></div>
+</section>
+
+<!-- ================================================================
+     DIAPOSITIVA 7 · DATASET Y EXPLORACIÓN
+     ================================================================ -->
+<section class="slide s7">
+  <h1 class="titulo">Dataset y exploración: un ensayo con imágenes públicas</h1>
+
+  <div class="izq">
+    <p><b>2,184 fotos</b> reunidas, <b>148 repetidas</b> eliminadas, <b>2,036</b> en el conjunto final:<br>
+      <b class="verde">496 sanas</b> y <b class="cafe">1,540 con rancha</b>.</p>
+
+    <div class="galeria">
+      <div class="cab verde">Sana</div><div class="cab cafe">Con rancha</div>
+      <img src="imagenes/hoja_sana_1.jpg" alt=""><img src="imagenes/hoja_rancha_1.jpg" alt="">
+      <img src="imagenes/hoja_sana_2.jpg" alt=""><img src="imagenes/hoja_rancha_2.jpg" alt="">
+      <img src="imagenes/hoja_sana_3.jpg" alt=""><img src="imagenes/hoja_rancha_3.jpg" alt="">
+    </div>
+
+    <!-- Ancho de cada barra = número de fotos × 0.56 px -->
+    <div class="barras">
+      <div class="t">Fotos por conjunto, sin repetidas</div>
+      <div class="grupo">
+        <div class="l"><b>Cajamarca, Perú</b> · campo</div>
+        <div class="bar"><div class="s" style="width:81px">145</div><div class="r" style="width:131px">234</div></div>
+      </div>
+      <div class="grupo">
+        <div class="l"><b>Java Central, Indonesia</b> · campo</div>
+        <div class="bar"><div class="s" style="width:111px">199</div><div class="r" style="width:171px">306</div></div>
+      </div>
+      <div class="grupo">
+        <div class="l"><b>PlantVillage</b> · laboratorio</div>
+        <div class="bar"><div class="s" style="width:85px">152</div><div class="r" style="width:560px">1,000</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="der">
+    <div class="hallazgo tarjeta">
+      <h3>Hallazgo: el verdor separa mejor las dos clases</h3>
+      <div class="medianas">
+        <div><div class="v verde">0.175</div><div class="c">hoja sana</div></div>
+        <div><div class="v cafe">0.099</div><div class="c">hoja con rancha</div></div>
+      </div>
+      <p class="ex">Mediana del índice de verdor (ExG). U de Mann-Whitney: p &lt; 0.001, r = −0.53, efecto grande.</p>
+    </div>
+    <div class="riesgo crema">
+      <h3>Riesgo: aprender el fondo</h3>
+      <p>El 64.9 % de las fotos con rancha es de laboratorio, con fondo uniforme.</p>
+      <p><b>Decisión:</b> PlantVillage solo entrena. La validación y la prueba usan fotos de campo.</p>
+    </div>
+  </div>
+
+  <div class="pie"><span>Fotos: Sanchez-Sanchez et al. (2026b), Shabrina et al. (2023), Pandian y Gopal (2019)</span><span>7 / 8</span></div>
+</section>
+
+<!-- ================================================================
+     DIAPOSITIVA 8 · EJECUCIÓN Y CRONOGRAMA
+     ================================================================ -->
+<section class="slide s8">
+  <h1 class="titulo">Ejecución y cronograma: primeros resultados y lo que sigue</h1>
+
+  <div class="izq">
+    <h3>Ensayo con imágenes públicas</h3>
+    <div class="peq">20 entrenamientos. Aquí, los modelos con aumento de datos, media de 5 pliegues.</div>
+    <table class="res">
+      <colgroup><col style="width:300px"><col style="width:182px"><col style="width:210px"></colgroup>
+      <thead><tr><th>Exactitud</th><th>Validación</th><th>Prueba</th></tr></thead>
+      <tbody>
+        <tr><td>EfficientNet-B0</td><td>84.8 %</td><td>83.0 %</td></tr>
+        <tr class="fuerte"><td>ResNet-50</td><td>87.3 %</td><td>84.3 %</td></tr>
+      </tbody>
+    </table>
+    <p><b>Aún no hay ganadora.</b> ResNet-50 obtiene más, pero la diferencia no es significativa (p = 0.054).</p>
+    <p><b>Ninguna supera el 85 % en la prueba.</b> El error principal es confundir severidad media con alta.</p>
+    <div class="prelim crema">
+      <p><b class="cafe">Es preliminar.</b> Un programa separó media y alta por el color de la lesión. Falta el etiquetado del especialista.</p>
+    </div>
+  </div>
+
+  <div class="der">
+    <h3>Cronograma de 12 meses</h3>
+    <!-- Cada barra: grid-column: (mes inicial + 1) / (mes final + 2) -->
+    <div class="gantt">
+      <div class="fila cab"><span><b>Mes</b></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+      <div class="fila"><span>Revisión y ajuste del plan</span><div class="b" style="grid-column:2/4"></div></div>
+      <div class="fila"><span>Ficha y especialista</span><div class="b" style="grid-column:3/5"></div></div>
+      <div class="fila"><span><b>Fase 1: fotos en campo</b></span><div class="b cafe" style="grid-column:4/8"></div></div>
+      <div class="fila"><span>Fase 1: etiquetado y análisis</span><div class="b" style="grid-column:6/9"></div></div>
+      <div class="fila"><span>Fase 2: preprocesamiento</span><div class="b" style="grid-column:8/10"></div></div>
+      <div class="fila"><span>Fase 3: entrenamiento</span><div class="b" style="grid-column:9/12"></div></div>
+      <div class="fila"><span>Fase 4: evaluación</span><div class="b" style="grid-column:11/13"></div></div>
+      <div class="fila"><span>Informe y sustentación</span><div class="b" style="grid-column:12/14"></div></div>
+    </div>
+    <p class="clave"><b class="cafe">Paso clave:</b> tomar las fotos en Paucartambo en la temporada de lluvias y repetir la comparación.</p>
+  </div>
+
+  <div class="pie"><span>Celia Quispe Quispe · UNSAAC</span><span>8 / 8</span></div>
+</section>
+
+</body>
+</html>

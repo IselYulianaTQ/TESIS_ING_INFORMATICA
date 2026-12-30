@@ -3,13 +3,13 @@
 
 % Cada párrafo tiene como máximo 7 líneas (observación del docente).
 \noindent
-La rancha, causada por el oomiceto \textit{Phytophthora infestans}, es la enfermedad más destructiva del cultivo de papa en el mundo. En la provincia de Anta, región Cusco, donde la papa es el principal producto agrícola, su severidad todavía se evalúa a simple vista, un procedimiento subjetivo que depende de la experiencia del evaluador. Por ello, este estudio busca clasificar la severidad de la rancha en papa mediante EfficientNet-B0 y ResNet-50, dos redes neuronales convolucionales, en imágenes de campo de Anta, Cusco, en tres niveles: hoja sana, severidad media y severidad alta.
+La rancha, causada por el oomiceto \textit{Phytophthora infestans}, es la enfermedad más destructiva del cultivo de papa en el mundo. En la provincia de Paucartambo, región Cusco, donde la papa es el principal producto agrícola, su severidad todavía se evalúa a simple vista, un procedimiento subjetivo que depende de la experiencia del evaluador. Por ello, este estudio busca evaluar comparativamente EfficientNet-B0 y ResNet-50, dos redes neuronales convolucionales, al clasificar la severidad de la rancha en hojas de papa de Paucartambo en tres niveles: hoja sana, severidad media y severidad alta.
 
 A diferencia de la mayoría de estudios previos, que usan fotografías de laboratorio con fondo uniforme, este trabajo emplea imágenes tomadas en condiciones reales de campo, propias de la sierra sur del Perú. La investigación es aplicada, de enfoque cuantitativo, alcance explicativo y diseño experimental comparativo.
 
-Primero se caracterizarán las hojas sanas y afectadas a partir de imágenes tomadas con un dispositivo móvil en parcelas de Anta, complementadas con tres conjuntos públicos (dos de campo, de Cajamarca y de Java Central, y PlantVillage, de laboratorio), hasta reunir unas 3,000 imágenes. Luego se diseñarán e implementarán los modelos con ambas redes, transferencia de aprendizaje y aumento de datos, y se medirá el aporte de este último.
+Primero se caracterizarán las hojas sanas y afectadas a partir de imágenes tomadas con un dispositivo móvil en parcelas de Paucartambo, complementadas con tres conjuntos públicos (dos de campo, de Cajamarca y de Java Central, y PlantVillage, de laboratorio). Luego se implementarán ambas redes en igualdad de condiciones, con transferencia de aprendizaje y aumento de datos, y se medirá el aporte de este último.
 
-Por último, se comparará un modelo ligero (EfficientNet-B0) con otro de mayor tamaño (ResNet-50) y se evaluará en qué medida difiere su desempeño según la exactitud, la precisión, la exhaustividad y la puntuación F1 macro y por clase, mediante una prueba \textit{t} de Student pareada sobre una validación cruzada de cinco pliegues.
+Por último, se determinará si rinde mejor un modelo ligero (EfficientNet-B0) o uno de mayor tamaño (ResNet-50), según la exactitud, la precisión, la exhaustividad y la puntuación F1 macro y por clase, con una prueba \textit{t} pareada, y si alguno supera el 85~\%.
 
 Se espera obtener un modelo objetivo y validado, que trabaje con fotografías de celular y ofrezca una metodología replicable en otras provincias del sur andino del Perú. El desarrollo de una aplicación para los agricultores queda fuera del alcance del estudio y se plantea como trabajo futuro.
 

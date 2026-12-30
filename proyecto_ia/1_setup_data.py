@@ -1,8 +1,8 @@
 """
 1_setup_data.py - Preparación del conjunto de datos
 ===================================================
-Tesis: Clasificación de la severidad de la rancha (Phytophthora infestans) en papa
-mediante EfficientNet-B0 y ResNet-50 en imágenes de campo, Anta - Cusco.
+Tesis: Evaluación comparativa de EfficientNet-B0 y ResNet-50 en la clasificación de la severidad
+de la rancha (Phytophthora infestans) en hojas de papa, Paucartambo - Cusco.
 
 Qué hace este script:
   1. Descarga los .zip del conjunto de datos desde Google Drive con gdown (IDs en
@@ -14,15 +14,15 @@ Qué hace este script:
   3. Hace la limpieza del análisis exploratorio (capítulo IV):
        - retira imágenes dañadas (que no se pueden abrir),
        - retira imágenes repetidas (exactas: MD5; casi iguales: huella perceptual dHash).
-         De cada grupo conserva primero la de Anta, luego la de campo y, al final,
+         De cada grupo conserva primero la de Paucartambo, luego la de campo y, al final,
          la de mayor resolución.
   4. Guarda una copia reducida de cada imagen (lado menor de 256 px) en ./data/preparadas/
      para que el entrenamiento sea rápido y use poca memoria.
   5. Escribe ./data/inventario.csv con la ruta, el origen y la etiqueta de cada imagen.
 
-Imágenes propias de Anta (cuando existan): un zip con esta estructura
-    Anta/sana/...              Anta/severidad_media/...        Anta/severidad_alta/...
-Ya vienen etiquetadas en las tres categorías del estudio. Si no hay imágenes de Anta,
+Imágenes propias de Paucartambo (cuando existan): un zip con esta estructura
+    Paucartambo/sana/...              Paucartambo/severidad_media/...        Paucartambo/severidad_alta/...
+Ya vienen etiquetadas en las tres categorías del estudio. Si no hay imágenes de Paucartambo,
 el script sigue funcionando solo con los conjuntos públicos.
 
 Uso:  python3 1_setup_data.py
@@ -58,14 +58,14 @@ UMBRAL_CASI_IGUAL = 4     # bits de diferencia de dHash para considerar dos foto
 EXT = {'.jpg', '.jpeg', '.png'}
 
 # Carpeta original -> (conjunto, tipo de imagen, clase)
-# tipo: 'anta'        imágenes propias; son las únicas que se usan en validación y prueba
-#       'campo'       conjuntos públicos de campo (solo entrenamiento si hay imágenes de Anta)
+# tipo: 'paucartambo'        imágenes propias; son las únicas que se usan en validación y prueba
+#       'campo'       conjuntos públicos de campo (solo entrenamiento si hay imágenes de Paucartambo)
 #       'laboratorio' PlantVillage (siempre solo entrenamiento)
-ANTA, CAJ, IND, PV = 'Anta (Cusco)', 'Cajamarca (Peru)', 'Java Central (Indonesia)', 'PlantVillage'
+PAUCARTAMBO, CAJ, IND, PV = 'Paucartambo (Cusco)', 'Cajamarca (Peru)', 'Java Central (Indonesia)', 'PlantVillage'
 CARPETAS = [
-    (ANTA, 'anta', 'Anta/sana', 'sana'),
-    (ANTA, 'anta', 'Anta/severidad_media', 'severidad_media'),
-    (ANTA, 'anta', 'Anta/severidad_alta', 'severidad_alta'),
+    (PAUCARTAMBO, 'paucartambo', 'Paucartambo/sana', 'sana'),
+    (PAUCARTAMBO, 'paucartambo', 'Paucartambo/severidad_media', 'severidad_media'),
+    (PAUCARTAMBO, 'paucartambo', 'Paucartambo/severidad_alta', 'severidad_alta'),
     (CAJ, 'campo', 'dataset/Health', 'sana'),
     (CAJ, 'campo', 'dataset/Phytophthora', 'rancha'),
     (IND, 'campo', 'Potato Leaf Disease Dataset in Uncontrolled Environment/Healthy', 'sana'),
@@ -73,8 +73,8 @@ CARPETAS = [
     (PV, 'laboratorio', 'PlantVillage_papa/Potato___healthy', 'sana'),
     (PV, 'laboratorio', 'PlantVillage_papa/Potato___Late_blight', 'rancha'),
 ]
-PRIORIDAD = {'anta': 2, 'campo': 1, 'laboratorio': 0}   # qué copia se conserva en un grupo repetido
-# Mientras no haya fotos de Anta ni etiquetado del especialista, las hojas con rancha de los
+PRIORIDAD = {'paucartambo': 2, 'campo': 1, 'laboratorio': 0}   # qué copia se conserva en un grupo repetido
+# Mientras no haya fotos de Paucartambo ni etiquetado del especialista, las hojas con rancha de los
 # conjuntos públicos se dividen en severidad media / alta de forma automática y provisional.
 ETIQUETADO_AUTOMATICO = True
 
@@ -137,7 +137,7 @@ def inventario():
         hallada = [p for p in DATA.rglob(Path(rel).name)
                    if p.is_dir() and p.as_posix().endswith(rel) and PREP not in p.parents]
         if not hallada:
-            if tipo != 'anta':                    # Anta es opcional mientras no haya fotos
+            if tipo != 'paucartambo':                    # Paucartambo es opcional mientras no haya fotos
                 print(f'[aviso] no se encontró la carpeta {rel}')
             continue
         for f in sorted(hallada[0].iterdir()):
@@ -203,7 +203,7 @@ def quitar_repetidas(df):
     sana = df['clase'].eq('sana')
     ambiguos = df.assign(es_sana=sana).groupby('grupo')['es_sana'].nunique()
     ambiguos = ambiguos[ambiguos > 1].index
-    # se conserva primero la foto de Anta, luego la de campo y, después, la de mayor resolución
+    # se conserva primero la foto de Paucartambo, luego la de campo y, después, la de mayor resolución
     df['prioridad'] = df['tipo'].map(PRIORIDAD)
     limpio = (df[~df['grupo'].isin(ambiguos)]
               .sort_values(['prioridad', 'pixeles'], ascending=False)
@@ -233,7 +233,7 @@ def severidad_automatica(df):
     que solo distinguen sana / rancha. Se estima el porcentaje de área con lesiones de cada hoja
     y, dentro de cada conjunto, la mitad con más área afectada se etiqueta como severidad alta
     y la otra mitad como severidad media. Se reemplaza por el etiquetado del especialista
-    (etiquetado_severidad.csv) o por las fotos de Anta ya etiquetadas."""
+    (etiquetado_severidad.csv) o por las fotos de Paucartambo ya etiquetadas."""
     rancha = df[df['clase'] == 'rancha'].copy()
     print(f'Etiquetado automático provisional de severidad: {len(rancha)} hojas con rancha ...')
     rancha['porcentaje_lesion'] = [porcentaje_lesion(DATA / r) for r in rancha['ruta']]
@@ -247,17 +247,17 @@ def severidad_automatica(df):
 def etiquetas_de_severidad(df):
     """Asigna la etiqueta final de cada imagen en las tres categorías del estudio.
 
-    - Las imágenes de Anta ya vienen en las tres categorías (sana, severidad_media, severidad_alta).
+    - Las imágenes de Paucartambo ya vienen en las tres categorías (sana, severidad_media, severidad_alta).
     - Las hojas con rancha de los conjuntos públicos no indican su nivel. Si existe
       ./data/**/etiquetado_severidad.csv (columnas 'archivo' y 'severidad' = media / alta,
       llenado por el especialista), se usa ese etiquetado.
-    - Si no existe y aún no hay fotos de Anta, se usa el etiquetado automático provisional
+    - Si no existe y aún no hay fotos de Paucartambo, se usa el etiquetado automático provisional
       (severidad_automatica). Con ETIQUETADO_AUTOMATICO = False se trabaja en dos clases.
     - Las hojas con rancha que quedan sin nivel se descartan."""
     df['etiqueta'] = df['clase']
     csv = next(DATA.rglob('etiquetado_severidad.csv'), None)
-    hay_anta = (df['tipo'] == 'anta').any()
-    if csv is None and not hay_anta and ETIQUETADO_AUTOMATICO:
+    hay_paucartambo = (df['tipo'] == 'paucartambo').any()
+    if csv is None and not hay_paucartambo and ETIQUETADO_AUTOMATICO:
         mapa = severidad_automatica(df)
         es_rancha = df['clase'] == 'rancha'
         df.loc[es_rancha, 'etiqueta'] = df.loc[es_rancha, 'archivo'].map(mapa).fillna('rancha')
@@ -308,11 +308,11 @@ def main():
     print(f'  Conjunto final: {len(df)} imágenes')
     print(pd.crosstab([df['tipo'], df['conjunto']], df['etiqueta'],
                       margins=True, margins_name='Total').to_string())
-    if (df['etiqueta'] == 'severidad_media').any() and not (df['tipo'] == 'anta').any():
+    if (df['etiqueta'] == 'severidad_media').any() and not (df['tipo'] == 'paucartambo').any():
         print('\n[aviso] Severidad media / alta de los conjuntos públicos: etiquetado automático '
               'PROVISIONAL (ver data/etiquetado_severidad_automatico.csv).')
-    if not (df['tipo'] == 'anta').any():
-        print('\n[aviso] Todavía no hay imágenes de Anta: la validación y la prueba se harán con las '
+    if not (df['tipo'] == 'paucartambo').any():
+        print('\n[aviso] Todavía no hay imágenes de Paucartambo: la validación y la prueba se harán con las '
               'imágenes de campo públicas (resultado preliminar).')
     print('\nListo: ./data/inventario.csv y ./data/preparadas/')
 

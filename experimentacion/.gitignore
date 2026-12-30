@@ -1,6 +1,0 @@
-# Se generan al ejecutar: no se suben
-venv/
-data/
-outputs/
-__pycache__/
-*.pyc

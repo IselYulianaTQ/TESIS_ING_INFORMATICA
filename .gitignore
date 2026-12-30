@@ -1,3 +1,6 @@
+# Reglas generales del repositorio tesis-sistemas
+# (review_apa7 tiene además su propio .gitignore)
+
 # ===================== LaTeX =====================
 # Archivos temporales de la compilación
 *.aux
@@ -17,21 +20,28 @@
 *.xdv
 # PDF generado (se crea al compilar)
 main.pdf
+# Restos de compilación fallida de LaTeX
+*-SAVE-ERROR
 
 # ===================== Datos =====================
 # Imágenes de los conjuntos de datos (varios GB; se descargan de Mendeley Data)
 datos/
 # Datos sensibles (no subir nunca)
 datos_privados/
-*.env
 # Archivos comprimidos (respaldos y descargas)
 *.zip
 
-# ===================== Material del asesor (consulta local) =====================
-# Diapositivas de clase
+# ===================== Material de consulta (local) =====================
+FORMATO/
 indicaciones/
-# PDF con las observaciones del asesor
 observaciones/
+
+# ===================== Python =====================
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
 
 # ===================== Sistema y editor =====================
 # Windows
@@ -42,4 +52,7 @@ desktop.ini
 # Configuración local del editor y de Claude
 .vscode/
 .claude/
-*-SAVE-ERROR
+
+# Secretos
+*.env
+.env

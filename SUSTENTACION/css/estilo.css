@@ -1,0 +1,291 @@
+/* =====================================================================
+   Sustentación – Celia Quispe Quispe (UNSAAC)
+   Hoja de estilos de las 8 diapositivas (1920 × 1080 px, 16:9).
+   ===================================================================== */
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("../fuentes/WorkSans.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("../fuentes/WorkSans-Italic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fuentes/BricolageGrotesque.ttf") format("truetype");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+}
+
+/* ---------- Colores ---------- */
+:root {
+  --verde-oscuro: #17352a;   /* fondo de portada, recuadros oscuros, títulos */
+  --verde:        #2f6b43;   /* barras, líneas, "sana" */
+  --verde-hoja:   #4c8f5e;
+  --cafe:         #9c4516;   /* acento: números, "rancha", flechas */
+  --cafe-hoja:    #8a4b22;
+  --durazno:      #f0b98a;   /* etiquetas sobre fondo oscuro */
+  --papel:        #f7f8f2;   /* fondo de las diapositivas */
+  --tarjeta:      #e6eedf;   /* tarjetas verdes claras */
+  --crema:        #f7e7d6;   /* tarjetas durazno */
+  --gris-tabla:   #eaece5;
+  --linea:        #d9ded3;
+  --texto:        #3b4a41;
+  --texto-suave:  #5d6b62;
+
+  --titulos: "Bricolage Grotesque", "Work Sans", sans-serif;
+  --cuerpo:  "Work Sans", sans-serif;
+}
+
+/* ---------- Página / diapositiva ---------- */
+@page { size: 1920px 1080px; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: #555; }
+body {
+  font-family: var(--cuerpo);
+  color: var(--texto);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.slide {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--papel);
+  padding: 82px 112px 0 112px;
+  margin: 0 auto 40px auto;
+  page-break-after: always;
+  break-after: page;
+  font-size: 28px;
+  line-height: 1.36;
+}
+.slide:last-child { page-break-after: auto; break-after: auto; }
+
+@media print {
+  html, body { background: none; }
+  .slide { margin: 0; }
+}
+
+/* ---------- Elementos comunes ---------- */
+h1, h2, h3, h4 { font-family: var(--titulos); color: var(--verde-oscuro); font-weight: 700; letter-spacing: -0.012em; }
+h1.titulo { font-size: 56.4px; line-height: 1.15; margin-bottom: 38px; }
+h3 { font-size: 33.5px; line-height: 1.2; }
+b, strong { font-weight: 700; color: #26372d; }
+em { font-style: italic; }
+.cafe { color: var(--cafe); }
+.verde { color: var(--verde); }
+
+.pie {
+  position: absolute;
+  left: 112px; right: 112px; bottom: 44px;
+  display: flex; justify-content: space-between;
+  font-size: 24px; color: var(--texto-suave);
+}
+
+.etiqueta {                     /* "Problema general", "Vacío de investigación"... */
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 23px;
+  color: var(--durazno);
+  margin-bottom: 14px;
+}
+
+.oscuro {                       /* recuadro verde oscuro */
+  background: var(--verde-oscuro);
+  color: #fff;
+  border-radius: 16px;
+  padding: 34px 40px 36px 40px;
+  font-size: 36px;
+  line-height: 1.29;
+}
+.oscuro p { color: #f4f6ef; }
+
+.tarjeta { background: var(--tarjeta); border-radius: 16px; }
+.crema   { background: var(--crema);   border-radius: 16px; }
+
+.flecha {
+  width: 36px; height: 16px; align-self: center;
+  background:
+    linear-gradient(var(--cafe), var(--cafe)) left center / 26px 3px no-repeat;
+  position: relative;
+}
+.flecha::after {
+  content: ""; position: absolute; right: 0; top: 0;
+  border-left: 12px solid var(--cafe);
+  border-top: 8px solid transparent; border-bottom: 8px solid transparent;
+}
+
+/* =====================================================================
+   1. Portada
+   ===================================================================== */
+.portada { background: var(--verde-oscuro); padding: 0; color: #fff; }
+.portada .izq { position: absolute; left: 0; top: 0; width: 1200px; height: 1080px; padding: 0 112px; }
+.portada .univ { position: absolute; top: 87px; left: 112px; display: flex; align-items: center; gap: 27px; }
+.portada .univ img { width: 112px; height: 112px; }
+.portada .univ .n1 { font-family: var(--titulos); font-weight: 700; font-size: 28.7px; color: #fff; }
+.portada .univ .n2 { font-size: 24px; color: #cfd8cf; margin-top: 4px; }
+.portada .kicker { position: absolute; top: 291px; left: 112px; font-family: var(--titulos); font-weight: 700; font-size: 24.5px; color: var(--durazno); }
+.portada h1 {
+  position: absolute; top: 343px; left: 112px; width: 1010px;
+  font-family: var(--titulos); font-weight: 700; color: #f7f8f2;
+  font-size: 64.5px; line-height: 1.06; letter-spacing: -0.005em;
+}
+.portada .autores { position: absolute; top: 795px; left: 112px; display: flex; gap: 74px; }
+.portada .autores .r { font-size: 24px; color: #cfd8cf; }
+.portada .autores .n { font-family: var(--titulos); font-weight: 700; font-size: 29px; color: #fff; margin-top: 0; }
+.portada .lugar { position: absolute; top: 943px; left: 112px; font-size: 24px; color: #cfd8cf; }
+.portada .fotos {
+  position: absolute; left: 1200px; top: 0; width: 720px; height: 1080px;
+  display: grid; grid-template-columns: 360px 360px; grid-template-rows: 360px 360px 360px;
+}
+.portada .fotos img { width: 360px; height: 360px; object-fit: cover; display: block; }
+
+/* =====================================================================
+   2. Problema
+   ===================================================================== */
+.s2 .fila { display: flex; height: 264px; }
+.s2 .foto { width: 264px; height: 264px; border-radius: 14px; object-fit: cover; }
+.s2 .dato { width: 372px; margin-left: 32px; }
+.s2 .num { font-family: var(--titulos); font-weight: 700; font-size: 90px; line-height: 1; color: var(--cafe); margin-top: 4px; }
+.s2 .dato p { font-size: 28px; line-height: 1.36; margin-top: 4px; width: 320px; }
+.s2 .dato .fuente { font-size: 23px; margin-top: 8px; }
+.s2 .pasos { display: flex; margin-left: 0; gap: 14px; }
+.s2 .paso { width: 300px; height: 264px; padding: 22px 26px; }
+.s2 .paso h3 { margin-bottom: 8px; }
+.s2 .paso p { font-size: 24px; line-height: 1.36; }
+.s2 .oscuro { margin-top: 32px; height: 247px; padding-top: 32px; }
+.s2 .pe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px; margin-top: 36px; }
+.s2 .pe h3 { margin-bottom: 7px; }
+.s2 .pe p { font-size: 28px; line-height: 1.36; }
+
+/* =====================================================================
+   3. Objetivos
+   ===================================================================== */
+.s3 .oscuro { height: 247px; padding-top: 34px; }
+.s3 .abajo { display: flex; gap: 64px; margin-top: 28px; }
+.s3 .oes { width: 1040px; }
+.s3 .oe { display: flex; padding: 26px 0 25px 0; border-bottom: 2px solid var(--linea); }
+.s3 .oe:last-child { border-bottom: none; }
+.s3 .oe .k { width: 302px; font-weight: 700; color: #26372d; }
+.s3 .oe .k span { color: var(--cafe); display: block; }
+.s3 .oe p { width: 738px; }
+.s3 .hip { width: 592px; height: 500px; padding: 28px 32px; }
+.s3 .hip h3 { margin-bottom: 18px; }
+.s3 .hip p { margin-bottom: 18px; }
+
+/* =====================================================================
+   4. Antecedentes
+   ===================================================================== */
+.s4 table { width: 100%; border-collapse: collapse; font-size: 26px; line-height: 1.27; }
+.s4 th, .s4 td { text-align: left; vertical-align: top; padding: 8px 16px 9px 16px; border-bottom: 1px solid var(--linea); }
+.s4 table { border: 1px solid var(--linea); }
+.s4 thead th { background: var(--gris-tabla); font-weight: 400; height: 84px; }
+.s4 td:first-child { font-weight: 700; color: #26372d; }
+.s4 td.si { background: var(--tarjeta); font-weight: 700; color: #26372d; }
+.s4 td.no { background: var(--crema);   font-weight: 700; color: #26372d; }
+.s4 .oscuro { margin-top: 32px; padding-top: 32px; padding-bottom: 32px; font-size: 32px; line-height: 1.28; }
+
+/* =====================================================================
+   5. Propuesta
+   ===================================================================== */
+.s5 .flujo { display: flex; gap: 12px; height: 596px; }
+.s5 .flujo > .flecha { margin: 0 0; }
+.s5 .col { padding: 28px 32px; }
+.s5 .col .n { font-family: var(--titulos); font-weight: 700; font-size: 28px; color: var(--cafe); line-height: 1.3; }
+.s5 .col h3 { margin-bottom: 20px; }
+.s5 .c4 h3 { margin-bottom: 2px; }
+.s5 .c1 { width: 304px; } .s5 .c2 { width: 340px; } .s5 .c3 { width: 440px; } .s5 .c4 { width: 432px; }
+.s5 .c1 img { width: 240px; height: 240px; border-radius: 12px; object-fit: cover; display: block; margin-bottom: 26px; }
+.s5 .c2 p { margin-bottom: 20px; }
+.s5 .red { background: #f7f8f2; border-radius: 12px; padding: 22px 16px 21px 16px; margin-bottom: 20px; }
+.s5 .red h4 { font-size: 33px; line-height: 1.2; }
+.s5 .red .d { font-size: 24px; }
+.s5 .red .barra { height: 22px; margin: 14px 0 7px 0; }
+.s5 .red .p { font-size: 24px; }
+.s5 .nivel { display: flex; align-items: center; gap: 42px; height: 159px; }
+.s5 .nivel svg { width: 64px; height: 108px; flex: none; margin-left: 24px; }
+.s5 .nivel h4 { font-size: 33px; line-height: 1.2; }
+.s5 .nivel p { font-size: 24px; line-height: 1.36; }
+.s5 .nota { margin-top: 33px; padding: 28px 32px; }
+
+/* =====================================================================
+   6. Metodología
+   ===================================================================== */
+.s6 .tipo { display: grid; grid-template-columns: repeat(4, 400px); gap: 32px; height: 132px; }
+.s6 .tipo div { border-top: 4px solid var(--verde); padding-top: 16px; }
+.s6 .tipo span { font-size: 24px; display: block; line-height: 1.3; }
+.s6 .tipo b { font-family: var(--titulos); font-size: 33px; line-height: 1.17; display: block; color: var(--verde-oscuro); }
+.s6 .cajas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 30px; }
+.s6 .cajas > div { height: 308px; padding: 28px 32px 24px 32px; }
+.s6 .cajas h3 { margin-bottom: 14px; }
+.s6 .cajas p { margin-bottom: 12px; }
+.s6 h3.sub { margin-top: 38px; margin-bottom: 18px; }
+.s6 .pliegues { display: flex; gap: 8px; height: 92px; }
+.s6 .pliegues div { width: 300px; background: var(--verde); color: #fff; text-align: center; padding-top: 12px; font-size: 23px; line-height: 1.4; }
+.s6 .pliegues div b { color: #fff; font-family: var(--titulos); font-size: 28px; display: block; }
+.s6 .pliegues div.prueba { width: 156px; background: var(--cafe); }
+.s6 .rondas { margin-top: 16px; }
+
+/* =====================================================================
+   7. Dataset
+   ===================================================================== */
+.s7 .izq { position: absolute; left: 112px; top: 185px; width: 1060px; }
+.s7 .izq > p { margin-top: -1px; }
+.s7 .galeria { position: absolute; top: 103px; left: 0; display: grid; grid-template-columns: 180px 180px; column-gap: 16px; row-gap: 14px; }
+.s7 .galeria .cab { font-family: var(--titulos); font-weight: 700; font-size: 23.5px; height: 28px; margin-bottom: -2px; }
+.s7 .galeria img { width: 180px; height: 180px; border-radius: 10px; object-fit: cover; display: block; }
+.s7 .barras { position: absolute; top: 101px; left: 408px; width: 650px; }
+.s7 .barras .t { font-size: 24px; margin-bottom: 48px; }
+.s7 .grupo { height: 194px; }
+.s7 .grupo .l { font-size: 28px; margin-bottom: 10px; }
+.s7 .grupo .l b { font-weight: 600; }
+.s7 .bar { display: flex; height: 52px; font-size: 23px; color: #fff; }
+.s7 .bar div { display: flex; align-items: center; padding-left: 21px; }
+.s7 .bar .s { background: var(--verde); }
+.s7 .bar .r { background: var(--cafe); justify-content: center; padding-left: 0; }
+.s7 .der { position: absolute; left: 1228px; top: 185px; width: 580px; }
+.s7 .hallazgo { height: 378px; padding: 26px 32px; }
+.s7 .hallazgo h3 { margin-bottom: 14px; }
+.s7 .medianas { display: flex; gap: 43px; }
+.s7 .medianas .v { font-family: var(--titulos); font-weight: 700; font-size: 76px; line-height: 1.05; }
+.s7 .medianas .c { font-size: 24px; }
+.s7 .hallazgo .ex { font-size: 24px; margin-top: 22px; line-height: 1.38; }
+.s7 .riesgo { margin-top: 28px; height: 307px; padding: 27px 32px; }
+.s7 .riesgo h3 { margin-bottom: 12px; }
+.s7 .riesgo p { margin-bottom: 12px; }
+
+/* =====================================================================
+   8. Ejecución y cronograma
+   ===================================================================== */
+.s8 .izq { position: absolute; left: 112px; top: 185px; width: 692px; }
+.s8 .der { position: absolute; left: 868px; top: 185px; width: 940px; }
+.s8 h3 { margin-bottom: 8px; }
+.s8 .peq { font-size: 24px; line-height: 1.4; }
+.s8 table.res { width: 100%; border-collapse: collapse; margin-top: 18px; border: 1px solid var(--linea); }
+.s8 table.res th, .s8 table.res td { padding: 8px 16px; border-bottom: 1px solid var(--linea); text-align: right; font-weight: 400; }
+.s8 table.res th:first-child, .s8 table.res td:first-child { text-align: left; }
+.s8 table.res thead th { background: var(--gris-tabla); padding: 9px 16px; }
+.s8 table.res tr.fuerte td { font-weight: 700; color: #26372d; }
+.s8 .izq > p { margin-top: 26px; }
+.s8 .izq > p + p { margin-top: 14px; }
+.s8 .prelim { margin-top: 30px; padding: 26px 32px; }
+
+.gantt { margin-top: 18px; font-size: 24px; }
+.gantt .fila { display: grid; grid-template-columns: 364px repeat(12, 48px); height: 64px; align-items: center; border-bottom: 2px solid var(--linea); }
+.gantt .fila.cab { height: 47px; border-bottom: 2px solid var(--linea); }
+.gantt .fila.cab span { text-align: center; }
+.gantt .fila.cab span:first-child { text-align: left; }
+.gantt .fila:last-child { border-bottom: none; }
+.gantt .b { height: 30px; background: var(--verde); border-radius: 5px; }
+.gantt .b.cafe { background: var(--cafe); }
+.s8 .clave { margin-top: 19px; }

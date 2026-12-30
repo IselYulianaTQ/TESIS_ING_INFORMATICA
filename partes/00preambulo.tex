@@ -64,9 +64,10 @@
 \definecolor{colP}{HTML}{1F5FAD} % azul (proceso; indicación de las tesistas, 04/12/2026)
 \definecolor{colT}{HTML}{C62828} % rojo
 \definecolor{colC}{HTML}{2E7D32} % verde
-\newcommand{\PP}[1]{{\bfseries\color{colP}#1}}
-\newcommand{\TT}[1]{{\bfseries\color{colT}#1}}
-\newcommand{\CC}[1]{{\bfseries\color{colC}#1}}
+% Trabajo de investigación (bachiller): todo en negro, como en el modelo de la escuela.
+\newcommand{\PP}[1]{#1}
+\newcommand{\TT}[1]{#1}
+\newcommand{\CC}[1]{#1}
 
 % Colores de las partes de la INTRODUCCIÓN, indicados por el asesor (03/12/2026):
 %   contextualización y problema general = rojo, tecnología = azul,
@@ -74,7 +75,7 @@
 %   propuesta y objetivo = rojo, organización de los capítulos = negro.
 % Para imprimir todo en negro (versión final), cambiar \introcolorestrue por \introcoloresfalse.
 \newif\ifintrocolores
-\introcolorestrue
+\introcoloresfalse
 \definecolor{introRojo}{HTML}{C62828}
 \definecolor{introAzul}{HTML}{1F5FAD}
 \definecolor{introVerde}{HTML}{2E7D32}
@@ -86,7 +87,7 @@
 % Caja para el problema general, el objetivo general y la hipótesis general
 \newcommand{\cajaPTC}[1]{%
   \begin{center}
-  \fcolorbox{black!35}{black!4}{\parbox{0.93\textwidth}{\vspace{4pt}\setstretch{1.15}\setlength{\RaggedRightParindent}{0pt}\RaggedRight#1\vspace{4pt}}}
+  \fbox{\parbox{0.93\textwidth}{\vspace{4pt}\setstretch{1.15}\setlength{\RaggedRightParindent}{0pt}\RaggedRight#1\vspace{4pt}}}
   \end{center}}
 
 % Marca para secciones por redactar (sale en rojo en el PDF; borrarla al completar la sección)

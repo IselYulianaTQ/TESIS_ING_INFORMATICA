@@ -1,13 +1,13 @@
-# Clasificación de la severidad de la rancha en hojas de papa con EfficientNet-B0 y ResNet-50
+# Evaluación comparativa de EfficientNet-B0 y ResNet-50 en la clasificación de la severidad de la rancha en hojas de papa
 
-**Tesis:** Clasificación de la severidad de la rancha (*Phytophthora infestans*) en papa mediante EfficientNet-B0 y ResNet-50 en imágenes de campo, Anta - Cusco.
-**Autoras:** Celia Quispe Quispe e Isel Yuliana Ticona Quispe — Seminario de investigación II.
+**Tesis:** Evaluación comparativa de EfficientNet-B0 y ResNet-50 en la clasificación de la severidad de la rancha (*Phytophthora infestans*) en hojas de papa, Paucartambo - Cusco.
+**Autora:** Celia Quispe Quispe — Seminario de investigación II.
 
 ## Qué hace el modelo
 
 Clasifica fotos de hojas de papa en las **tres categorías del estudio**: **hoja sana**, **severidad media** y **severidad alta**.
 
-Los conjuntos públicos solo distinguen sana / rancha. Mientras no existan las fotos de Anta etiquetadas por el especialista, `1_setup_data.py` divide las hojas con rancha en media y alta con un **etiquetado automático provisional**: estima el porcentaje de área con lesiones por color y, dentro de cada conjunto, la mitad con más área afectada pasa a severidad alta (`data/etiquetado_severidad_automatico.csv`). Si existe `etiquetado_severidad.csv` (especialista) o fotos de Anta, se usan esas etiquetas.
+Los conjuntos públicos solo distinguen sana / rancha. Mientras no existan las fotos de Paucartambo etiquetadas por el especialista, `1_setup_data.py` divide las hojas con rancha en media y alta con un **etiquetado automático provisional**: estima el porcentaje de área con lesiones por color y, dentro de cada conjunto, la mitad con más área afectada pasa a severidad alta (`data/etiquetado_severidad_automatico.csv`). Si existe `etiquetado_severidad.csv` (especialista) o fotos de Paucartambo, se usan esas etiquetas.
 
 Compara dos redes convolucionales preentrenadas en ImageNet (transferencia de aprendizaje), **EfficientNet-B0** y **ResNet-50**, cada una **con y sin aumento de datos**:
 

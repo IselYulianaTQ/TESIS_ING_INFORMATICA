@@ -1,58 +1,51 @@
-\chapter{Generalidades}
+\chapter{Introducción}
 
 % *************************************
-% **  1.1 PLANTEAMIENTO DEL PROBLEMA  **
+% **  1.1 GENERALIDADES              **
 % *************************************
-\section{Planteamiento del problema}\label{sec:problema}
-
-\subsection{Antecedentes del problema}
-% Fuentes: Dong y Zhou (2022); MIDAGRI (2024), pp. 6, 12-14 (fuentes/Marco_Orientador_Cultivos_2024_2025.pdf);
-%          SIEA (2026) (fuentes/SIEA_2026_perfil_productivo_Anta.jpeg).
+\section{Generalidades}\label{sec:generalidades}
+% Fuentes: Dong y Zhou (2022); MIDAGRI (2024), pp. 6, 12-14 (fuentes/Marco_Orientador_Cultivos_2024_2025.pdf).
 El problema se presenta en cuatro niveles: el internacional, el nacional, el regional y el local.
 
-\subsubsection{Contexto internacional}
+\subsection{Contexto internacional}
 La \gl{rancha}{rancha} o \gl{rancha}{tizón tardío}, ocasionada por el \gl{oomiceto}{oomiceto} \textit{\gl{phytophthora}{Phytophthora infestans}}, es la principal amenaza \gl{fitosanitario}{fitosanitaria} del cultivo de papa (\textit{Solanum tuberosum}) en el mundo. Este patógeno fue el responsable de la Gran Hambruna Irlandesa en el siglo XIX y, más de 170 años después, sigue siendo la enfermedad que más daño causa a la producción de papa: entre las pérdidas que provoca y lo que cuesta controlarla, el impacto puede llegar a 10,000 millones de dólares al año \citep{dongzhou2022}.
 
 Pese a su importancia, la \gl{severidad}{severidad} de las enfermedades de los cultivos se sigue estimando principalmente a simple vista, sobre todo en el trabajo de campo, y la \gl{exactitud}{exactitud} de esa estimación depende de la experiencia y el entrenamiento del evaluador \citep{bock2022}. En el caso particular de la \gl{rancha}{rancha}, la evaluación visual es lenta, puede ser subjetiva y requiere personal con experiencia \citep{gao2021}.
 
-\subsubsection{Contexto nacional}
+\subsection{Contexto nacional}
 En el Perú, la papa es el cultivo transitorio de mayor importancia, con el 30.7~\% del valor bruto de producción, y se encuentra sobre todo en manos de pequeños productores: el 83.9~\% de quienes la siembran conducen, en promedio, apenas un tercio de hectárea \citep{midagri2024}. Además, el 61.8~\% de la superficie de papa se cultiva bajo secano, es decir, depende de las lluvias; por eso las siembras se concentran entre julio y diciembre y las cosechas, entre enero y junio.
 
 Esta dependencia del clima vuelve vulnerable al cultivo, y la \gl{rancha}{rancha} encuentra condiciones favorables cuando la temperatura y las lluvias se alteran, como sucedió en la sierra norte durante la campaña agrícola 2023/2024 \citep{midagri2024}. En el país, el uso del aprendizaje profundo para detectar la \gl{rancha}{rancha} es todavía reciente: \citet{sanchez2026} lo aplicaron en hojas de papa de Cajamarca y \citet{cairampoma2026}, en parcelas de Junín.
 
-\subsubsection{Contexto regional}
+\subsection{Contexto regional}
 En la región Cusco, la producción de papa también sufre los efectos del clima. Entre el 2022 y el 2023, las sequías redujeron la producción nacional en 9.8~\%, y Cusco fue uno de los departamentos más golpeados, ya que pasó de 521,351 a 434,577 toneladas. Luego, en la campaña 2023/2024, las lluvias intensas en la sierra central y sur saturaron los suelos durante la temporada de lluvias, con efectos negativos para el cultivo \citep{midagri2024}. Sin embargo, en la revisión realizada no se encontraron estudios que apliquen el aprendizaje profundo a la evaluación de la \gl{rancha}{rancha} en esta región.
 
-\subsubsection{Contexto local}
-Dentro de la región Cusco, la provincia de Anta se distingue por su producción de papa. Es su principal producto agrícola y representa el 34.4~\% del valor bruto de la producción agrícola provincial; en el 2026, con información a junio, se registraban 4,312 hectáreas cosechadas y 79,785 toneladas producidas \citep{siea2026}. Pese a esta importancia, el estado \gl{fitosanitario}{fitosanitario} de los cultivos todavía se evalúa de forma manual y subjetiva, sin herramientas tecnológicas que ayuden a clasificar la \gl{severidad}{severidad} de la enfermedad de manera objetiva y a tiempo.
+\subsection{Contexto local}
+Dentro de la región Cusco, la provincia de Paucartambo depende en gran medida de la papa. Es su principal producto agrícola y representa el 53.0~\% del valor bruto de la producción agrícola provincial, es decir, más de la mitad; en el 2026, con información a octubre, se registraban 2,494 hectáreas cosechadas y 59,051 toneladas producidas, con un rendimiento de 23.68 toneladas por hectárea, superior al promedio nacional de 17.39 \citep{siea2026}. Pese a esta importancia, el estado \gl{fitosanitario}{fitosanitario} de los cultivos todavía se evalúa de forma manual y subjetiva, sin herramientas tecnológicas que ayuden a clasificar la \gl{severidad}{severidad} de la enfermedad de manera objetiva y a tiempo.
+
+% *************************************
+% **  1.2 PLANTEAMIENTO Y FORMULACIÓN **
+% *************************************
+\section{Planteamiento y formulación del problema}\label{sec:problema}
 
 \subsection{Descripción del problema}
-En los cultivos de papa de la provincia de Anta, Cusco, el nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) se clasifica únicamente a simple vista. Este método tiene limitaciones concretas. La luz natural cambia a lo largo del día, las hojas varían en forma según la etapa de desarrollo de la planta y los primeros síntomas de la \gl{rancha}{rancha} se parecen a los de otras alteraciones foliares; todo ello hace que los resultados de una evaluación a otra sean muy variables. A esto se suma que la \gl{exactitud}{exactitud} de las estimaciones visuales de \gl{severidad}{severidad} depende del propio evaluador, es decir, de su experiencia, su habilidad y su entrenamiento \citep{bock2022}.
+En los cultivos de papa de la provincia de Paucartambo, Cusco, el nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) se clasifica únicamente a simple vista. Este método tiene limitaciones concretas. La luz natural cambia a lo largo del día, las hojas varían en forma según la etapa de desarrollo de la planta y los primeros síntomas de la \gl{rancha}{rancha} se parecen a los de otras alteraciones foliares; todo ello hace que los resultados de una evaluación a otra sean muy variables. A esto se suma que la \gl{exactitud}{exactitud} de las estimaciones visuales de \gl{severidad}{severidad} depende del propio evaluador, es decir, de su experiencia, su habilidad y su entrenamiento \citep{bock2022}.
 
-En consecuencia, es frecuente que los productores detecten la enfermedad con retraso o que calculen mal su \gl{severidad}{severidad}, de modo que las medidas de control llegan tarde, cuando la infección ya se encuentra en su momento crítico. Esta situación afecta directamente el rendimiento de la papa en la zona: disminuye la productividad y genera pérdidas económicas que podrían evitarse para las familias agricultoras de Anta.
-
-% *************************************
-% **  1.2 FORMULACIÓN DEL PROBLEMA    **
-% *************************************
-\section{Formulación del problema}
+En consecuencia, es frecuente que los productores detecten la enfermedad con retraso o que calculen mal su \gl{severidad}{severidad}, de modo que las medidas de control llegan tarde, cuando la infección ya se encuentra en su momento crítico. Esta situación afecta directamente el rendimiento de la papa en la zona: disminuye la productividad y genera pérdidas económicas que podrían evitarse para las familias agricultoras de Paucartambo.
 
 \subsection{Problema general}
-En la provincia de Anta, Cusco, el nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) en hojas de papa se evalúa por inspección visual directa. Al tratarse de un proceso subjetivo, dificulta detectar la enfermedad a tiempo y resta eficiencia a las decisiones \gl{fitosanitario}{fitosanitarias}, lo que termina en pérdidas económicas para los productores de la zona. Por ello, se hace necesaria una solución tecnológica que clasifique el nivel de \gl{severidad}{severidad} de la enfermedad de forma objetiva, automatizada y oportuna.
+En la provincia de Paucartambo, Cusco, el nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) en hojas de papa se evalúa por inspección visual directa. Al tratarse de un proceso subjetivo, dificulta detectar la enfermedad a tiempo y resta eficiencia a las decisiones \gl{fitosanitario}{fitosanitarias}, lo que termina en pérdidas económicas para los productores de la zona. Por ello, se hace necesaria una solución tecnológica que clasifique el nivel de \gl{severidad}{severidad} de la enfermedad de forma objetiva, automatizada y oportuna, y para construirla es preciso saber qué arquitectura de red neuronal ofrece el mejor desempeño en las condiciones de campo de la zona.
 
 En este contexto se formula la siguiente pregunta de investigación:
 
 \cajaPTC{%
-% Propuesta corregida del docente (observación del 06/12/2026), alineada al título.
-% Colores: proceso (azul), tecnología/método (rojo) y contexto (verde).
-¿De qué manera \PP{la clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{en papa} \TT{mediante las arquitecturas EfficientNet-B0 y \sig{ResNet}-50} \PP{alcanza un alto desempeño predictivo y evidencia diferencias significativas entre modelos} \CC{en imágenes de campo de Anta, Cusco}?}
+¿Cuál de las arquitecturas EfficientNet-B0 y \sig{ResNet}-50 presenta mejor desempeño en la clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) en hojas de papa de Paucartambo, Cusco?}
 
 \subsection{Problemas específicos}
-% Propuesta corregida del docente (06/12/2026): Caracterización -> Diseño -> Validación.
-% Cada uno con sus tres piezas en color: proceso (azul), tecnología/método (rojo) y contexto (verde).
 \begin{description}
-	\item[PE1 (Caracterización).] ¿Qué \PP{características visuales, condiciones de captura en campo y distribución por niveles de \gl{severidad}{severidad}} presenta \TT{el conjunto de imágenes digitales} de \PP{hojas de papa sanas y afectadas por \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{recolectadas en parcelas de Anta, Cusco}?
-	\item[PE2 (Diseño).] ¿Cómo diseñar e implementar \PP{modelos de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{basados en las arquitecturas EfficientNet-B0 y \sig{ResNet}-50 ---incorporando \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}---} \CC{a partir del conjunto de imágenes de campo caracterizado}?
-	\item[PE3 (Validación).] ¿En qué medida difiere \PP{el desempeño de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{entre EfficientNet-B0 y \sig{ResNet}-50 ---según \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} macro y por clase---} \CC{en imágenes de campo de Anta, Cusco}?
+	\item[PE1 (Caracterización).] ¿Qué características visuales y qué distribución por niveles de \gl{severidad}{severidad} presenta el conjunto de imágenes digitales de hojas de papa sanas y afectadas por \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) recolectadas en parcelas de Paucartambo, Cusco, como base común para comparar ambas arquitecturas?
+	\item[PE2 (Diseño).] ¿Cómo implementar EfficientNet-B0 y \sig{ResNet}-50 ---con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}--- bajo las mismas condiciones de entrenamiento para clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} a partir del conjunto de imágenes de campo caracterizado?
+	\item[PE3 (Validación).] ¿En qué medida EfficientNet-B0 y \sig{ResNet}-50 alcanzan un desempeño superior al 85~\% en la clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} ---según \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} macro y por clase--- en imágenes de campo de Paucartambo, Cusco?
 \end{description}
 
 % *************************************
@@ -61,17 +54,19 @@ En este contexto se formula la siguiente pregunta de investigación:
 \section{Justificación de la investigación}\label{sec:justificacion}
 La \gl{rancha}{rancha}, causada por el \gl{oomiceto}{oomiceto} \textit{\gl{phytophthora}{Phytophthora infestans}}, es la enfermedad más destructiva del cultivo de papa en el mundo \citep{dongzhou2022}. Por eso, detectarla a tiempo y de manera objetiva es clave para reducir el daño económico que sufren los agricultores. Con ese propósito, esta investigación propone un modelo de \sig{CNN} que clasifique automáticamente el nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} en hojas de papa, a partir de imágenes tomadas en condiciones reales de campo.
 
-Las condiciones de la zona muestran por qué el problema es urgente. En la provincia de Anta, la papa es el principal producto agrícola, con 4,312 hectáreas cosechadas en el 2026 según la información disponible a junio de ese año \citep{siea2026}. En el país, además, la mayor parte de este cultivo depende de las lluvias, y la \gl{rancha}{rancha} encuentra condiciones favorables cuando la temperatura y las lluvias se alteran \citep{midagri2024}.
+Las condiciones de la zona muestran por qué el problema es urgente. En la provincia de Paucartambo, la papa es el principal producto agrícola y aporta más de la mitad del valor bruto de la producción agrícola provincial (53.0~\%), con 2,494 hectáreas cosechadas en el 2026 según la información disponible a octubre de ese año \citep{siea2026}. En el país, además, la mayor parte de este cultivo depende de las lluvias, y la \gl{rancha}{rancha} encuentra condiciones favorables cuando la temperatura y las lluvias se alteran \citep{midagri2024}.
 
 Sin embargo, la evaluación \gl{fitosanitario}{fitosanitaria} se sigue haciendo por inspección visual directa, un proceso subjetivo cuya \gl{exactitud}{exactitud} depende de quien evalúa \citep{bock2022} y que retrasa las decisiones. Desarrollar un modelo de clasificación automática y objetiva, que más adelante pueda convertirse en una herramienta de bajo costo, es por tanto una necesidad tecnológica concreta para la agricultura de la región.
 
 \subsection{Justificación teórica}
-Desde el punto de vista teórico, el estudio aporta conocimiento sobre cómo se comportan los modelos \sig{CNN} en entornos andinos, donde la iluminación y la forma de las hojas varían mucho. Es un campo todavía poco explorado, ya que los modelos entrenados con imágenes de laboratorio, como las del conjunto PlantVillage, en las que la hoja aparece sobre un fondo uniforme, suelen perder validez al aplicarse a imágenes de campo \citep{wu2023}. Asimismo, el \gl{conjunto}{conjunto de datos} construido con imágenes de campo en Anta será un recurso nuevo para futuros estudios de fitopatología computacional en la región.
+Desde el punto de vista teórico, el estudio aporta conocimiento sobre cómo se comportan los modelos \sig{CNN} en entornos andinos, donde la iluminación y la forma de las hojas varían mucho. Es un campo todavía poco explorado, ya que los modelos entrenados con imágenes de laboratorio, como las del conjunto PlantVillage, en las que la hoja aparece sobre un fondo uniforme, suelen perder validez al aplicarse a imágenes de campo \citep{wu2023}. Asimismo, el \gl{conjunto}{conjunto de datos} construido con imágenes de campo en Paucartambo será un recurso nuevo para futuros estudios de fitopatología computacional en la región.
 
 \subsection{Justificación práctica}
 En la práctica, el modelo distinguirá los tres niveles de \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\gl{hojasana}{hoja sana}, \gl{severidad}{severidad} media y \gl{severidad}{severidad} alta) a partir de fotografías tomadas con un celular común, sin necesidad de equipos de captura especializados. Así se podrá comprobar si la clasificación puede hacerse con recursos al alcance de la zona.
 
-Los beneficiarios directos serán las instituciones del sector agrario, como el Instituto Nacional de Innovación Agraria (\sig{INIA}) y el \sig{MIDAGRI}, y los investigadores del área, que contarán con un modelo validado, un conjunto de imágenes de campo de Anta y una metodología replicable para el monitoreo \gl{fitosanitario}{fitosanitario} en otras provincias productoras de papa del Cusco y del sur andino del Perú. Los agricultores y técnicos agrícolas de Anta serán los beneficiarios potenciales: cuando el modelo se integre en una herramienta de uso práctico, podrán reconocer a tiempo el nivel de \gl{severidad}{severidad} de la enfermedad y decidir con mejor criterio cuándo aplicar fungicidas y en qué dosis, lo que ayudaría a reducir las pérdidas económicas.
+Los beneficiarios directos serán las instituciones del sector agrario, como el Instituto Nacional de Innovación Agraria (\sig{INIA}) y el \sig{MIDAGRI}, y los investigadores del área, que contarán con un modelo validado, un conjunto de imágenes de campo de Paucartambo y una metodología replicable para el monitoreo \gl{fitosanitario}{fitosanitario} en otras provincias productoras de papa del Cusco y del sur andino del Perú.
+
+Los agricultores y técnicos agrícolas de Paucartambo serán los beneficiarios potenciales: cuando el modelo se integre en una herramienta de uso práctico, podrán reconocer a tiempo el nivel de \gl{severidad}{severidad} de la enfermedad y decidir con mejor criterio cuándo aplicar fungicidas y en qué dosis, lo que ayudaría a reducir las pérdidas económicas.
 
 \subsection{Justificación tecnológica: elección de EfficientNet-B0 y ResNet-50 con transferencia de aprendizaje}
 En el aspecto tecnológico, combinar la \gl{transferencia}{transferencia de aprendizaje} (\textit{\gl{transferencia}{transfer learning}}) sobre \gl{preentrenado}{arquitecturas preentrenadas}, como EfficientNet-B0 y \sig{ResNet}-50, con el \gl{aumento}{aumento de datos} (\textit{\gl{aumento}{data augmentation}}) es una estrategia eficiente cuando el \gl{conjunto}{conjunto de datos} es de tamaño moderado, algo habitual en los estudios de campo en zonas rurales. La \gl{transferencia}{transferencia de aprendizaje} reutiliza lo que ya aprendieron modelos entrenados previamente \citep{zhuang2021}, y el \gl{aumento}{aumento de datos} amplía de forma artificial el conjunto de entrenamiento \citep{mumuni2022}.
@@ -80,43 +75,167 @@ En el Perú, \citet{sanchez2026} aplicaron esta estrategia con \sig{ResNet}-50 s
 
 Se eligieron estas dos arquitecturas porque se complementan. \sig{ResNet}-50 ya ha sido utilizada y validada en varios estudios recientes sobre enfermedades de la papa, incluso con imágenes de campo \citep{li2022,sanchez2026}.
 
-Por su parte, EfficientNet-B0 es una red más liviana, que requiere menos parámetros que \sig{ResNet}-50 \citep{maylianti2025}, y su familia ha logrado \gl{exactitud}{exactitudes} superiores al 99~\% en la clasificación de enfermedades foliares \citep{atila2021}; esto la hace conveniente cuando los recursos de cómputo son limitados o si, más adelante, se quiere ejecutar el modelo en un celular. Al compararlas, se podrá saber si una arquitectura más liviana rinde igual de bien en las condiciones de campo de Anta. Sus características se detallan en la sección~\ref{sec:arquitecturas}.
+Por su parte, EfficientNet-B0 es una red más liviana, que requiere menos parámetros que \sig{ResNet}-50 \citep{maylianti2025}, y su familia ha logrado \gl{exactitud}{exactitudes} superiores al 99~\% en la clasificación de enfermedades foliares \citep{atila2021}; esto la hace conveniente cuando los recursos de cómputo son limitados o si, más adelante, se quiere ejecutar el modelo en un celular. Al compararlas, se podrá saber si una arquitectura más liviana rinde igual de bien en las condiciones de campo de Paucartambo. Sus características se detallan en la sección~\ref{sec:arquitecturas}.
 
 % *************************************
-% **     1.4 OBJETIVOS               **
+% **  1.4 ALCANCES Y LIMITACIONES    **
+% *************************************
+\section{Alcances y limitaciones}\label{sec:alcances}
+
+\subsection{Alcances}
+Esta investigación abarca el diseño, el entrenamiento y la evaluación comparativa de modelos de \sig{CNN} para clasificar automáticamente el nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) en hojas de papa. Se consideran tres categorías: \gl{hojasana}{hoja sana}, \gl{severidad}{severidad} media y \gl{severidad}{severidad} alta. Para identificar la arquitectura que mejor rinde, se compararán dos \gl{preentrenado}{modelos preentrenados}, EfficientNet-B0 y \sig{ResNet}-50, a los que se aplicará \gl{transferencia}{transferencia de aprendizaje} (\textit{\gl{transferencia}{transfer learning}}) y \gl{aumento}{aumento de datos} (\textit{\gl{aumento}{data augmentation}}) con el fin de mejorar su desempeño en condiciones de campo.
+
+Ambos modelos se evaluarán con las métricas de \gl{exactitud}{exactitud} (\textit{accuracy}), \gl{precision}{precisión} (\textit{precision}), \gl{exhaustividad}{exhaustividad} (\textit{recall}) y \gl{f1}{puntuación F1}, calculadas por clase, ya que con clases desbalanceadas la \gl{exactitud}{exactitud} por sí sola puede ser engañosa. El \gl{conjunto}{conjunto de datos} reunirá imágenes propias, tomadas en parcelas de la provincia de Paucartambo, e imágenes de tres conjuntos públicos: dos tomados en campo, en Cajamarca (Perú) y en Java Central (Indonesia), y PlantVillage, tomado en laboratorio. Estas últimas solo complementarán el entrenamiento, y la evaluación final se hará únicamente con imágenes de campo de Paucartambo. El producto de la investigación son los dos modelos entrenados y evaluados, y la comparación de su desempeño.
+
+No forman parte de este estudio el desarrollo de una aplicación móvil o de una interfaz de usuario para el modelo, la validación de su aceptación o usabilidad con los agricultores, la detección de plagas o de enfermedades distintas de la \gl{rancha}{rancha}, ni el despliegue del modelo en producción o en dispositivos embebidos.
+
+\subsection{Limitaciones}
+El estudio tiene tres limitaciones principales. En primer lugar, como las imágenes propias se tomarán solo en parcelas de Paucartambo y durante una campaña, el desempeño de los modelos corresponderá a esas condiciones y podría variar en otras zonas o temporadas. En segundo lugar, el nivel de \gl{severidad}{severidad} de cada imagen dependerá del criterio del especialista que la etiquete, y las imágenes sin acuerdo se descartarán. En tercer lugar, las imágenes de los conjuntos públicos se tomaron en otras condiciones, por lo que solo complementarán el entrenamiento y no se usarán para evaluar los modelos.
+
+\subsection{Delimitación espacial}
+El estudio se limita a parcelas de papa de la provincia de Paucartambo, región Cusco. Por lo tanto, los resultados y el desempeño de los modelos corresponden a las condiciones agroecológicas propias de esa zona.
+
+\subsection{Delimitación temporal}
+La recolección de imágenes en campo se realizará durante la campaña agrícola, en la temporada de lluvias, de la que depende la mayor parte del cultivo de papa en el país \citep{midagri2024}. En ese periodo el cultivo está en desarrollo y es posible encontrar hojas con los tres niveles de \gl{severidad}{severidad} definidos en el estudio; \citet{cairampoma2026} también tomaron sus imágenes de campo en esa temporada, en los Andes centrales del Perú.
+
+El trabajo completo se desarrollará en unos doce meses. En ese periodo se realizarán el trabajo de gabinete y la revisión de literatura, la recolección de imágenes de campo (que depende de la temporada de lluvias), el preprocesamiento y la construcción del \gl{conjunto}{conjunto de datos}, el entrenamiento y la comparación de los modelos, y la evaluación y la redacción final; su distribución por meses se presenta en el cronograma de actividades (sección~\ref{sec:cronograma}).
+
+% *************************************
+% **     1.5 OBJETIVOS               **
 % *************************************
 \section{Objetivos de la investigación}\label{sec:objetivos}
 
 \subsection{Objetivo general}
 \cajaPTC{%
-% Propuesta corregida del docente (observación del 06/12/2026).
-\PP{Clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{en papa} \TT{mediante las arquitecturas EfficientNet-B0 y \sig{ResNet}-50} \CC{en imágenes de campo de Anta, Cusco}, \PP{evaluando comparativamente su desempeño predictivo}.}
+Evaluar comparativamente el desempeño de EfficientNet-B0 y \sig{ResNet}-50 en la clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) en hojas de papa de Paucartambo, Cusco.}
 
 \subsection{Objetivos específicos}
-% Propuesta corregida del docente (06/12/2026): cada OE corresponde 1 a 1 con su PE
-% (Caracterizar / Diseñar e implementar / Evaluar comparativamente).
 \begin{description}
-	\item[OE1 (Caracterización).] Caracterizar \PP{los atributos visuales, las condiciones de captura en campo y la distribución por niveles de \gl{severidad}{severidad}} \TT{del conjunto de imágenes digitales} de \PP{hojas de papa sanas y afectadas por \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}})} \CC{recolectadas en parcelas de Anta, Cusco}.
-	\item[OE2 (Diseño).] Diseñar e implementar \PP{modelos de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{basados en las arquitecturas EfficientNet-B0 y \sig{ResNet}-50 ---integrando \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}---} \CC{a partir del conjunto de imágenes de campo caracterizado}.
-	\item[OE3 (Validación).] Evaluar comparativamente \PP{el desempeño de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}} \TT{entre EfficientNet-B0 y \sig{ResNet}-50 ---mediante \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} macro y por clase---} \CC{en imágenes de campo de Anta, Cusco}.
+	\item[OE1 (Caracterización).] Caracterizar los atributos visuales y la distribución por niveles de \gl{severidad}{severidad} del conjunto de imágenes digitales de hojas de papa sanas y afectadas por \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) recolectadas en parcelas de Paucartambo, Cusco, como base común para comparar ambas arquitecturas.
+	\item[OE2 (Diseño).] Implementar EfficientNet-B0 y \sig{ResNet}-50 ---con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}--- bajo las mismas condiciones de entrenamiento para clasificar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} a partir del conjunto de imágenes de campo caracterizado.
+	\item[OE3 (Validación).] Evaluar en qué medida EfficientNet-B0 y \sig{ResNet}-50 alcanzan un desempeño superior al 85~\% en la clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} ---mediante \gl{exactitud}{exactitud}, \gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1} macro y por clase--- en imágenes de campo de Paucartambo, Cusco.
 \end{description}
 
 % *************************************
-% **  1.5 ALCANCES Y DELIMITACIÓN    **
+% **     1.6 HIPÓTESIS               **
 % *************************************
-\section{Alcances y delimitación del estudio}\label{sec:alcances}
+\section{Hipótesis}\label{sec:hipotesis}
+Dado el diseño experimental comparativo de la investigación (sección~\ref{sec:diseno}), se formulan la hipótesis general y las hipótesis específicas en correspondencia directa con los problemas y objetivos planteados en este capítulo.
 
-\subsection{Alcances}
-Esta investigación abarca el diseño, el entrenamiento y la evaluación comparativa de modelos de \sig{CNN} para clasificar automáticamente el nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}) en hojas de papa. Se consideran tres categorías: \gl{hojasana}{hoja sana}, \gl{severidad}{severidad} media y \gl{severidad}{severidad} alta. Para identificar la arquitectura que mejor rinde, se compararán dos \gl{preentrenado}{modelos preentrenados}, EfficientNet-B0 y \sig{ResNet}-50, a los que se aplicará \gl{transferencia}{transferencia de aprendizaje} (\textit{\gl{transferencia}{transfer learning}}) y \gl{aumento}{aumento de datos} (\textit{\gl{aumento}{data augmentation}}) con el fin de mejorar su desempeño en condiciones de campo.
+\subsection{Hipótesis general}
+\cajaPTC{%
+\textbf{Hipótesis alterna ($H_a$):} Existen diferencias estadísticamente significativas en el desempeño de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} (\textit{\gl{phytophthora}{Phytophthora infestans}}), medido por la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro, entre EfficientNet-B0 y \sig{ResNet}-50 en hojas de papa de Paucartambo, Cusco.\par\medskip
+\textbf{Hipótesis nula ($H_0$):} No existen diferencias estadísticamente significativas en el desempeño de clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha}, medido por la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro, entre EfficientNet-B0 y \sig{ResNet}-50 en hojas de papa de Paucartambo, Cusco.}
 
-Ambos modelos se evaluarán con las métricas de \gl{exactitud}{exactitud} (\textit{accuracy}), \gl{precision}{precisión} (\textit{precision}), \gl{exhaustividad}{exhaustividad} (\textit{recall}) y \gl{f1}{puntuación F1}, calculadas por clase, ya que con clases desbalanceadas la \gl{exactitud}{exactitud} por sí sola puede ser engañosa. El \gl{conjunto}{conjunto de datos} reunirá imágenes propias, tomadas en parcelas de la provincia de Anta, e imágenes de tres conjuntos públicos: dos tomados en campo, en Cajamarca (Perú) y en Java Central (Indonesia), y PlantVillage, tomado en laboratorio. Estas últimas solo complementarán el entrenamiento, y la evaluación final se hará únicamente con imágenes de campo de Anta. El producto de la investigación es el modelo entrenado y evaluado.
+La hipótesis general responde directamente a la pregunta de cuál de las dos arquitecturas rinde mejor. Se contrasta con los modelos propuestos en el segundo objetivo específico, es decir, entrenados con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos}, comparando su \gl{exactitud}{exactitud} y su \gl{f1}{puntuación F1} macro en los cinco pliegues de la \gl{validacion}{validación cruzada}. Se usan ambas métricas porque, con clases desbalanceadas, la \gl{exactitud}{exactitud} por sí sola puede ser engañosa, mientras que la \gl{f1}{puntuación F1} macro (ecuación~\ref{eq:f1macro}) da el mismo peso a cada nivel de \gl{severidad}{severidad}.
 
-No forman parte de este estudio el desarrollo de una aplicación móvil o de una interfaz de usuario para el modelo, la validación de su aceptación o usabilidad con los agricultores, la detección de plagas o de enfermedades distintas de la \gl{rancha}{rancha}, ni el despliegue del modelo en producción o en dispositivos embebidos.
+\subsection{Hipótesis específicas}
+\paragraph{HE1 (Caracterización, proposición descriptivo-diagnóstica).}
+\begin{description}
+	\item[Hipótesis alterna ($H_{a1}$):] La caracterización de las imágenes digitales adquiridas en las parcelas de Paucartambo, Cusco permite identificar patrones visuales diferenciables según el nivel de \gl{severidad}{severidad} de la \gl{rancha}{rancha} (coloración, extensión y distribución de las lesiones) y estructurar un \gl{conjunto}{conjunto de datos} etiquetado consistente para el entrenamiento supervisado.
+	\item[Hipótesis nula ($H_{01}$):] La caracterización de las imágenes digitales adquiridas en campo no permite diferenciar patrones visuales consistentes por nivel de \gl{severidad}{severidad} ni estructurar un \gl{conjunto}{conjunto de datos} adecuado para el entrenamiento supervisado.
+\end{description}
 
-\subsection{Delimitación espacial}
-El estudio se limita a parcelas de papa de la provincia de Anta, región Cusco. Por lo tanto, los resultados y el desempeño del modelo corresponden a las condiciones agroecológicas propias de esa zona.
+\paragraph{HE2 (Diseño, hipótesis técnico-metodológica).}
+\begin{description}
+	\item[Hipótesis alterna ($H_{a2}$):] El diseño e implementación de los modelos EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{transferencia de aprendizaje} y \gl{aumento}{aumento de datos} alcanza una mayor \gl{exactitud}{exactitud} y \gl{f1}{puntuación F1} macro en la clasificación de \gl{severidad}{severidad} que los mismos modelos entrenados sin \gl{aumento}{aumento de datos} sobre las imágenes de campo caracterizadas.
+	\item[Hipótesis nula ($H_{02}$):] La incorporación de \gl{aumento}{aumento de datos} en los modelos EfficientNet-B0 y \sig{ResNet}-50 con \gl{transferencia}{transferencia de aprendizaje} no incrementa la \gl{exactitud}{exactitud} ni la \gl{f1}{puntuación F1} macro respecto al entrenamiento sin \gl{aumento}{aumento de datos}.
+\end{description}
 
-\subsection{Delimitación temporal}
-La recolección de imágenes en campo se realizará durante la campaña agrícola, en la temporada de lluvias, de la que depende la mayor parte del cultivo de papa en el país \citep{midagri2024}. En ese periodo el cultivo está en desarrollo y es posible encontrar hojas con los tres niveles de \gl{severidad}{severidad} definidos en el estudio; \citet{cairampoma2026} también tomaron sus imágenes de campo en esa temporada, en los Andes centrales del Perú.
+\paragraph{HE3 (Validación, criterio de éxito).}
+\begin{description}
+	\item[Hipótesis alterna ($H_{a3}$):] Al menos una de las arquitecturas EfficientNet-B0 y \sig{ResNet}-50 alcanza una \gl{exactitud}{exactitud} y una \gl{f1}{puntuación F1} macro superiores al 85~\% en la clasificación de la \gl{severidad}{severidad} de la \gl{rancha}{rancha} en imágenes de campo de Paucartambo, Cusco, tanto en la validación como en el conjunto de prueba.
+	\item[Hipótesis nula ($H_{03}$):] Ninguna de las dos arquitecturas alcanza a la vez una \gl{exactitud}{exactitud} y una \gl{f1}{puntuación F1} macro superiores al 85~\% en la validación y en el conjunto de prueba, en imágenes de campo de Paucartambo, Cusco.
+\end{description}
 
-El trabajo completo se desarrollará en unos doce meses. En ese periodo se realizarán el trabajo de gabinete y la revisión de literatura, la recolección de imágenes de campo (que depende de la temporada de lluvias), el preprocesamiento y la construcción del \gl{conjunto}{conjunto de datos}, el entrenamiento y la comparación de los modelos, y la evaluación y la redacción final.
+La hipótesis específica~3 expresa el criterio de éxito del estudio. Se aplica a los modelos con \gl{aumento}{aumento de datos} y a la media de los cinco pliegues. El umbral del 85~\% se fijó tomando como referencia los antecedentes que trabajaron con imágenes de campo, cuyas \gl{exactitud}{exactitudes} van desde 73.5~\% \citep{cairampoma2026} hasta 93~\% \citep{sanchez2026}; en este último estudio la \gl{f1}{puntuación F1} también llegó a 93~\%. Las métricas por clase (\gl{precision}{precisión}, \gl{exhaustividad}{exhaustividad} y \gl{f1}{puntuación F1}) se analizan de forma descriptiva, junto con las \gl{matriz}{matrices de confusión}, para identificar en qué nivel de \gl{severidad}{severidad} rinde mejor cada arquitectura.
+
+\subsection{Contraste de las hipótesis}
+
+\paragraph{Carácter no direccional de $H_a$.} Hay razones para esperar un buen desempeño de EfficientNet-B0, cuya familia ha logrado \gl{exactitud}{exactitudes} superiores al 99~\% en la clasificación de enfermedades foliares \citep{atila2021}. Sin embargo, los antecedentes no permiten afirmar cuál de las dos arquitecturas es superior: en los estudios de \citet{davila2026} y \citet{maylianti2025}, por ejemplo, \sig{ResNet}-50 obtuvo mejores resultados que EfficientNet-B0. Por ello, se opta por una hipótesis alterna no direccional, y la arquitectura con mejor desempeño se determinará de forma empírica.
+
+\paragraph{Nivel de significancia y prueba.} Se fija un nivel de significancia $\alpha = 0.05$. Se usará una prueba $t$ de Student pareada sobre las métricas de validación de ambos modelos en cada uno de los $k = 5$ pliegues de la \gl{validacion}{validación cruzada}, ya que se trata de mediciones apareadas sobre las mismas particiones. Si $p < 0.05$, se rechaza la hipótesis nula en favor de la alterna. Si las diferencias no cumplen el supuesto de normalidad, se aplicará la prueba no paramétrica de Wilcoxon de rangos con signo.
+
+\paragraph{Contraste de cada hipótesis.} La hipótesis general se contrastará con la prueba $t$ de Student pareada (o la de Wilcoxon) sobre la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro de validación de ambos modelos con \gl{aumento}{aumento de datos} en los cinco pliegues; la \gl{precision}{precisión} y la \gl{exhaustividad}{exhaustividad} macro se compararán con sus medias.
+
+La hipótesis específica~1 se verificará de forma descriptiva, mediante el análisis exploratorio de las características visuales y la distribución por niveles de \gl{severidad}{severidad} de las imágenes de cada categoría, complementado con pruebas de diferencias entre categorías.
+
+La hipótesis específica~2 verifica el aporte de uno de los componentes de los modelos que se implementan en el segundo objetivo específico, el \gl{aumento}{aumento de datos}: para cada arquitectura se comparará la \gl{exactitud}{exactitud} y la \gl{f1}{puntuación F1} macro obtenidas con y sin \gl{aumento}{aumento de datos} en los cinco pliegues de validación, mediante la prueba $t$ de Student pareada (o la de Wilcoxon). Las demás condiciones del entrenamiento se mantendrán iguales, de modo que la diferencia pueda atribuirse al \gl{aumento}{aumento de datos}.
+
+La hipótesis específica~3 se contrastará comparando las medias de la \gl{exactitud}{exactitud} y de la \gl{f1}{puntuación F1} macro con el umbral del 85~\%, en la validación y en la prueba.
+
+% *************************************
+% **  1.7 ANTECEDENTES (ESTADO DEL ARTE) **
+% *************************************
+\section{Antecedentes (estado del arte)}\label{sec:antecedentes}
+% Formato del docente (31/10/2026), en este orden: 1) autor, año, título exacto y objetivo;
+% 2) tipo, enfoque, diseño y población o muestra; 3) instrumentos o herramientas;
+% 4) resultados clave y conclusión principal; 5) aporte al presente trabajo.
+% Todos los datos fueron verificados en la fuente original (resumen o texto completo).
+Para esta sección se revisaron estudios publicados desde el 2021 que aplican el aprendizaje profundo o la visión artificial a la detección de la \gl{rancha}{rancha} o de otras enfermedades de la papa. Se dio prioridad a los trabajos realizados con imágenes de campo y a los desarrollados en el Perú. En total, se presentan siete antecedentes internacionales y cinco nacionales, ordenados por año de publicación.
+
+\subsection{Antecedentes internacionales}
+\citet{gao2021}, en su investigación titulada \enquote{Automatic late blight lesion recognition and severity quantification based on field imagery of diverse potato genotypes by deep learning}, plantearon como objetivo reconocer de forma automática las lesiones de \gl{rancha}{rancha} en imágenes de campo para cuantificar la \gl{severidad}{severidad} de la enfermedad. Se trató de una investigación aplicada, de enfoque cuantitativo y diseño experimental: a partir de cerca de 500 imágenes \sig{RGB} de campo de distintos genotipos de papa obtuvieron 2,100 imágenes recortadas, de las cuales 1,600 sirvieron para el entrenamiento y 250 para la prueba.
+
+Para ello utilizaron redes neuronales profundas de segmentación de lesiones, cuyos resultados contrastaron con las puntuaciones visuales de \gl{severidad}{severidad} registradas en campo. En la prueba, la intersección sobre unión fue de 0.996 para el fondo y de 0.386 para las lesiones, y el número de lesiones mostró una relación lineal con las puntuaciones visuales ($R^2 = 0.655$).
+
+Con estos resultados, los autores concluyeron que es factible segmentar las lesiones y evaluar la \gl{severidad}{severidad} a partir de imágenes tomadas de cerca. Esta investigación sirve como antecedente para el presente trabajo porque demuestra que la \gl{severidad}{severidad} de la \gl{rancha}{rancha} puede estimarse con imágenes tomadas en campo, lo que respalda la idea de reemplazar la evaluación visual por un procedimiento automático.
+
+\citet{rashid2021}, en la investigación titulada \enquote{Multi-level deep learning model for potato leaf disease recognition}, buscaron reconocer las enfermedades de la hoja de papa mediante un modelo de aprendizaje profundo de dos niveles. En esta investigación aplicada, de enfoque cuantitativo y diseño experimental, trabajaron sobre 4,062 imágenes recolectadas en Punjab Central, en Pakistán, y evaluaron además el modelo con el conjunto PlantVillage. En el primer nivel, la red YOLOv5 separó las hojas dentro de la imagen de la planta; en el segundo, una red neuronal convolucional propia detectó el \gl{tizontemprano}{tizón temprano} y el \gl{rancha}{tizón tardío}.
+
+El modelo llegó a una \gl{exactitud}{exactitud} de 99.75~\%, por lo que los autores señalaron que supera a los modelos del estado del arte tanto en \gl{exactitud}{exactitud} como en costo computacional. Para el presente trabajo, este estudio es útil porque muestra que conviene aislar primero la hoja del resto de la imagen antes de clasificarla, un paso que puede mejorar el desempeño con fotografías de campo.
+
+\citet{li2022}, en el trabajo titulado \enquote{The detection method of potato foliage diseases in complex background based on instance segmentation and semantic segmentation}, se propusieron segmentar y detectar las enfermedades foliares de la papa en fondos complejos, como los que se encuentran en el campo.
+
+La investigación, de tipo aplicado, enfoque cuantitativo y diseño experimental, partió de 500 imágenes de campo tomadas en la estación experimental de la Universidad Agrícola de Hebei, en China, que ampliaron mediante \gl{aumento}{aumento de datos}. Las herramientas se organizaron en tres etapas: Mask R-\sig{CNN} para separar cada hoja del fondo; VGG16, \sig{ResNet}-50 e InceptionV3 para clasificar las hojas; y UNet, PSPNet y DeepLabV3+ para delimitar las zonas enfermas.
+
+Mask R-\sig{CNN} logró una \gl{precision}{precisión} promedio de 81.87~\%; en la clasificación, VGG16 obtuvo una \gl{exactitud}{exactitud} de 95.33~\% y \sig{ResNet}-50, de 94.67~\%; y en la segmentación, la intersección sobre unión media fue de 89.91~\%. En conclusión, el método aporta un nuevo marco para identificar enfermedades de la papa en ambientes naturales y sienta una base para evaluar y clasificar la enfermedad. Su aporte a esta investigación radica en que demuestra que \sig{ResNet}-50 clasifica con buena \gl{exactitud}{exactitud} hojas de papa fotografiadas en campo y que es posible delimitar el área enferma, lo cual es la base para estimar la \gl{severidad}{severidad}.
+
+\citet{shaheed2023}, en el estudio titulado \enquote{EfficientRMT-Net: An efficient \sig{ResNet}-50 and vision transformers approach for classifying potato plant leaf diseases}, tuvieron como propósito desarrollar un sistema automatizado para detectar y clasificar de forma temprana las enfermedades de la hoja de papa.
+
+En esta investigación aplicada, de enfoque cuantitativo y diseño experimental, plantearon la hipótesis de que combinar \sig{ResNet}-50 con transformadores de visión permitiría identificar estas enfermedades con \gl{exactitud}{exactitud}, y la pusieron a prueba con conjuntos de imágenes de hojas de papa preparados para la investigación. El instrumento central fue el modelo EfficientRMT-Net, que integra ambas arquitecturas y usa convoluciones en profundidad para reducir el costo computacional.
+
+Obtuvieron una \gl{exactitud}{exactitud} de 97.65~\% en un conjunto general de imágenes y de 99.12~\% en uno especializado de hojas de papa, resultados con los que dieron por confirmada su hipótesis. Este antecedente es relevante para el presente trabajo porque confirma que \sig{ResNet}-50 es eficaz como extractor de características en hojas de papa; sin embargo, al trabajar con conjuntos de imágenes preparados, deja pendiente su comportamiento con imágenes tomadas en parcelas.
+
+\citet{wu2023}, en su investigación titulada \enquote{From laboratory to field: Unsupervised domain adaptation for plant disease recognition in the wild}, tuvieron como objetivo resolver un problema frecuente: los modelos de reconocimiento de enfermedades pierden validez cuando se aplican a imágenes obtenidas en condiciones distintas a las del entrenamiento, como ocurre al pasar del laboratorio al campo.
+
+Fue una investigación aplicada, de enfoque cuantitativo y diseño experimental, que tomó como muestra cuatro \gl{conjunto}{conjuntos de datos}: PlantDoc, Plant-Pathology, Corn-Leaf-Diseases y Tomato-Leaf-Diseases. Para ello propusieron MSUN, un método de adaptación de dominio no supervisada que aprovecha datos sin etiquetar.
+
+Con este método alcanzaron \gl{exactitud}{exactitudes} de 56.06~\%, 72.31~\%, 96.78~\% y 50.58~\% en esos conjuntos, respectivamente, y concluyeron que supera a otras técnicas de adaptación de dominio en el reconocimiento de enfermedades en condiciones reales. Esta investigación sirve como antecedente para el presente trabajo porque pone en evidencia lo difícil que es llevar a condiciones reales un modelo entrenado en laboratorio, lo que justifica construir un conjunto de imágenes propio, tomado en campo.
+
+\citet{li2024}, en su artículo titulado \enquote{Potato late blight leaf detection in complex environments}, buscaron detectar hojas de papa con \gl{rancha}{rancha} en ambientes complejos, donde las hojas aparecen superpuestas, dañadas u ocultas. El trabajo, de tipo aplicado, enfoque cuantitativo y diseño experimental, reunió 2,592 imágenes tomadas en campos de la provincia de Yunnan, en China, y obtenidas de internet; tras aplicar \gl{aumento}{aumento de datos} y descartar manualmente las de baja calidad, el conjunto quedó en 19,950 imágenes. Como herramienta desarrollaron una versión mejorada de YOLOv5, con la red ShuffleNetV2 como base, un mecanismo de atención de coordenadas y una red piramidal de características bidireccional.
+
+Gracias a estos cambios, el modelo pasó de 7.02 a 3.87 millones de parámetros, detectó 16~\% más rápido y mejoró su \gl{precision}{precisión} promedio de 74.43~\% a 77.65~\%. Según los autores, el modelo es una solución robusta para detectar la \gl{rancha}{rancha} en ambientes complejos. Para el presente trabajo, este estudio es útil porque muestra que es posible detectar la \gl{rancha}{rancha} en ambientes de campo complejos con modelos livianos, adecuados para dispositivos de bajo costo.
+
+\citet{yuan2025}, en la investigación titulada \enquote{Lightweight grading method for potato late blight severity based on enhanced YOLOv8-Unet3Plus network}, se plantearon graduar la \gl{severidad}{severidad} de la \gl{rancha}{rancha} en hojas de papa de manera objetiva, para reemplazar la evaluación manual, que es subjetiva y toma mucho tiempo.
+
+Se trató de una investigación aplicada, de enfoque cuantitativo y diseño experimental, realizada con conjuntos de imágenes reales de hojas afectadas por la \gl{rancha}{rancha}. Para ello combinaron dos redes mejoradas: YOLOv8, que localiza cada hoja, y UNet3Plus, que segmenta el área infectada; según la proporción de área infectada, la \gl{severidad}{severidad} se clasifica en seis niveles (del 0 al 5), agrupados en rangos que van desde una infección despreciable (hasta 0.1~\%) hasta una infección severa (más del 50~\%).
+
+El modelo logró una \gl{precision}{precisión} de 95.73~\% al localizar las hojas y una intersección sobre unión media de 82.65~\% al segmentar el área infectada, con menos parámetros y un menor costo computacional, por lo que los autores lo consideran una solución eficaz para graduar la \gl{severidad}{severidad} de la enfermedad. Su aporte a esta investigación radica en que es el antecedente más próximo en lo que respecta a la clasificación por niveles de \gl{severidad}{severidad}, y su escala, basada en el porcentaje de área foliar infectada, sirve de referencia para definir las categorías de este estudio.
+
+\subsection{Antecedentes nacionales}
+\citet{quispe2025}, en el trabajo titulado \enquote{Deep learning model based on \sig{ResNet}9 for early blight and late blight disease detection in potato}, se propusieron evaluar el desempeño de la red neuronal convolucional \sig{ResNet}-9 para identificar enfermedades en hojas de papa. En esta investigación aplicada, de enfoque cuantitativo y diseño experimental, emplearon 12,009 imágenes del repositorio PlantVillage, disponibles en Kaggle, repartidas en tres clases: \gl{tizontemprano}{tizón temprano}, \gl{rancha}{tizón tardío} y \gl{hojasana}{hoja sana}. Entrenaron la arquitectura \sig{ResNet}-9 en el entorno Google Colab.
+
+El modelo alcanzó una \gl{exactitud}{exactitud} de 99.55~\%, y a partir de ello los autores afirmaron que algoritmos como \sig{ResNet}-9 pueden ser muy eficaces para detectar enfermedades en los cultivos y representan una alternativa asequible para los agricultores. Esta investigación sirve como antecedente para el presente trabajo porque confirma el buen desempeño de las arquitecturas residuales para clasificar la \gl{rancha}{rancha} y la utilidad de Google Colab como entorno de entrenamiento; sin embargo, al trabajar solo con imágenes de laboratorio, no permite conocer el comportamiento del modelo en campo.
+
+\citet{chipa2026}, de la Universidad Nacional Micaela Bastidas de Apurímac, en su investigación titulada \enquote{Evaluación de arquitecturas de redes neuronales convolucionales para la detección de enfermedades en las hojas de la papa}, buscaron comparar cinco arquitecturas de redes neuronales convolucionales para clasificar las enfermedades foliares de la papa.
+
+El estudio fue de tipo aplicado, con enfoque cuantitativo y diseño experimental, y su muestra estuvo formada por 6,691 imágenes de repositorios públicos de Kaggle, distribuidas en cinco clases: \gl{tizontemprano}{tizón temprano}, \gl{rancha}{tizón tardío}, virus del enrollamiento de la hoja, virus del mosaico y \gl{hojasana}{hojas sanas}. Compararon tres \gl{preentrenado}{arquitecturas preentrenadas} (\sig{ResNet}-50, MobileNet y VGG16) con dos entrenadas desde cero (AlexNet y LeNet-5), probando distintos tamaños de lote, optimizadores y números de épocas.
+
+VGG16 obtuvo el mejor resultado, con una \gl{exactitud}{exactitud} de 99.87~\%, y con ese modelo desarrollaron una aplicación móvil para la detección en tiempo real. Los autores concluyeron que el aprendizaje profundo tiene potencial para construir sistemas de diagnóstico agrícola inteligentes y escalables. Para el presente trabajo, este estudio es útil porque es un antecedente del sur andino que compara \gl{preentrenado}{arquitecturas preentrenadas}, entre ellas \sig{ResNet}-50; sin embargo, también se basa en imágenes de repositorios públicos y no en imágenes de campo.
+
+\citet{sanchez2026}, en el estudio titulado \enquote{Development of a machine learning technique for the detection of late blight in potato leaves}, tuvieron como propósito desarrollar una técnica de aprendizaje automático para detectar la \gl{rancha}{rancha} en hojas de papa en distintas condiciones de imagen y de cultivo. Se trató de una investigación aplicada, de enfoque cuantitativo y diseño experimental, en la que trabajaron con 2,059 imágenes tomadas con un dispositivo móvil convencional en el caserío Sapalí, en Cajamarca, que dividieron en 70~\% para entrenamiento, 20~\% para validación y 10~\% para prueba.
+
+Sus herramientas fueron la arquitectura \sig{ResNet}-50, entrenada con \gl{transferencia}{transferencia de aprendizaje} y \gl{ajustefino}{ajuste fino}, el optimizador Adam y la técnica Grad-CAM, que permite ver en qué zonas de la hoja se fija el modelo. En el conjunto de prueba lograron una \gl{exactitud}{exactitud} de 93~\%, una \gl{precision}{precisión} de 94~\%, una \gl{exhaustividad}{exhaustividad} de 92~\%, una \gl{f1}{puntuación F1} de 93~\% y un área bajo la curva (\sig{AUC}) de 0.9852, y concluyeron que la técnica es una herramienta eficaz para diagnosticar la \gl{rancha}{rancha} de forma automatizada sin necesidad de equipos de captura avanzados.
+
+Su aporte a esta investigación radica en que es el antecedente más cercano a este estudio, ya que aplica \gl{transferencia}{transferencia de aprendizaje} con \sig{ResNet}-50 sobre imágenes de campo peruanas tomadas con celular. La diferencia es que la presente investigación clasifica tres niveles de \gl{severidad}{severidad} y compara dos arquitecturas, una ligera y otra de mayor tamaño, con imágenes de campo de Paucartambo, Cusco.
+
+\citet{cairampoma2026}, en la investigación titulada \enquote{Detection of late blight in potato leaves using drone images and deep learning techniques}, tuvieron como objetivo proponer una metodología automatizada para identificar las lesiones de \gl{rancha}{rancha} en los foliolos de la papa. Fue una investigación aplicada, de enfoque cuantitativo y diseño experimental, realizada durante la temporada de lluvias en parcelas de Huasahuasi, en los Andes centrales del Perú; de 100 fotografías obtuvieron, tras dividirlas y pasar un control de calidad, 200 imágenes, y destinaron el 75~\% al entrenamiento y el 25~\% a la validación.
+
+Las fotografías se tomaron con un dron Phantom 4 Pro a unos 3~m de altura y se analizaron con la red Mask R-\sig{CNN}, con \sig{ResNet}-101 como base. El modelo alcanzó una \gl{exactitud}{exactitud} de 73.5~\%, y los autores destacaron que la metodología es una herramienta no invasiva, capaz de superar las limitaciones topográficas de la zona y de optimizar el uso de fungicidas. Este antecedente es relevante para el presente trabajo porque confirma que es viable detectar la \gl{rancha}{rancha} con aprendizaje profundo en campos andinos; a la vez, el número reducido de imágenes deja ver que hace falta un \gl{conjunto}{conjunto de datos} más grande.
+
+\citet{davila2026}, en su trabajo titulado \enquote{Approach for detecting \textit{\gl{phytophthora}{Phytophthora infestans}} in Peruvian potato crops using EfficientNet-B0, \sig{ResNet}-50, and MobileNetV2}, tuvieron como objetivo detectar la \gl{rancha}{rancha} en hojas de papa peruanas mediante \gl{segmentacion}{segmentación semántica}. En esta investigación aplicada, de enfoque cuantitativo y diseño experimental, emplearon imágenes del Centro Internacional de la Papa y organizaron el trabajo en cuatro fases: adquisición del \gl{conjunto}{conjunto de datos}, preprocesamiento, entrenamiento y evaluación. Utilizaron una arquitectura U-Net con tres codificadores distintos: \sig{ResNet}-50, EfficientNet-B0 y MobileNetV2.
+
+El mejor desempeño correspondió a \sig{ResNet}-50, con una intersección sobre unión (\sig{IoU}) de 0.94 al segmentar la hoja y de 0.89 al segmentar las lesiones, por lo que los autores lo señalaron como el codificador más eficaz para esta tarea. Esta investigación sirve como antecedente para el presente trabajo porque utiliza las mismas arquitecturas que se compararán en este estudio, aunque con otro propósito: la segmentación, y no la clasificación por niveles de \gl{severidad}{severidad}.
+
+En cuanto al ámbito local, en la revisión no se encontraron antecedentes, es decir, estudios realizados en la región Cusco que apliquen el aprendizaje profundo a la evaluación de la \gl{rancha}{rancha} en la papa.

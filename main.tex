@@ -6,8 +6,8 @@
 \input{partes/00preambulo}
 
 % ------------------ DATOS DE LA TESIS (editar aquí) ------------------
-\newcommand{\tituloTesis}{Clasificación de la severidad de la rancha (\textit{Phytophthora infestans}) en papa mediante EfficientNet-B0 y ResNet-50 en imágenes de campo, Anta - Cusco}   % título recomendado por el asesor
-\newcommand{\gradoTitulo}{Ingeniero Informático y de Sistemas}
+\newcommand{\tituloTesis}{Evaluación comparativa de EfficientNet-B0 y ResNet-50 en la clasificación de la severidad de la rancha (\textit{Phytophthora infestans}) en hojas de papa, Paucartambo - Cusco}
+\newcommand{\gradoTitulo}{Bachiller en Ingeniería Informática y de Sistemas}
 \newcommand{\lugarFecha}{CUSCO - PERÚ\\[0.5cm] 2026}
 % Nombres sin el "Br." (la portada lo antepone y pone el nombre en mayúsculas)
 \newcommand{\tesistaUNO}{Celia Quispe Quispe}
@@ -36,13 +36,12 @@
 % c) Índice, d) Resumen, e) Introducción
 \pagenumbering{roman}
 \input{partes/01caratula}
-\setcounter{page}{1}   % la portada no se numera; el resumen empieza en la página i (indicación del docente)
-%\input{partes/01b_firmas}   % b) Firmas de dictaminantes, replicantes y director (se agregará después)
-\input{partes/04resumen}      % el resumen va justo después de la portada, en la página i
+\input{partes/02dedicatoria}
+\input{partes/03agradecimientos}
+\clearpage
+\setcounter{page}{1}   % el resumen empieza en la página i (indicación del docente)
+\input{partes/04resumen}
 \input{partes/05abstract}
-% Por ahora se omiten; para mostrarlas, quitar el "%" del inicio de la línea.
-%\input{partes/02dedicatoria}
-%\input{partes/03agradecimientos}
 \input{partes/06indices}
 \input{partes/06a_abreviaturas}
 \input{partes/06b_simbolos}
@@ -52,14 +51,11 @@
 % ---------------- CUERPO DE LA TESIS (números arábigos) -------------
 \cleardoublepage
 \pagenumbering{arabic}
-\input{capitulos/cap1_generalidades}
+\input{capitulos/cap1_generalidades}   % Capítulo I: Introducción
 \input{capitulos/cap2_marco_teorico}
 \input{capitulos/cap3_metodologia}
-% Por ahora el trabajo llega hasta la Metodología. Para volver a mostrar
-% estas partes en el PDF, quitar el "%" del inicio de la línea.
-\input{capitulos/cap4_desarrollo}   % Experimentación (análisis exploratorio, demostración y experimento preliminar)
-%\input{capitulos/cap5_resultados_discusion}
-\input{partes/08conclusiones}     % pedidas por el docente (observación del 06/12/2026)
+\input{capitulos/cap4_desarrollo}   % Capítulo IV: Resultados y discusión
+\input{partes/08conclusiones}
 \input{partes/09recomendaciones}
 
 % ---------------- REFERENCIAS Y ANEXOS -------------------------------
